@@ -4,7 +4,7 @@ Every time I wrote a new CLI utility I faced an uphill battle to create a compel
 So the toolkit was born. It makes it easy to paint things in the terminal and provides
 common functionality in a cohesive way:
 
-* Support for [ANSI escape sequences](https://en.wikipedia.org/wiki/ANSI_escape_code), mainly [CSI](https://en.wikipedia.org/wiki/ANSI_escape_code#CSI) and [SGR](https://en.wikipedia.org/wiki/ANSI_escape_code#SGR).
+* Support for [ANSI escape sequences](https://en.wikipedia.org/wiki/ANSI_escape_code), mainly [CSI](https://en.wikipedia.org/wiki/ANSI_escape_code#CSIsection) and [SGR](https://en.wikipedia.org/wiki/ANSI_escape_code#SGR).
   * Colors, font styles, etc.
   * Bold, dim, italic, underline, etc.
   * Handling the cursor and the screen.
