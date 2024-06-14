@@ -1,0 +1,106 @@
+The toolkit was built out of frustration with the current state of the CLI interfaces.
+Every time I wrote a new CLI utility I faced an uphill battle to create a compelling user experience.
+
+So the toolkit was born. It makes it easy to paint things in the terminal and provides
+common functionality in a cohesive way:
+
+* Support for [ANSI escape sequences](https://en.wikipedia.org/wiki/ANSI_escape_code), mainly [CSI](https://en.wikipedia.org/wiki/ANSI_escape_code#CSI) and [SGR](https://en.wikipedia.org/wiki/ANSI_escape_code#SGR).
+  * Colors, font styles, etc.
+  * Bold, dim, italic, underline, etc.
+  * Handling the cursor and the screen.
+* Data-driven charts and tables with themes.
+* Bitmap-based plotting and turtle graphics.
+* Output facilities for creating updatable displays.
+* And more.
+
+# Foundations
+
+The toolkit is build around three main concepts:
+
+* Unicode.
+* ANSI escape sequences (CSI and SGR).
+* Text containers are based on a notion of rectangular boxes.
+
+The toolkit works with the following text containers:
+
+* `strings` &mdash; an array of strings. Implemented in [strings.js](https://github.com/uhop/console-painter/blob/master/src/strings.js).
+* `Box` &mdash; a rectangular box. It is an object with a `box` property. The `box` is essentially `strings` but all strings are of the same size. All smaller strings are padded with spaces or a character of your choice. Implemented in [box.js](https://github.com/uhop/console-painter/blob/master/src/box.js).
+* `Panel` &mdash; a 2D array where each element is an object containing a character and a SGR state. Implemented in [panel.js](https://github.com/uhop/console-painter/blob/master/src/panel.js).
+
+There is a simple way to convert between the three text containers.
+
+All toolkit's facilities produce text containers of some sort. Objects implement `toStrings()`,
+`toBox()`, and `toPanel()` methods or a combination of them.
+
+# Strings
+
+This is an ad-hoc object implemented as an array of strings. Individual strings cannot have
+newlines or tabs in them, but they can have Unicode symbols and SGR sequences.
+
+The module provides the `getLength(string)` function that correctly calculates the length of
+a string taking into account Unicode code points that take up multiple UTF16 items and excluding
+unprintable ANSI escape sequences.
+
+The strings are very easy to work with:
+
+```js
+const strings = ['one', 'two', 'three'];
+
+for (const line of strings) console.log(line);
+```
+
+The module provides a way to clip strings to a given length.
+
+`strings` are usually handled as immutable objects.
+
+# Box
+
+Conceptually `Box` is `strings` on steroids. All strings are the same size (see `getLength()` above).
+
+When converting from `strings` to `Box`, all smaller strings will be padded with a character and
+an alignment of your choice.
+
+`Box` provides a some efficient methods to manipulate it:
+
+* Various padding methods.
+* Stacking two boxes horizontally or vertically.
+* Removing rows.
+* Reversing vertically.
+
+Boxes are usually handled as immutable objects.
+
+# Panel
+
+`Panel` is a 2D array where each element is an object containing a character and a SGR state.
+
+It provides a plethora of methods to manipulate it:
+
+* Extraction of a rectangular region as a panel.
+* Copying a rectangular region from one panel to another.
+* Copying a text container to a panel at a given position.
+* Applying a function to a rectangular region of the panel.
+* Filling a rectangular region with a character and/or SGR state.
+* Combine individual states with an external state within a rectangular region.
+* Various padding methods.
+* Removing and inserting rows and columns.
+* Resizing.
+* Stacking with another panel horizontally or vertically.
+* Transformations: transpose, rotate 90°, rotate 180°, rotate 270°, flip horizontally, flip vertically.
+
+Panels are usually modified in place.
+
+When converting from `strings` or `Box` to `Panel`, all SGR sequences will be interpreted and assigned
+to the appropriate cells as state objects. When converting from `Panel` to `strings` or `Box`, all SGR
+sequences will be recreated from states.
+
+# ANSI escape sequences
+
+The toolkit provides ANSI escape sequences in the form of CSI and SGR sequences.
+
+Technically, SGR is a subset of CSI. It governs how text is printed on the screen with the following
+features:
+
+* Colors: standard 16 colors, 256 colors, and true colors.
+* Bold, dim, italic, underline, strike-through, blinking, inverse text.
+
+The rest of CSI sequences deal with the cursor and the screen.
