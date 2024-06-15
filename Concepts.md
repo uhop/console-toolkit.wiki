@@ -37,10 +37,6 @@ All toolkit's facilities produce text containers of some sort. Objects implement
 This is an ad-hoc object implemented as an array of strings. Individual strings cannot have
 newlines or tabs in them, but they can have Unicode symbols and SGR sequences.
 
-The module provides the `getLength(string)` function that correctly calculates the length of
-a string taking into account Unicode code points that take up multiple UTF16 items and excluding
-unprintable ANSI escape sequences.
-
 The strings are very easy to work with:
 
 ```js
@@ -49,9 +45,15 @@ const strings = ['one', 'two', 'three'];
 for (const line of strings) console.log(line);
 ```
 
+`strings` are usually handled as immutable objects.
+
 The module provides a way to clip strings to a given length.
 
-`strings` are usually handled as immutable objects.
+## `getLength(string)`
+
+The module provides the `getLength(string)` function that correctly calculates the length of
+a string taking into account Unicode code points that take up multiple UTF16 items and excluding
+unprintable ANSI escape sequences.
 
 # Box
 
@@ -104,3 +106,16 @@ features:
 * Bold, dim, italic, underline, strike-through, blinking, inverse text.
 
 The rest of CSI sequences deal with the cursor and the screen.
+
+# Unicode
+
+The toolkit is all about precise positioning of text on the screen. Unfortunately, JavaScript
+strings do not provide a simple way to calculate how many positions a string occupies because
+some characters may take up two UTF16 items. The `length` property is useless here.
+The string should be interpreted and positions are calculated.
+
+Note that Unicode is used not only to write some languages but for symbols and emojis we want to use
+to make user experience better.
+
+The `getLength()` function described above is used to calculate the length of a string taking into account
+Unicode code points correctly.
