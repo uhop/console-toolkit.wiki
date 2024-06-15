@@ -137,9 +137,9 @@ The most important helper functions:
 
 | Function | Return | Description |
 |----------|--------|-------------|
-| reset(command) | string or `undefined` | Return a command to reset the given command. |
-| setCommands(commands) | string | Return a well-formed SGR sequence from the given array of commands. |
-| colorNumber(color) | number | Return the number of the given color. |
+| `reset(command)` | string or `undefined` | Return a command to reset the given command. |
+| `setCommands(commands)` | string | Return a well-formed SGR sequence from the given array of commands. |
+| `colorNumber(color)` | number | Return the number of the given color. |
 
 `reset()` takes a code (as a string or a number) or a name as a string (defined in `Commands` above) and returns a command to reset the given command or `undefined` if the command was not found.
 
@@ -184,15 +184,19 @@ the `Commands` constant above.
 
 Each property can have the following values:
 
-* `null` - the property is reset. It corresponds to the `RESET_XXX` command, e.g., `RESET_BOLD`.
+* `null` - the property is reset. It corresponds to a `RESET_XXX` command, e.g., `RESET_BOLD`.
 * `undefined` - the property is not set and we don't know its current value.
 * a string - the property is set to the given value.
   * In most cases it is a corresponding command, e.g., `Commands.BOLD`.
   * Some properties are overloaded and the value would be the current command in effect. For example,
     `underline` is overloaded to be `Commands.UNDERLINE`, `Commands.DOUBLE_UNDERLINE`, or
     `Commands.CURLY_UNDERLINE`.
+  * Color properties (`foreground`, `background`, `decoration`) can be command strings
+    for standard colors, or arrays of commands for extended colors (3 elements for the 256 color mode,
+    5 elements for the true color mode).
 
-> Note: `bold` and `dim` are separate states but they share the same reset command.
+> Note: `bold` and `dim` are documented as intensities and share the same rest command.
+> But actual implementations treat them as independent states. It is possible to combine them.
 > The toolkit keep them separate, but when interpreting SGR sequences they are treated as
 > the same state and will be reset together.
 

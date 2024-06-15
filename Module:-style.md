@@ -12,7 +12,7 @@ console.log(style.bold.text('Hello, world!'));
 const warn = style.bold.bright.yellow.bg.dark.blue,
   error = warn.bg.red;
 
-console.log(warn('Warning!'), error('Error!'));
+console.log(warn.text('Warning!'), error.text('Error!'));
 
 console.log(s`Hello, ${warn}world!`);
 
@@ -24,8 +24,9 @@ console.log(s`{{bold}}Hello, {{save.blue}}world{{restore}}!{{reset.all}}`);
 ## Class `Style`
 
 The `Style` class provides a chainable way to define states. It defines SGR commands defined in
-[ansi/sgr.js](./Package:-ansi#ansisgrjs) as methods converting them from the snake case to the camel case,
-e.g., `RESET_ALL` to `resetAll` and `BOLD` to `bold`. Color names are also defined to change colors.
+[ansi/sgr.js](./Package:-ansi#ansisgrjs) as getters and methods converting them from
+the snake case to the camel case, e.g., `RESET_ALL` to `resetAll` and `BOLD` to `bold`.
+The color names are also defined to change colors.
 Additionally it provides helpers to define custom colors and some helpful namespaces
 to make commands more readable.
 
@@ -39,7 +40,8 @@ The following namespaces are defined:
   * `bright` - bright colors. Example: `bright.red`.
   * `dark` - dark colors. Example: `dark.red`.
 * Extended color namespaces:
-  * `colorDecoration` - colors to decorate underlines. Example: `decoration.red`.
+  * `colorDecoration` - colors to decorate underlines. Example: `colorDecoration.red` or
+    `decoration.red` (using an alias).
 * Reset commands namespace:
   * `reset` - reset other SGR commands. Example: `reset.all`, `reset.bold`.
 
@@ -88,7 +90,8 @@ This namespace is used by the `colorDecoration` namespace and, indirectly, by th
 
 ### Color namespace
 
-Color namespace is based on the extended color namespace. It defines the following color helpers:
+Color namespace is based on the extended color namespace described above.
+It adds/redefines the following color helpers:
 
 * Standard colors:
   * `stdRgb(r, g, b)`, `brightStdRgb(r, g, b)`, `darkStdRgb(r, g, b)` - sets the standard color by RGB values. Unlike the extended color namespace, it doesn't use 256 colors but the standard color commands.
@@ -97,15 +100,17 @@ This namespace is used by the `fg` and `bg` namespaces.
 
 ### Bright namespace
 
-This namespace is used to make standard colors brighter. Using it opens up a color (or an extended color) namespace.
+This namespace is used to make standard colors brighter. Using it opens up a color
+or an extended color (for `colorDecoration`) namespace.
 
-Example: `fg.bright.red`.
+Example: `bright.red`.
 
 ### Dark namespace
 
-This namespace is used to make standard colors darker. Using it opens up a color (or an extended color) namespace.
+This namespace is used to make standard colors darker. Using it opens up a color
+or an extended color (for `colorDecoration`) namespace.
 
-Example: `fg.dark.red`.
+Example: `dark.red`.
 
 ### Reset namespace
 
@@ -113,7 +118,8 @@ This namespace defines commands, which can be reset:
 
 * Resettable SGR commands:
   * `font`, `bold`, `dim`, `italic`, `underline`, `blink`, `rapidBlink`, `inverse`, `hidden`, `strikeThrough`, `curlyUnderline`, `doubleUnderline`, `color`, `bgColor` `overline`, `decorationColor`.
-* `all` - resets all the above.
+  Example: `reset.bold`.
+* `all` - resets all the above. Example: `reset.all`.
 
 ### Style namespace
 
@@ -121,7 +127,7 @@ This is the interface provided directly by the `Style` class:
 
 * `constructor(initState, currentState = initState, colorDepth = 24)` - creates a new style object.
   * The module provides a singleton exported as `style` and defined as `new Style({})`.
-  Given that style objects are the read-only it usually makes sense to use it as a starting point
+  Given that style objects are read-only it usually makes sense to use it as a starting point
   for all styling rather than creating a new object.
 * `add(string)` - adds SGR commands extracted from the string.
 * `addState(state)` - adds the state.
@@ -137,7 +143,7 @@ This is the interface provided directly by the `Style` class:
 Used as is they will change the foreground color.
 * The color commands defined above prefixed with `bg` - used as is they will change the background color.
 Examples: `bgRed`, `bgTrueColor(255, 0, 0)`.
-* Colors commands defined in the extended color namespace prefixed with `decoration` - used as is they will change the decoration color (the underline color). Examples: `decorationRed`, `decorationHex(0xFF0000)`.
+* Color commands defined in the extended color namespace prefixed with `decoration` - used as is they will change the decoration color (the underline color). Examples: `decorationRed`, `decorationHex(0xFF0000)`.
 * Various aliases (see [style.js](https://github.com/uhop/console-painter/blob/master/src/style.js) for more details). The notable ones are:
   * `brightBlack` is aliased as `grey` and `gray`.
   * All `grayXXX` are aliased as `greyXXX`.
