@@ -179,6 +179,9 @@ a style object too:
 
 ```js
 console.log(s`Hello, ${style => style.hex(0xFF0000)}world!`);
+
+const error = style.reset.all.bright.yellow.bg.red;
+console.log(s`Hello, {{save}}${style => style.addState(error.getState())}world{{restore}}!`);
 ```
 
 All other arguments will be converted to strings and inserted. They can contain SGR sequences.
