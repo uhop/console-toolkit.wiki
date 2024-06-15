@@ -195,7 +195,7 @@ Each property can have the following values:
     for standard colors, or arrays of commands for extended colors (3 elements for the 256 color mode,
     5 elements for the true color mode).
 
-> Note: `bold` and `dim` are documented as intensities and share the same rest command.
+> Note: `bold` and `dim` are documented as intensities and share the same reset command.
 > But actual implementations treat them as independent states. It is possible to combine them.
 > The toolkit keep them separate, but when interpreting SGR sequences they are treated as
 > the same state and will be reset together.
