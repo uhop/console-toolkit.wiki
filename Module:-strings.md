@@ -11,6 +11,10 @@ for (const line of strings) console.log(line);
 
 # `strings.js`
 
+```js
+import {getLength, toStrings} from 'console-painter/strings.js';
+```
+
 The module exposes the following names:
 
 | Name | Return | Description |
@@ -43,7 +47,7 @@ const b = clip(s, 1, true);           // '\x1B[1mX\x1B[m'
 
 `toStrings(arg)` sanitizes its argument converting it to a string array:
 
-* function &mdash; calls it with no arguments and reapplies `toString()` to its result.
+* A function &mdash; calls it with no arguments and reapplies `toString()` to its result.
   * A function could return a function, but `toStrings()` restricts the recursion to 10 invocations.
 * A number or a boolean &mdash; returns `[String(arg)]`.
 * A string is split by newlines and returned as an array of strings.
