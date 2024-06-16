@@ -1,5 +1,6 @@
-The [box.js](https://github.com/charleskorn/console-painter/blob/master/src/box.js) module provides a [Box](https://en.wikipedia.org/wiki/Box_(geometry)) class, which is a wrapper around an array of strings.
-See [Concepts](./Concepts#box) for more details.
+The [box.js](https://github.com/uhop/console-painter/blob/master/src/box.js) module provides
+a `Box` class, which is a wrapper around an array of strings. See [Concepts](./Concepts#box)
+for more details.
 
 The main difference between the `Box` class and the `strings` array is that the `Box` class is
 wrapped around an array of strings of equal size.
