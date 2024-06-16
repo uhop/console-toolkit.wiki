@@ -2,8 +2,9 @@ The [box.js](https://github.com/uhop/console-painter/blob/master/src/box.js) mod
 a `Box` class, which is a wrapper around an array of strings. See [Concepts](./Concepts#box)
 for more details.
 
-The main difference between the `Box` class and the `strings` array is that the `Box` class is
-wrapped around an array of strings of equal size.
+The main difference between the `Box` class and `strings` (an array of strings)
+is that the `Box` class is wrapped around an array of strings of equal size.
+See [strings.js](Module:-strings#strings-js) for more details on `strings`.
 
 # `box.js`
 
