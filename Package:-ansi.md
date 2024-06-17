@@ -235,3 +235,37 @@ the previous state is `undefined`.
 
 `optimize()` is used throughout the toolkit to optimize generated sequences. It takes a string and
 replaces all SGR sequences with their optimized versions preserving other text.
+
+# `ansi/sgr-constants.js`
+
+The [ansi/sgr-constants.js](https://github.com/uhop/console-painter/blob/master/src/ansi/sgr-constants.js)
+module exports most commonly used SGR commands as string constants. See the file for more details.
+
+The provided commands:
+
+* Common SGR commands:
+  * `BOLD`, `DIM`, `ITALIC`, `UNDERLINE`, `BLINK`, `RAPID_BLINK`, `INVERSE`, `HIDDEN`,
+    `STRIKETHROUGH`, `OVERLINE`.
+* Reset commands:
+  * Reset all: `RESET_ALL`, `RESET` (an alias of `RESET_ALL`).
+  * Reset individual commands with prefixing them with `RESET_`:
+    `RESET_BOLD`, `RESET_DIM`, `RESET_ITALIC`, `RESET_UNDERLINE`, `RESET_BLINK`,
+    `RESET_RAPID_BLINK`, `RESET_INVERSE`, `RESET_HIDDEN`, `RESET_STRIKETHROUGH`,
+    `RESET_OVERLINE`.
+  * Reset colors and fonts: `RESET_COLOR`, `RESET_BG_COLOR`, `RESET_FONT`.
+* Color commands:
+  * Foreground color names: `BLACK`, `RED`, `GREEN`, `YELLOW`, `BLUE`, `MAGENTA`, `CYAN`, `WHITE`.
+  * Bright foreground color names prefixed with `BRIGHT_`: `BRIGHT_BLACK`, `BRIGHT_RED`, `BRIGHT_GREEN`,
+    `BRIGHT_YELLOW`, `BRIGHT_BLUE`, `BRIGHT_MAGENTA`, `BRIGHT_CYAN`, `BRIGHT_WHITE`.
+  * Background color names prefixed with `BG_`: `BG_BLACK`, `BG_RED`, `BG_GREEN`, `BG_YELLOW`,
+    `BG_BLUE`, `BG_MAGENTA`, `BG_CYAN`, `BG_WHITE`.
+  * Bright background color names prefixed with `BG_BRIGHT_`: `BG_BRIGHT_BLACK`, `BG_BRIGHT_RED`,
+    `BG_BRIGHT_GREEN`, `BG_BRIGHT_YELLOW`, `BG_BRIGHT_BLUE`, `BG_BRIGHT_MAGENTA`, `BG_BRIGHT_CYAN`,
+    `BG_BRIGHT_WHITE`.
+  * Explicit foreground color names prefixed with `FG_`: `FG_BLACK`, `FG_RED`, `FG_GREEN`,
+    `FG_YELLOW`, `FG_BLUE`, `FG_MAGENTA`, `FG_CYAN`, `FG_WHITE`.
+  * Explicit bright foreground color names prefixed with `FG_BRIGHT_`: `FG_BRIGHT_BLACK`,
+    `FG_BRIGHT_RED`, `FG_BRIGHT_GREEN`, `FG_BRIGHT_YELLOW`, `FG_BRIGHT_BLUE`, `FG_BRIGHT_MAGENTA`,
+    `FG_BRIGHT_CYAN`, `FG_BRIGHT_WHITE`.
+  * Gray aliases: `GRAY` and `GREY` as aliases of `BRIGHT_BLACK`, `BG_GRAY` and `BG_GREY` as
+    aliases of `BG_BRIGHT_BLACK`, `FG_GRAY` and `FG_GREY` as aliases of `FG_BRIGHT_BLACK`.
