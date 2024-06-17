@@ -119,3 +119,29 @@ to make user experience better.
 
 The `getLength()` function described above is used to calculate the length of a string taking into account
 Unicode code points correctly.
+
+# Unification of arguments
+
+If a function assumes that an argument is strings, or a box, or a panel, it passes the argument through
+a special function responsible for converting it to strings (or a box, or a panel). The same is true
+for an SGR state. The objects, the functions and their source:
+
+| Object | Function | Source |
+|--------|----------|--------|
+| `strings` | `toStrings()` | [strings.js](./Module:-strings#stringsjs) |
+| `Box` | `toBox()` | [box.js](./Module:-box#function-tobox) |
+| `Panel` | `toPanel()` | [panel.js](./Module:-panel#function-topanel) |
+| SGR state | `toState()` | [ansi/sgr-state.js](./Package:-ansi#ansisgr-statejs) |
+
+Any object can provide a conversion to these objects. For that they have to implement the following methods:
+
+| Required object | Method |
+|-----------------|--------|
+| `strings` | `toStrings()` |
+| `Box` | `toBox()` |
+| `Panel` | `toPanel()` |
+| SGR state | `toState()` |
+
+Usually it is not required to implement all text container methods. Even a single one will be enough.
+It makes sense to implement only the methods that can be implemented efficiently relying on
+generic conversion for the rest.

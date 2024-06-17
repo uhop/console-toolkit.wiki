@@ -113,6 +113,10 @@ The resulting strings are used as the normalized `box` value of a new `Box` obje
 Just like `strings`, `Box` instances can represent a rectangle N by M, where N and M are positive integers.
 It can represent N by 0 and 0 by 0 boxes, but not 0 by M.
 
+## Function `toBox()`
+
+`toBox()` is an alias of `Box.make()`. It is used to convert its argument to a `Box` object.
+
 ## Exports
 
-The `Box` class is exported by name and it is also the default export.
+The `Box` class is exported by name and it is also the default export. `toBox()` is exported by name.

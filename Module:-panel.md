@@ -176,6 +176,10 @@ t.deepEqual(panel.box[3][0], transposed.box[0][3]);
 `rotateRight()` and `rotateLeft()` rotate the panel 90 degrees to the right and left, respectively.
 Just like `transpose()`, they produce a new panel of H by W size.
 
+## Function `toPanel()`
+
+The `toPanel()` method is an alias for `Panel.make()`.
+
 ## Exports
 
-The `Panel` class is exported by name and as the default export.
+The `Panel` class is exported by name and as the default export. `toPanel()` is exported by name.
