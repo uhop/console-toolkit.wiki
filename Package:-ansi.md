@@ -269,3 +269,7 @@ The provided commands:
     `FG_BRIGHT_CYAN`, `FG_BRIGHT_WHITE`.
   * Gray aliases: `GRAY` and `GREY` as aliases of `BRIGHT_BLACK`, `BG_GRAY` and `BG_GREY` as
     aliases of `BG_BRIGHT_BLACK`, `FG_GRAY` and `FG_GREY` as aliases of `FG_BRIGHT_BLACK`.
+
+## Exports
+
+There is no default export.
