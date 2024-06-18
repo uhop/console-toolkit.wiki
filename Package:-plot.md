@@ -85,10 +85,10 @@ what symbols to use for on and off bits respectively. By default, `one` is set t
 (`█`) of [Module: symbols](./Module:-symbols) and `zero` is set to space (` `).
 
 Note that visually a character is not a square but rather a rectangle roughly of 2:1 aspect ratio.
-Take into account when drawing the bitmap.
+Take it into account when drawing the bitmap.
 
 Rendering one bit as a character could be wasteful. Consider using `plot/to-quads.js` instead,
-which uses quarters instead of characters and packs four bits per character.
+which uses quadrants instead of characters and packs four bits per character.
 
 ## Exports
 
@@ -96,6 +96,47 @@ The `Bitmap` class is exported by name and as the default export.
 
 # `plot/draw-line.js`
 
+The [plot/draw-line.js](https://github.com/uhop/console-painter/blob/main/src/plot/draw-line.js) module
+provides a `drawLine()` fiuntion to draw lines.
+
+# Function `drawLine()`
+
+`drawLine(bmp, x0, y0, x1, y1, value = 1)` draws a line from `(x0, y0)` to `(x1, y1)` in the
+bitmap `bmp` using the specified `value`. By default, the `value` is set to `1`. Internally it uses
+`setBit()` to draw pixels using the [Bresenham's algorithm](https://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm). See `setBit()` above for details on the `value` argument.
+
+## Exports
+
+The `drawLine()` function is exported by name and as the default export.
+
 # `plot/draw-rect.js`
 
+The [plot/draw-rect.js](https://github.com/uhop/console-painter/blob/main/src/plot/draw-rect.js) module
+provides a `drawRect()` function to draw rectangles.
+
+## Function `drawRect()`
+
+`drawRect(bmp, x0, y0, x1, y1, value = 1)` draws a rectangle in the bitmap `bmp` using
+the specified `value` from `(x0, y0)` to `(x1, y1)`. By default, the `value` is set to `1`.
+See `setBit()` above for details on the `value` argument.
+
+## Exports
+
+The `drawRect()` function is exported by name and as the default export.
+
 # `plot/to-quads.js`
+
+The [plot/to-quads.js](https://github.com/uhop/console-painter/blob/main/src/plot/to-quads.js) module
+provides a `toQuads()` function to convert a bitmap to a `Box` using the Unicode quadrant symbols.
+
+## Function `toQuads()`
+
+`toQuads(bmp)` converts the bitmap `bmp` to a `Box` using the Unicode quadrant symbols. Using quadrants
+allows to pack four pixels per character. It makes pixels smaller and the whole picture will shrink
+in half in both dimensions.
+
+See the example above.
+
+## Exports
+
+The `toQuads()` function is exported by name and as the default export.
