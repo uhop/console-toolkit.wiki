@@ -1,4 +1,4 @@
-The [style.js](https://github.com/uhop/console-painter/blob/master/src/style.js) module
+The [style.js](https://github.com/uhop/console-painter/blob/main/src/style.js) module
 provides a way to style output. It is based on [ansi/sgr-state.js](./Package:-ansi#ansisgr-statejs).
 
 It provides a simple user-friendly way to define states, and apply them either directly
@@ -144,7 +144,7 @@ Used as is they will change the foreground color.
 * The color commands defined above prefixed with `bg` - used as is they will change the background color.
 Examples: `bgRed`, `bgTrueColor(255, 0, 0)`.
 * Color commands defined in the extended color namespace prefixed with `decoration` - used as is they will change the decoration color (the underline color). Examples: `decorationRed`, `decorationHex(0xFF0000)`.
-* Various aliases (see [style.js](https://github.com/uhop/console-painter/blob/master/src/style.js) for more details). The notable ones are:
+* Various aliases (see [style.js](https://github.com/uhop/console-painter/blob/main/src/style.js) for more details). The notable ones are:
   * `brightBlack` is aliased as `grey` and `gray`.
   * All `grayXXX` are aliased as `greyXXX`.
   * `colorDecoration` is aliased as `decoration`.

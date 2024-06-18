@@ -1,4 +1,4 @@
-The [strings.js](https://github.com/uhop/console-painter/blob/master/src/strings.js) module
+The [strings.js](https://github.com/uhop/console-painter/blob/main/src/strings.js) module
 provides helpers for working with strings. See [Concepts](./Concepts#strings) for more details.
 
 `strings` is the simplest text container of the toolkit: an array of strings.

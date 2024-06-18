@@ -1,4 +1,4 @@
-The [panel.js](https://github.com/uhop/console-painter/blob/master/src/panel.js) module provides
+The [panel.js](https://github.com/uhop/console-painter/blob/main/src/panel.js) module provides
 a `Panel` class, which is a 2D array of cells corresponding to characters (one position) on the screen.
 Each cell can be empty (`null`), or an object with `symbol` and `state` properties.
 See [Concepts](./Concepts#panel).
