@@ -164,7 +164,7 @@ The `Turtle` class is exposed by name and as the default export.
 
 # `turtle/draw-line-art.js`
 
-The [turtle/draw-line-arts.js](https://github.com/uhop/console-painter/blob/main/src/turtle/draw-line-arts.js)
+The [turtle/draw-line-art.js](https://github.com/uhop/console-painter/blob/main/src/turtle/draw-line-art.js)
 defines a function that takes a turtle object and a line theme and draws a picture
 in a box.
 
