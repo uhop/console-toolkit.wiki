@@ -21,16 +21,12 @@ This is the class that is responsible for drawing.
 
 The following static members are used to specify a direction:
 
-| Name | Value |
-|------|-------|
-| `RIGHT` | 0 |
-| `DOWN` | 1 |
-| `LEFT` | 2 |
-| `UP` | 3 |
-| `EAST` | 0 |
-| `SOUTH` | 1 |
-| `WEST` | 2 |
-| `NORTH` | 3 |
+| Name | Alias | Value |
+|------|-------|-------|
+| `RIGHT` | `EAST` |0 |
+| `DOWN` | `SOUTH` | 1 |
+| `LEFT` | `WEST` | 2 |
+| `UP` | `NORTH` | 3 |
 
 These values are used in the `Turtle` methods.
 
