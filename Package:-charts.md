@@ -20,7 +20,7 @@ into several types:
 Charts are drawn using numeric data and a theme.
 
 Logically data is a 2D array of non-negative numbers. Data is represented as an array of series.
-Series is an array of non-negative numbers or objects with the following properties:
+Series is an array of non-negative numbers, `null` (no data), or objects with the following properties:
 
 * `value` &mdash; a non-negative number. All other values will be replaced with `0`.
 
@@ -589,3 +589,53 @@ The default `empty` property defined as follows:
 
 The default theme serves as a foundation for other themes. Its elements are copied into
 a data object initially, then a custom theme is merged, then a custom data object is merged.
+
+## Example
+
+```js
+import drawChart from 'console-painter/charts/bars/plain.js';
+import style from 'console-painter/style.js';
+import {shades} from 'console-painter/symbols.js';
+
+const data = [
+  [2, 1, 2],
+  [5, 1, 4],
+  [1, 1],
+  [3, 1, 3]
+];
+
+console.log('Custom theme: ASCII');
+
+const customTheme1 = [...'#=o'].
+  map(symbol => ({state: style.reset.all, symbol}));
+
+const chart1 = drawChart(data, 50, {theme: customTheme1});
+for (const line of chart1) console.log(line);
+
+console.log('\nCustom theme: shades');
+
+const customTheme2 = shades.toReversed().
+  map(symbol => ({state: style.reset.all.bright.yellow, symbol}));
+
+const chart2 = drawChart(data, 50, {theme: customTheme2});
+for (const line of chart2) console.log(line);
+
+console.log('\nCustom theme: rainbow');
+
+const customTheme3 = [
+  {colorState: style.hex(0xee82ee)}, // violet
+  {colorState: style.hex(0x4b0082)}, // indigo
+  {colorState: style.hex(0x0000ff)}, // blue
+  {colorState: style.hex(0x008000)}, // green
+  {colorState: style.hex(0xffff00)}, // yellow
+  {colorState: style.hex(0xffa500)}, // orange
+  {colorState: style.hex(0xff0000)} // red
+];
+
+const chart3 = drawChart(data, 50, {theme: customTheme3});
+for (const line of chart3) console.log(line);
+```
+
+It produces the following output:
+
+![Custom theme](./images/charts-custom-themes.png)
