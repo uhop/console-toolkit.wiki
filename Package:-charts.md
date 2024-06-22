@@ -60,6 +60,8 @@ The `options` argument is an object with the following properties:
 * `initState` &mdash; an optional initial state object.
 * `reverse` &mdash; an optional flag that reverses the order of the series. This flag is used
   to draw charts in an alternative order: from right to left or top to bottom.
+  * Bar charts always produce strings. Strings produced with `{reverse: true}` are meant to be
+    aligned to the right. It can be done with `Box.make(strings, {align: 'right'})`.
 * `rectSize` &mdash; an optional height of a bar (width of a column) in characters. Defaults to 1.
 * `blockTheme` &mdash; an optional block theme object. See [block themes](./Package:-themes#block-themes) for details. This property is used only for block-based charts.
   * Additionally: `t`, `l`, `r` and `b` flags are used to draw (if set) the top, left, right and bottom borders.
@@ -386,11 +388,53 @@ It produces the following output:
 The [charts/columns/plain-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/plain-grouped.js)
 module draws a chart with grouped columns. See `charts/columns/plain.js` for details.
 
+## Example
+
+```js
+import drawChart from 'console-painter/charts/columns/plain-grouped.js';
+
+const data = [
+  [2.1, 1.9, 2.2],
+  [1.1, 1.2]
+];
+
+console.log('Grouped columns: {}');
+const chart1 = drawChart(data, 8);
+for (const line of chart1) console.log(line);
+
+console.log('\nGrouped columns: {reverse: true}');
+const chart2 = drawChart(data, 8, {reverse: true});
+for (const line of chart2) console.log(line);
+```
+
+It produces the following output:
+
+![Grouped columns](./images/charts-columns-plain-grouped.png)
+
 # `charts/columns/frac-grouped.js`
 
 The [charts/columns/frac-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/frac-grouped.js)
 module draws a chart with grouped fractional columns. The width of each column is accurate up to 1/8th of
 a character. See its sister module `charts/bars/frac-grouped.js` for details.
+
+## Example
+
+```js
+import drawChart from 'console-painter/charts/columns/frac-grouped.js';
+
+const data = [
+  [2.1, 1.9, 2.2],
+  [1.1, 1.2]
+];
+
+console.log('Grouped columns: {maxValue: 5}');
+const chart1 = drawChart(data, 8, {maxValue: 5});
+for (const line of chart1) console.log(line);
+```
+
+It produces the following output:
+
+![Grouped bars](./images/charts-columns-frac-grouped.png)
 
 # `charts/columns/block.js`
 
@@ -430,6 +474,29 @@ It produces the following output:
 
 The [charts/columns/block-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/block-grouped.js)
 module draws a chart with grouped block-based columns. See `charts/columns/block.js` for details.
+
+## Example
+
+```js
+import drawChart from 'console-painter/charts/columns/block-grouped.js';
+
+const data = [
+  [2.1, 1.9, 2.2],
+  [1.1, 1.2]
+];
+
+console.log('Grouped columns: {r: false}');
+const chart1 = drawChart(data, 8, {r: false});
+for (const line of chart1) console.log(line);
+
+console.log('\nGrouped columns: {l: false, reverse: true}');
+const chart2 = drawChart(data, 8, {l: false, reverse: true});
+for (const line of chart2) console.log(line);
+```
+
+It produces the following output:
+
+![Grouped bars](./images/charts-columns-block-grouped.png)
 
 # `charts/columns/block-frac.js`
 
@@ -472,6 +539,31 @@ It produces the following output:
 The [charts/columns/block-frac-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/block-frac-grouped.js)
 module draws a chart with grouped block-based fractional columns. See `charts/columns/block-frac.js` for details.
 
+## Example
+
+```js
+import drawChart from 'console-painter/charts/columns/block-frac-grouped.js';
+import Box from 'console-painter/box.js';
+
+const data = [
+  [2.1, 1.9, 2.2],
+  [1.1, 1.2]
+];
+
+console.log('Grouped columns: {rectSize: 0.9}');
+const chart1 = drawChart(data, 8, {rectSize: 0.9});
+for (const line of chart1) console.log(line);
+
+console.log('\nGrouped columns: {rectSize: 0.1, reverse: true}');
+const chart2 = drawChart(data, 8, {rectSize: 0.1, reverse: true});
+const box = Box.make(chart2, {align: 'right'});
+for (const line of box.box) console.log(line);
+```
+
+It produces the following output:
+
+![Grouped columns](./images/charts-columns-block-frac-grouped.png)
+
 # `charts/themes/default.js`
 
 The [charts/themes/default.js](https://github.com/uhop/console-painter/blob/main/src/charts/themes/default.js)
@@ -482,7 +574,8 @@ Typically it defines `colorState`, `state` and/or `symbol` properties. These obj
 selected in the order they appear in the array.
 
 The empty part of a chart is defined in the `empty` property of the theme object (the array)
-with the same structure.
+with the same structure. Bar charts produce strings, which should be properly aligned. They
+don't use empty parts. But column charts use `Box` instances and have to fill empty parts.
 
 The default theme uses the following colors in this order:
 
