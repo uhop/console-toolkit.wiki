@@ -31,6 +31,10 @@ The rest of properties are optional:
 * `state` &mdash; a state object.
 * `symbol` &mdash; a character that will be used to draw the rectangle.
 
+If a series has only one element in the array, it can be used directly as is. If a data
+object has just `value`, it can be represented by the value itself. For example: `[1, 2]`
+instead of `[[1], [2]]` or `[[{value: 1}], [{value: 2}]]`.
+
 Not all charts can use all properties. See the documentation of the chart type for details.
 For example, column charts don't use `label` property, while block-based charts don't use
 `symbol` property.
@@ -61,6 +65,10 @@ The `options` argument is an object with the following properties:
   * Additionally: `t`, `l`, `r` and `b` flags are used to draw (if set) the top, left, right and bottom borders.
 * `drawEmptyBorder` &mdash; an optional flag that draws an empty border. This property is used
   only for block-frac-based charts. See [Module: draw-block-frac](./Module:-draw-block-frac) for details.
+* `drawItem()` &mdash; an optional function that draws an item. This property is used only by
+  `bars/plain.js` charts. It overlays the `label` property over an item.
+  * `truncate` &mdash; an optional flag that truncates the label if it is too long.
+  * `useEllipsis` &mdash; an optional flag that uses ellipsis if the label is too long.
 
 Example:
 
@@ -89,6 +97,56 @@ All chart modules export `drawChart()` function by name and as the default expor
 The [charts/bars/plain.js](https://github.com/uhop/console-painter/blob/main/src/charts/bars/plain.js)
 module draws a chart with stacked bars.
 
+The module exports two functions used to draw individual items: `defaultDrawItem()` and `drawItemLabel()`.
+The former is used as the default for `drawItem` option. The latter is used when we want to overlay
+a label over an item. See how to use it in the example below.
+
+`defaultDrawItem()` uses the 7/8th block symbol if no `symbol` is inherited from a data item or its
+themes. It creates a nice separation line between series. `drawItemLabel()` uses the `label` property
+to draw the label. It converts colors to background colors to create its effect.
+
+## Example
+
+```js
+import drawChart, {drawItemLabel} from 'console-painter/charts/bars/plain.js';
+import style from 'console-painter/style.js';
+import Box from 'console-painter/box.js';
+
+const data = [
+  [2, 1, 2],
+  [5, 1, 4],
+  [1, 1],
+  [3, 1, 3]
+];
+
+console.log('Stacked bars: {}');
+const chart1 = drawChart(data, 50);
+for (const line of chart1) console.log(line);
+
+console.log('\nStacked bars: {maxValue: -1}');
+const chart2 = drawChart(data, 50, {maxValue: -1});
+for (const line of chart2) console.log(line);
+
+const labels = ['zero', 'one', 'two', 'three', 'four', 'five'];
+const dataWithLabels = data.map(series =>
+  series.map(datum => ({value: datum, label: labels[datum]})));
+
+console.log('\nStacked bars with labels:');
+const chart3 = drawChart(dataWithLabels, 50,
+  {drawItem: drawItemLabel, initState: style.black});
+for (const line of chart3) console.log(line);
+
+console.log('\nStacked bars with labels and reversed:');
+const chart4 = drawChart(dataWithLabels, 50,
+  {drawItem: drawItemLabel, initState: style.black, reverse: true});
+const box = Box.make(chart4, {align: 'right'});
+for (const line of box.box) console.log(line);
+```
+
+It produces the following output:
+
+![Stacked bars](./images/charts-bars-plain.png)
+
 # `charts/bars/plain-grouped.js`
 
 The [charts/bars/plain-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/bars/plain-grouped.js)
@@ -115,6 +173,37 @@ the corresponding part is not drawn.
 This chart ignores the `symbol` and `label` properties because it uses special symbols to represent bars.
 These symbols can be specified in the `blockTheme` option. See [Module: draw-block](./Module:-draw-block).
 
+## Example
+
+```js
+import drawChart from 'console-painter/charts/bars/block.js';
+import Box from 'console-painter/box.js';
+
+const data = [
+  [2, 1, 2],
+  [5, 1, 4],
+  [1, 1],
+  [3, 1, 3]
+];
+
+console.log('Stacked bars (no bottom border):');
+const chart1 = drawChart(data, 50, {b: false});
+for (const line of chart1) console.log(line);
+
+console.log('\nStacked bars (no top border): {maxValue: -1, t: false}');
+const chart2 = drawChart(data, 50, {maxValue: -1, t: false});
+for (const line of chart2) console.log(line);
+
+console.log('\nStacked bars (no bottom border): {reverse: true, b: false}');
+const chart3 = drawChart(data, 50, {b: false, reverse: true});
+const box = Box.make(chart3, {align: 'right'});
+for (const line of box.box) console.log(line);
+```
+
+It produces the following output:
+
+![Stacked bars](./images/charts-bars-block.png)
+
 # `charts/bars/block-grouped.js`
 
 The [charts/bars/block-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/bars/block-grouped.js)
@@ -126,6 +215,37 @@ The [charts/bars/block-frac.js](https://github.com/uhop/console-painter/blob/mai
 module draws a chart with block-based fractional bars. This chart can use a fractional height for bars
 specified by the `rectSize` option. See `charts/bars/block.js` for details.
 
+## Example
+
+```js
+import drawChart from 'console-painter/charts/bars/block-frac.js';
+import Box from 'console-painter/box.js';
+
+const data = [
+  [2, 1, 2],
+  [5, 1, 4],
+  [1, 1],
+  [3, 1, 3]
+];
+
+console.log('Stacked bars: {rectSize: 0.75}');
+const chart1 = drawChart(data, 50, {rectSize: 0.75});
+for (const line of chart1) console.log(line);
+
+console.log('\nStacked bars: {rectSize: 0.5, maxValue: -1}');
+const chart2 = drawChart(data, 50, {maxValue: -1, rectSize: 0.5});
+for (const line of chart2) console.log(line);
+
+console.log('\nStacked bars: {rectSize: 0.875,reverse: true}');
+const chart3 = drawChart(data, 50, {rectSize: 0.875, reverse: true});
+const box = Box.make(chart3, {align: 'right'});
+for (const line of box.box) console.log(line);
+```
+
+It produces the following output:
+
+![Stacked bars](./images/charts-bars-block-frac.png)
+
 # `charts/bars/block-frac-grouped.js`
 
 The [charts/bars/block-frac-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/bars/block-frac-grouped.js)
@@ -133,16 +253,61 @@ module draws a chart with grouped block-based fractional bars. See `charts/bars/
 
 # `charts/columns/plain.js`
 
+The [charts/columns/plain.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/plain.js)
+module draws a chart with stacked columns.
+
 # `charts/columns/plain-grouped.js`
+
+The [charts/columns/plain-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/plain-grouped.js)
+module draws a chart with grouped columns. See `charts/columns/plain.js` for details.
 
 # `charts/columns/frac-grouped.js`
 
+The [charts/columns/frac-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/frac-grouped.js)
+module draws a chart with grouped fractional columns. The width of each column is accurate up to 1/8th of
+a character. See its sister module `charts/bars/frac-grouped.js` for details.
+
 # `charts/columns/block.js`
+
+The [charts/columns/block.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/block.js)
+module draws a chart with block-based columns. See its sister module `charts/bars/block.js` for details.
 
 # `charts/columns/block-grouped.js`
 
+The [charts/columns/block-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/block-grouped.js)
+module draws a chart with grouped block-based columns. See `charts/columns/block.js` for details.
+
 # `charts/columns/block-frac.js`
+
+The [charts/columns/block-frac.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/block-frac.js)
+module draws a chart with block-based fractional columns. See its sister module `charts/bars/block-frac.js` for details.
 
 # `charts/columns/block-frac-grouped.js`
 
+The [charts/columns/block-frac-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/block-frac-grouped.js)
+module draws a chart with grouped block-based fractional columns. See `charts/columns/block-frac.js` for details.
+
 # `charts/themes/default.js`
+
+The [charts/themes/default.js](https://github.com/uhop/console-painter/blob/main/src/charts/themes/default.js)
+module contains the default chart theme. It will be used if no other theme is specified.
+
+A theme is defined by an array of objects, which mixed in with data objects defined above.
+Typically it defines `colorState`, `state` and/or `symbol` properties. These objects are
+selected in the order they appear in the array.
+
+The empty part of a chart is defined in the `empty` property of the theme object (the array)
+with the same structure.
+
+The default theme uses the following colors in this order:
+
+* Bright versions of colors as `colorState`: cyan, magenta, blue, yellow, green, red.
+* Dark versions of the same colors in the same order.
+
+The default `empty` property defined as follows:
+
+* `symbol` &mdash; a space character (`' '`).
+* `state` &mdash; a "reset all" state object.
+
+The default theme serves as a foundation for other themes. Its elements are copied into
+a data object initially, then a custom theme is merged, then a custom data object is merged.
