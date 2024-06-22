@@ -152,6 +152,31 @@ It produces the following output:
 The [charts/bars/plain-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/bars/plain-grouped.js)
 module draws a chart with grouped bars. See `charts/bars/plain.js` for details.
 
+## Example
+
+```js
+import drawChart from 'console-painter/charts/bars/plain-grouped.js';
+import Box from 'console-painter/box.js';
+
+const data = [
+  [2.1, 1.9, 2.2],
+  [1.1, 1.2]
+];
+
+console.log('Grouped bars: {}');
+const chart1 = drawChart(data, 50);
+for (const line of chart1) console.log(line);
+
+console.log('\nGrouped bars: {reverse: true}');
+const chart2 = drawChart(data, 50, {reverse: true});
+const box = Box.make(chart2, {align: 'right'});
+for (const line of box.box) console.log(line);
+```
+
+It produces the following output:
+
+![Grouped bars](./images/charts-bars-plain-grouped.png)
+
 # `charts/bars/frac-grouped.js`
 
 The [charts/bars/frac-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/bars/frac-grouped.js)
@@ -159,6 +184,27 @@ module draws a chart with grouped fractional bars. The width of each bar is accu
 a character.
 
 This chart ignores the `symbol` and `label` properties because it uses special symbols to represent bars.
+
+Currently it doesn't support `reverse` option.
+
+## Example
+
+```js
+import drawChart from 'console-painter/charts/bars/frac-grouped.js';
+
+const data = [
+  [2.1, 1.9, 2.2],
+  [1.1, 1.2]
+];
+
+console.log('Grouped bars: {maxValue: 10}');
+const chart1 = drawChart(data, 50, {maxValue: 10});
+for (const line of chart1) console.log(line);
+```
+
+It produces the following output:
+
+![Grouped bars](./images/charts-bars-frac-grouped.png)
 
 # `charts/bars/block.js`
 
@@ -209,6 +255,31 @@ It produces the following output:
 The [charts/bars/block-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/bars/block-grouped.js)
 module draws a chart with grouped block-based bars. See `charts/bars/block.js` for details.
 
+## Example
+
+```js
+import drawChart from 'console-painter/charts/bars/block-grouped.js';
+import Box from 'console-painter/box.js';
+
+const data = [
+  [2.1, 1.9, 2.2],
+  [1.1, 1.2]
+];
+
+console.log('Grouped bars: {t: false}');
+const chart1 = drawChart(data, 50, {t: false});
+for (const line of chart1) console.log(line);
+
+console.log('Grouped bars: {t: false, reverse: true}');
+const chart2 = drawChart(data, 50, {t: false, reverse: true});
+const box = Box.make(chart2, {align: 'right'});
+for (const line of box.box) console.log(line);
+```
+
+It produces the following output:
+
+![Grouped bars](./images/charts-bars-block-grouped.png)
+
 # `charts/bars/block-frac.js`
 
 The [charts/bars/block-frac.js](https://github.com/uhop/console-painter/blob/main/src/charts/bars/block-frac.js)
@@ -251,10 +322,64 @@ It produces the following output:
 The [charts/bars/block-frac-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/bars/block-frac-grouped.js)
 module draws a chart with grouped block-based fractional bars. See `charts/bars/block-frac.js` for details.
 
+## Example
+
+```js
+import drawChart from 'console-painter/charts/bars/block-frac-grouped.js';
+import Box from 'console-painter/box.js';
+
+const data = [
+  [2.1, 1.9, 2.2],
+  [1.1, 1.2]
+];
+
+console.log('Grouped bars: {rectSize: 0.9}');
+const chart1 = drawChart(data, 50, {rectSize: 0.9});
+for (const line of chart1) console.log(line);
+
+console.log('Grouped bars: {rectSize: 0.1, reverse: true}');
+const chart2 = drawChart(data, 50, {rectSize: 0.1, reverse: true});
+const box = Box.make(chart2, {align: 'right'});
+for (const line of box.box) console.log(line);
+```
+
+It produces the following output:
+
+![Grouped bars](./images/charts-bars-block-frac-grouped.png)
+
 # `charts/columns/plain.js`
 
 The [charts/columns/plain.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/plain.js)
 module draws a chart with stacked columns.
+
+## Example
+
+```js
+import drawChart from 'console-painter/charts/columns/plain.js';
+
+const data = [
+  [2, 1, 2],
+  [5, 1, 4],
+  [1, 1],
+  [3, 1, 3]
+];
+
+console.log('Stacked columns: {}');
+const chart1 = drawChart(data, 8);
+for (const line of chart1) console.log(line);
+
+console.log('\nStacked columns: {maxValue: -1}');
+const chart2 = drawChart(data, 8, {maxValue: -1});
+for (const line of chart2) console.log(line);
+
+console.log('\nStacked columns: {reverse: true}');
+const chart3 = drawChart(data, 8, {reverse: true});
+for (const line of chart3) console.log(line);
+```
+
+It produces the following output:
+
+![Stacked columns](./images/charts-columns-plain.png)
 
 # `charts/columns/plain-grouped.js`
 
@@ -272,6 +397,35 @@ a character. See its sister module `charts/bars/frac-grouped.js` for details.
 The [charts/columns/block.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/block.js)
 module draws a chart with block-based columns. See its sister module `charts/bars/block.js` for details.
 
+## Example
+
+```js
+import drawChart from 'console-painter/charts/columns/block.js';
+
+const data = [
+  [2, 1, 2],
+  [5, 1, 4],
+  [1, 1],
+  [3, 1, 3]
+];
+
+console.log('Stacked columns (no right border):');
+const chart1 = drawChart(data, 8, {r: false});
+for (const line of chart1) console.log(line);
+
+console.log('\nStacked columns (no left border): {maxValue: -1, l: false}');
+const chart2 = drawChart(data, 8, {maxValue: -1, l: false});
+for (const line of chart2) console.log(line);
+
+console.log('\nStacked columns (no right border): {reverse: true, r: false}');
+const chart3 = drawChart(data, 8, {r: false, reverse: true});
+for (const line of chart3) console.log(line);
+```
+
+It produces the following output:
+
+![Stacked columns](./images/charts-columns-block.png)
+
 # `charts/columns/block-grouped.js`
 
 The [charts/columns/block-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/block-grouped.js)
@@ -281,6 +435,37 @@ module draws a chart with grouped block-based columns. See `charts/columns/block
 
 The [charts/columns/block-frac.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/block-frac.js)
 module draws a chart with block-based fractional columns. See its sister module `charts/bars/block-frac.js` for details.
+
+## Example
+
+```js
+import drawChart from 'console-painter/charts/columns/block-frac.js';
+import Box from 'console-painter/box.js';
+
+const data = [
+  [2, 1, 2],
+  [5, 1, 4],
+  [1, 1],
+  [3, 1, 3]
+];
+
+console.log('Stacked columns: {rectSize: 0.75}');
+const chart1 = drawChart(data, 8, {rectSize: 0.75});
+for (const line of chart1) console.log(line);
+
+console.log('\nStacked columns: {rectSize: 0.5, maxValue: -1}');
+const chart2 = drawChart(data, 8, {maxValue: -1, rectSize: 0.5});
+for (const line of chart2) console.log(line);
+
+console.log('\nStacked columns: {rectSize: 0.875,reverse: true}');
+const chart3 = drawChart(data, 8, {rectSize: 0.875, reverse: true});
+const box = Box.make(chart3, {align: 'right'});
+for (const line of box.box) console.log(line);
+```
+
+It produces the following output:
+
+![Stacked columns](./images/charts-columns-block-frac.png)
 
 # `charts/columns/block-frac-grouped.js`
 
