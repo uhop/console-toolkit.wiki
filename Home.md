@@ -1,4 +1,4 @@
-`console-painter` is a toolkit that provides a set of utilities to produce fancy console output.
+`console-toolkit` is a toolkit that provides a set of utilities to produce fancy console output.
 Create a compelling user experience with [TUI](https://en.wikipedia.org/wiki/Text-based_user_interface),
 write [CLI](https://en.wikipedia.org/wiki/Command-line_interface) applications with ease.
 

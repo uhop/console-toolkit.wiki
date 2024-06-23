@@ -1,9 +1,9 @@
-The [draw-block.js](https://github.com/uhop/console-painter/blob/main/src/draw-block.js) module provides
+The [draw-block.js](https://github.com/uhop/console-toolkit/blob/main/src/draw-block.js) module provides
 the `drawBlock()` function, which draws a rectangle, and its cousin `drawFrame()` function,
 which draws a frame. Both functions use a [theme](./Package:-themes).
 
 ```js
-import {drawBlock, drawFrame} from 'console-painter/draw-block.js';
+import {drawBlock, drawFrame} from 'console-toolkit/draw-block.js';
 ```
 
 Technically, they draw a frame using a block theme, then fill the interior with some symbol.

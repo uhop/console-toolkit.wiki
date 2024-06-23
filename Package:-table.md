@@ -3,7 +3,7 @@ data alignments, merging cells and more.
 
 # `table/index.js`
 
-The [table/index.js](https://github.com/uhop/console-painter/blob/main/src/table/index.js)
+The [table/index.js](https://github.com/uhop/console-toolkit/blob/main/src/table/index.js)
 is the main user-facing module. It exports other modules:
 
 * `draw` &mdash; draws table borders. Re-exported from `table/draw-borders.js`.
@@ -13,7 +13,7 @@ The default export is the `Table.make()` function that helps to define a table.
 
 # `table/draw-borders.js`
 
-The [table/draw-borders.js](https://github.com/uhop/console-painter/blob/main/src/table/draw-borders.js)
+The [table/draw-borders.js](https://github.com/uhop/console-toolkit/blob/main/src/table/draw-borders.js)
 module is used internally by the `table` package. It generates a table border as a `Box`.
 
 ## Function `draw()`
@@ -44,8 +44,8 @@ The example below shows how `draw()` can be used to draw a frame with different 
 a table with no cell:
 
 ```js
-import drawTable from 'console-painter/table/draw-borders.js';
-import lineTheme from 'console-painter/themes/lines/unicode.js';
+import drawTable from 'console-toolkit/table/draw-borders.js';
+import lineTheme from 'console-toolkit/themes/lines/unicode.js';
 
 const box1 = drawTable(lineTheme, [1, 0, 1], [1, 0, 1]);
 const box2 = drawTable(lineTheme, [2, 0, 2], [2, 0, 2]);
@@ -68,8 +68,8 @@ It produces the following output:
 `skip` can have rectangles to skip borders in terms of axes' indices:
 
 ```js
-import drawTable from 'console-painter/table/draw-borders.js';
-import lineTheme from 'console-painter/themes/lines/unicode.js';
+import drawTable from 'console-toolkit/table/draw-borders.js';
+import lineTheme from 'console-toolkit/themes/lines/unicode.js';
 
 const box = drawTable(
   lineTheme,
@@ -104,7 +104,7 @@ The module exports `draw()` by name and as the default export.
 
 # `table/table.js`
 
-The [table/table.js](https://github.com/uhop/console-painter/blob/main/src/table/table.js) module
+The [table/table.js](https://github.com/uhop/console-toolkit/blob/main/src/table/table.js) module
 provides the `Table` class.
 
 ## Class `Table`
@@ -214,9 +214,9 @@ that updates data according to the `options` argument and forms necessary object
 ### Example
 
 ```js
-import makeTable from 'console-painter/table/index.js';
-import lineTheme from 'console-painter/themes/lines/unicode-rounded.js';
-import {s} from 'console-painter/style.js';
+import makeTable from 'console-toolkit/table/index.js';
+import lineTheme from 'console-toolkit/themes/lines/unicode-rounded.js';
+import {s} from 'console-toolkit/style.js';
 
 const data = [
   [null, 'Quarter', 'Number'],

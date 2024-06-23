@@ -1,11 +1,11 @@
-The [style.js](https://github.com/uhop/console-painter/blob/main/src/style.js) module
+The [style.js](https://github.com/uhop/console-toolkit/blob/main/src/style.js) module
 provides a way to style output. It is based on [ansi/sgr-state.js](./Package:-ansi#ansisgr-statejs).
 
 It provides a simple user-friendly way to define states, and apply them either directly
 or using specialized back-quote functions.
 
 ```js
-import style, {s} from 'console-painter/style.js';
+import style, {s} from 'console-toolkit/style.js';
 
 console.log(style.bold.text('Hello, world!'));
 
@@ -144,7 +144,7 @@ Used as is they will change the foreground color.
 * The color commands defined above prefixed with `bg` - used as is they will change the background color.
 Examples: `bgRed`, `bgTrueColor(255, 0, 0)`.
 * Color commands defined in the extended color namespace prefixed with `decoration` - used as is they will change the decoration color (the underline color). Examples: `decorationRed`, `decorationHex(0xFF0000)`.
-* Various aliases (see [style.js](https://github.com/uhop/console-painter/blob/main/src/style.js) for more details). The notable ones are:
+* Various aliases (see [style.js](https://github.com/uhop/console-toolkit/blob/main/src/style.js) for more details). The notable ones are:
   * `brightBlack` is aliased as `grey` and `gray`.
   * All `grayXXX` are aliased as `greyXXX`.
   * `colorDecoration` is aliased as `decoration`.
@@ -226,7 +226,7 @@ If you want to do it automatically reverting your style changes at the end of th
 `c` is exactly like `s` but it always resets the style at the end:
 
 ```js
-import {c} from 'console-painter/style.js';
+import {c} from 'console-toolkit/style.js';
 
 console.log(c`Hello, {{red}}world!`, 'not red anymore');
 ```

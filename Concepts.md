@@ -23,9 +23,9 @@ The toolkit is build around three main concepts:
 
 The toolkit works with the following text containers:
 
-* `strings` &mdash; an array of strings. Implemented in [strings.js](https://github.com/uhop/console-painter/blob/main/src/strings.js).
-* `Box` &mdash; a rectangular box. It is an object with a `box` property. The `box` is essentially `strings` but all strings are of the same size. All smaller strings are padded with spaces or a character of your choice. Implemented in [box.js](https://github.com/uhop/console-painter/blob/main/src/box.js).
-* `Panel` &mdash; a 2D array where each element is an object containing a character and a SGR state. Implemented in [panel.js](https://github.com/uhop/console-painter/blob/main/src/panel.js).
+* `strings` &mdash; an array of strings. Implemented in [strings.js](https://github.com/uhop/console-toolkit/blob/main/src/strings.js).
+* `Box` &mdash; a rectangular box. It is an object with a `box` property. The `box` is essentially `strings` but all strings are of the same size. All smaller strings are padded with spaces or a character of your choice. Implemented in [box.js](https://github.com/uhop/console-toolkit/blob/main/src/box.js).
+* `Panel` &mdash; a 2D array where each element is an object containing a character and a SGR state. Implemented in [panel.js](https://github.com/uhop/console-toolkit/blob/main/src/panel.js).
 
 There is a simple way to convert between the three text containers.
 

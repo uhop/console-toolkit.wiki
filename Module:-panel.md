@@ -1,4 +1,4 @@
-The [panel.js](https://github.com/uhop/console-painter/blob/main/src/panel.js) module provides
+The [panel.js](https://github.com/uhop/console-toolkit/blob/main/src/panel.js) module provides
 a `Panel` class, which is a 2D array of cells corresponding to characters (one position) on the screen.
 Each cell can be empty (`null`), or an object with `symbol` and `state` properties.
 See [Concepts](./Concepts#panel).
@@ -9,7 +9,7 @@ The `Panel` class works closely with the [Box](./Module:-box) class and
 # `panel.js`
 
 ```js
-import Panel from 'console-painter/panel.js';
+import Panel from 'console-toolkit/panel.js';
 ```
 
 This module defines the `Panel` class.
@@ -17,9 +17,9 @@ This module defines the `Panel` class.
 ## Class `Panel`
 
 ```js
-import Panel from 'console-painter/panel.js';
-import Box from 'console-painter/box.js';
-import style from 'console-painter/style.js';
+import Panel from 'console-toolkit/panel.js';
+import Box from 'console-toolkit/box.js';
+import style from 'console-toolkit/style.js';
 
 const panel = new Panel(7, 5),
   box = Box.make('one\ntwo\nthree', {align: 'center'}),
@@ -134,8 +134,8 @@ with the `state`. Empty cells are assumed to have `emptySymbol` and `emptyState`
 of states is not symmetric:
 
 ```js
-import {Colors, Commands, getColor} from 'console-painter/ansi/colors.js';
-import {combineStates} from 'console-painter/ansi/sgr-state.js';
+import {Colors, Commands, getColor} from 'console-toolkit/ansi/colors.js';
+import {combineStates} from 'console-toolkit/ansi/sgr-state.js';
 
 const state1 = {bold: null, foreground: getColor(Colors.RED)};
 const state2 = {bold: Commands.BOLD, background: getColor(Colors.GREEN)};
@@ -157,7 +157,7 @@ of different sizes, the extra space of the smaller panel is padded with empty ce
 the transposed panel will be 4 by 3:
 
 ```js
-import Panel from 'console-painter/panel.js';
+import Panel from 'console-toolkit/panel.js';
 
 const panel = new Panel(3, 4);
 // ...

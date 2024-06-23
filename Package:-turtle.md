@@ -2,7 +2,7 @@ The `turtle` package implements the venerable [Turtle graphics](https://en.wikip
 
 # `turtle/index.js` AKA `turtle`
 
-This is the main user-facing module: [turtle/index.js](https://github.com/uhop/console-painter/blob/main/src/turtle/index.js). It exposes other modules:
+This is the main user-facing module: [turtle/index.js](https://github.com/uhop/console-toolkit/blob/main/src/turtle/index.js). It exposes other modules:
 
 * `turtle/turtle.js` defines the `Turtle` class, which is exposed by name and as the default export.
 * `turtle/draw-unicode.js` defines the `draw()` function, which is exposed by name.
@@ -12,7 +12,7 @@ See the corresponding objects below for more details.
 
 # `turtle/turtle.js`
 
-The [turtle/turtle.js](https://github.com/uhop/console-painter/blob/main/src/turtle/turtle.js)
+The [turtle/turtle.js](https://github.com/uhop/console-toolkit/blob/main/src/turtle/turtle.js)
 defines the main class.
 
 ## Class `Turtle`
@@ -164,7 +164,7 @@ The `Turtle` class is exposed by name and as the default export.
 
 # `turtle/draw-line-art.js`
 
-The [turtle/draw-line-art.js](https://github.com/uhop/console-painter/blob/main/src/turtle/draw-line-art.js)
+The [turtle/draw-line-art.js](https://github.com/uhop/console-toolkit/blob/main/src/turtle/draw-line-art.js)
 defines a function that takes a turtle object and a line theme and draws a picture
 in a box.
 
@@ -182,7 +182,7 @@ The `draw()` function is exposed by name and as the default export.
 
 # `turtle/draw-unicode.js`
 
-The [turtle/draw-unicode.js](https://github.com/uhop/console-painter/blob/main/src/turtle/draw-unicode.js)
+The [turtle/draw-unicode.js](https://github.com/uhop/console-toolkit/blob/main/src/turtle/draw-unicode.js)
 defines a function that takes a turtle object and produces a picture using Unicode
 line characters. Unlike the `draw()` function in `turtle/draw-line-art.js` above, this module does not
 support line themes but can render "impossible" configurations for table drawings.

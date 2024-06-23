@@ -2,7 +2,7 @@ The `spinner` package provides a foundation for updatable texts, including spinn
 
 # `spinner/index.js`
 
-The [spinner/index.js](https://github.com/uhop/console-painter/blob/main/src/spinner/index.js) module is
+The [spinner/index.js](https://github.com/uhop/console-toolkit/blob/main/src/spinner/index.js) module is
 the main user-facing module of the package.
 
 The module exports:
@@ -11,12 +11,12 @@ The module exports:
 * `spin()` function of `spinner/spin.js` module exported by name and as the default export.
 
 ```js
-import spin, {Spinner} from 'console-painter/spinner/index.js';
+import spin, {Spinner} from 'console-toolkit/spinner/index.js';
 ```
 
 # `spinner/spinner.js`
 
-The [spinner/spinner.js](https://github.com/uhop/console-painter/blob/main/src/spinner/spinner.js) module
+The [spinner/spinner.js](https://github.com/uhop/console-toolkit/blob/main/src/spinner/spinner.js) module
 provides the `SpinnerBase` and `Spinner` classes. The former serves as a foundation for updatable texts.
 The latter can be instantiated with a spinner definition.
 
@@ -77,14 +77,14 @@ This class is used to create spinners defined in `spinner/spinners.js` (see belo
 
 # `spinner/spin.js`
 
-The [spinner/spin.js](https://github.com/uhop/console-painter/blob/main/src/spinner/spin.js) module
+The [spinner/spin.js](https://github.com/uhop/console-toolkit/blob/main/src/spinner/spin.js) module
 provides the `spin()` function, which is a back-quote function to create an updatable string. It returns
 a specialized object based on the `SpinnerBase` class.
 
 ```js
-import spin, {Spinner} from 'console-painter/spinner/index.js';
-import {bouncingBall} from 'console-painter/spinner/spinners.js';
-import {Updater} from 'console-painter/output/updater.js';
+import spin, {Spinner} from 'console-toolkit/spinner/index.js';
+import {bouncingBall} from 'console-toolkit/spinner/spinners.js';
+import {Updater} from 'console-toolkit/output/updater.js';
 
 const spinner = spin`Spinner: [${new Spinner()}], ${new Spinner(bouncingBall)}, state: ${state => state}`;
 const updater = new Updater(spinner);
@@ -112,5 +112,5 @@ The following arguments are supported:
 
 # `spinner/spinners.js`
 
-The [spinner/spinners.js](https://github.com/uhop/console-painter/blob/main/src/spinner/spinners.js) module
+The [spinner/spinners.js](https://github.com/uhop/console-toolkit/blob/main/src/spinner/spinners.js) module
 exports a collection of spinner definitions. See file for more details.

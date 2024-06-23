@@ -3,7 +3,7 @@ off. It contrasts with the [turtle](./Package:-turtle) package, which is based o
 
 # `plot/index.js` AKA `plot`
 
-The [plot/index.js](https://github.com/uhop/console-painter/blob/main/src/plot/index.js) module
+The [plot/index.js](https://github.com/uhop/console-toolkit/blob/main/src/plot/index.js) module
 is the main entry point for the `plot` package. It exposes other modules in this directory:
 
 * Exports the `Bitmap` class from `plot/bitmap.js` by name and as the default export.
@@ -16,9 +16,9 @@ is the main entry point for the `plot` package. It exposes other modules in this
 If you don't need the whole package, you can import individual files.
 
 ```js
-import Bitmap from 'console-painter/plot/bitmap.js';
+import Bitmap from 'console-toolkit/plot/bitmap.js';
 
-// extract from https://github.com/uhop/console-painter/blob/main/tests/test-plot.js
+// extract from https://github.com/uhop/console-toolkit/blob/main/tests/test-plot.js
 
 const bmp = new Bitmap(27, 14)
   .rect(2, 1, 24, 12)
@@ -45,7 +45,7 @@ It produces:
 
 # `plot/bitmap.js`
 
-The [plot/bitmap.js](https://github.com/uhop/console-painter/blob/main/src/plot/bitmap.js) module
+The [plot/bitmap.js](https://github.com/uhop/console-toolkit/blob/main/src/plot/bitmap.js) module
 is the heart of the `plot` package. It implements a bitmap canvas as an array of integer numbers,
 where each number represents a block of the bitmap. For example, by default each number uses
 25 bits representing a 5 by 5 rectangular block.
@@ -96,7 +96,7 @@ The `Bitmap` class is exported by name and as the default export.
 
 # `plot/draw-line.js`
 
-The [plot/draw-line.js](https://github.com/uhop/console-painter/blob/main/src/plot/draw-line.js) module
+The [plot/draw-line.js](https://github.com/uhop/console-toolkit/blob/main/src/plot/draw-line.js) module
 provides a `drawLine()` fiuntion to draw lines.
 
 # Function `drawLine()`
@@ -111,7 +111,7 @@ The `drawLine()` function is exported by name and as the default export.
 
 # `plot/draw-rect.js`
 
-The [plot/draw-rect.js](https://github.com/uhop/console-painter/blob/main/src/plot/draw-rect.js) module
+The [plot/draw-rect.js](https://github.com/uhop/console-toolkit/blob/main/src/plot/draw-rect.js) module
 provides a `drawRect()` function to draw rectangles.
 
 ## Function `drawRect()`
@@ -126,7 +126,7 @@ The `drawRect()` function is exported by name and as the default export.
 
 # `plot/to-quads.js`
 
-The [plot/to-quads.js](https://github.com/uhop/console-painter/blob/main/src/plot/to-quads.js) module
+The [plot/to-quads.js](https://github.com/uhop/console-toolkit/blob/main/src/plot/to-quads.js) module
 provides a `toQuads()` function to convert a bitmap to a `Box` using the Unicode quadrant symbols.
 
 ## Function `toQuads()`

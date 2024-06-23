@@ -6,7 +6,7 @@ below.
 
 # `ansi/index.js` AKA `ansi`
 
-This is the main user-facing module: [ansi/index.js](https://github.com/uhop/console-painter/blob/main/src/ansi/index.js).
+This is the main user-facing module: [ansi/index.js](https://github.com/uhop/console-toolkit/blob/main/src/ansi/index.js).
 It exposes other modules in this directory: `ansi/csi.js` and `ansi/sgr.js`.
 Additionally it exports a few constants (see the file for details). The most important ones:
 
@@ -20,7 +20,7 @@ Additionally it exports a few constants (see the file for details). The most imp
 
 # `ansi/csi.js`
 
-The module [ansi/csi.js](https://github.com/uhop/console-painter/blob/main/src/ansi/csi.js)
+The module [ansi/csi.js](https://github.com/uhop/console-toolkit/blob/main/src/ansi/csi.js)
 provides CSI sequences (including SGR defined in `ansi/sgr.js`).
 See [CSI](https://en.wikipedia.org/wiki/ANSI_escape_code#CSIsection) for more details.
 
@@ -70,7 +70,7 @@ Again, some codes are similar to ones defined in `ansi/index.js` but actually di
 
 # `ansi/sgr.js`
 
-The module [ansi/sgr.js](https://github.com/uhop/console-painter/blob/main/src/ansi/sgr.js)
+The module [ansi/sgr.js](https://github.com/uhop/console-toolkit/blob/main/src/ansi/sgr.js)
 provides SGR sequences and defined all supporting constants and functions.
 See [SGR](https://en.wikipedia.org/wiki/ANSI_escape_code#SGR) for more details and
 the file itself.
@@ -151,7 +151,7 @@ forming a color command. It is used as a sanitizer for color inputs.
 
 # `ansi/sgr-state.js`
 
-The module [ansi/sgr-state.js](https://github.com/uhop/console-painter/blob/main/src/ansi/sgr-state.js)
+The module [ansi/sgr-state.js](https://github.com/uhop/console-toolkit/blob/main/src/ansi/sgr-state.js)
 is the most important user-facing module: it defines a state machine for SGR sequences. See the file
 to learn the implementation.
 
@@ -238,7 +238,7 @@ replaces all SGR sequences with their optimized versions preserving other text.
 
 # `ansi/sgr-constants.js`
 
-The [ansi/sgr-constants.js](https://github.com/uhop/console-painter/blob/main/src/ansi/sgr-constants.js)
+The [ansi/sgr-constants.js](https://github.com/uhop/console-toolkit/blob/main/src/ansi/sgr-constants.js)
 module exports most commonly used SGR commands as string constants. See the file for more details.
 
 The provided commands:

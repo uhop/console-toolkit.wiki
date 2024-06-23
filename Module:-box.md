@@ -1,4 +1,4 @@
-The [box.js](https://github.com/uhop/console-painter/blob/main/src/box.js) module provides
+The [box.js](https://github.com/uhop/console-toolkit/blob/main/src/box.js) module provides
 a `Box` class, which is a wrapper around an array of strings. See [Concepts](./Concepts#box)
 for more details.
 

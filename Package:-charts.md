@@ -41,8 +41,8 @@ For example, column charts don't use `label` property, while block-based charts 
 
 `colorState` and `state` are combined together to form the final state object in this order.
 
-All bar charts can be found in [bars/](https://github.com/uhop/console-painter/blob/main/src/charts/bars/).
-All column charts can be found in [columns/](https://github.com/uhop/console-painter/blob/main/src/charts/columns/).
+All bar charts can be found in [bars/](https://github.com/uhop/console-toolkit/blob/main/src/charts/bars/).
+All column charts can be found in [columns/](https://github.com/uhop/console-toolkit/blob/main/src/charts/columns/).
 
 All charts are represented by drawing functions, which return strings and look like this: `drawBarChart(values, width, options)`.
 
@@ -75,7 +75,7 @@ The `options` argument is an object with the following properties:
 Example:
 
 ```js
-import drawChart from 'console-painter/charts/bars/plain.js';
+import drawChart from 'console-toolkit/charts/bars/plain.js';
 
 console.log('Stacked bars:');
 
@@ -96,7 +96,7 @@ All chart modules export `drawChart()` function by name and as the default expor
 
 # `charts/bars/plain.js`
 
-The [charts/bars/plain.js](https://github.com/uhop/console-painter/blob/main/src/charts/bars/plain.js)
+The [charts/bars/plain.js](https://github.com/uhop/console-toolkit/blob/main/src/charts/bars/plain.js)
 module draws a chart with stacked bars.
 
 The module exports two functions used to draw individual items: `defaultDrawItem()` and `drawItemLabel()`.
@@ -110,9 +110,9 @@ to draw the label. It converts colors to background colors to create its effect.
 ## Example
 
 ```js
-import drawChart, {drawItemLabel} from 'console-painter/charts/bars/plain.js';
-import style from 'console-painter/style.js';
-import Box from 'console-painter/box.js';
+import drawChart, {drawItemLabel} from 'console-toolkit/charts/bars/plain.js';
+import style from 'console-toolkit/style.js';
+import Box from 'console-toolkit/box.js';
 
 const data = [
   [2, 1, 2],
@@ -151,14 +151,14 @@ It produces the following output:
 
 # `charts/bars/plain-grouped.js`
 
-The [charts/bars/plain-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/bars/plain-grouped.js)
+The [charts/bars/plain-grouped.js](https://github.com/uhop/console-toolkit/blob/main/src/charts/bars/plain-grouped.js)
 module draws a chart with grouped bars. See `charts/bars/plain.js` for details.
 
 ## Example
 
 ```js
-import drawChart from 'console-painter/charts/bars/plain-grouped.js';
-import Box from 'console-painter/box.js';
+import drawChart from 'console-toolkit/charts/bars/plain-grouped.js';
+import Box from 'console-toolkit/box.js';
 
 const data = [
   [2.1, 1.9, 2.2],
@@ -181,7 +181,7 @@ It produces the following output:
 
 # `charts/bars/frac-grouped.js`
 
-The [charts/bars/frac-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/bars/frac-grouped.js)
+The [charts/bars/frac-grouped.js](https://github.com/uhop/console-toolkit/blob/main/src/charts/bars/frac-grouped.js)
 module draws a chart with grouped fractional bars. The width of each bar is accurate up to 1/8th of
 a character.
 
@@ -192,7 +192,7 @@ Currently it doesn't support `reverse` option.
 ## Example
 
 ```js
-import drawChart from 'console-painter/charts/bars/frac-grouped.js';
+import drawChart from 'console-toolkit/charts/bars/frac-grouped.js';
 
 const data = [
   [2.1, 1.9, 2.2],
@@ -210,7 +210,7 @@ It produces the following output:
 
 # `charts/bars/block.js`
 
-The [charts/bars/block.js](https://github.com/uhop/console-painter/blob/main/src/charts/bars/block.js)
+The [charts/bars/block.js](https://github.com/uhop/console-toolkit/blob/main/src/charts/bars/block.js)
 module draws a chart with block-based bars.
 
 Such bars consists of two major parts: a frame and a body. The body is filled with solid full blocks.
@@ -224,8 +224,8 @@ These symbols can be specified in the `blockTheme` option. See [Module: draw-blo
 ## Example
 
 ```js
-import drawChart from 'console-painter/charts/bars/block.js';
-import Box from 'console-painter/box.js';
+import drawChart from 'console-toolkit/charts/bars/block.js';
+import Box from 'console-toolkit/box.js';
 
 const data = [
   [2, 1, 2],
@@ -254,14 +254,14 @@ It produces the following output:
 
 # `charts/bars/block-grouped.js`
 
-The [charts/bars/block-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/bars/block-grouped.js)
+The [charts/bars/block-grouped.js](https://github.com/uhop/console-toolkit/blob/main/src/charts/bars/block-grouped.js)
 module draws a chart with grouped block-based bars. See `charts/bars/block.js` for details.
 
 ## Example
 
 ```js
-import drawChart from 'console-painter/charts/bars/block-grouped.js';
-import Box from 'console-painter/box.js';
+import drawChart from 'console-toolkit/charts/bars/block-grouped.js';
+import Box from 'console-toolkit/box.js';
 
 const data = [
   [2.1, 1.9, 2.2],
@@ -284,15 +284,15 @@ It produces the following output:
 
 # `charts/bars/block-frac.js`
 
-The [charts/bars/block-frac.js](https://github.com/uhop/console-painter/blob/main/src/charts/bars/block-frac.js)
+The [charts/bars/block-frac.js](https://github.com/uhop/console-toolkit/blob/main/src/charts/bars/block-frac.js)
 module draws a chart with block-based fractional bars. This chart can use a fractional height for bars
 specified by the `rectSize` option. See `charts/bars/block.js` for details.
 
 ## Example
 
 ```js
-import drawChart from 'console-painter/charts/bars/block-frac.js';
-import Box from 'console-painter/box.js';
+import drawChart from 'console-toolkit/charts/bars/block-frac.js';
+import Box from 'console-toolkit/box.js';
 
 const data = [
   [2, 1, 2],
@@ -321,14 +321,14 @@ It produces the following output:
 
 # `charts/bars/block-frac-grouped.js`
 
-The [charts/bars/block-frac-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/bars/block-frac-grouped.js)
+The [charts/bars/block-frac-grouped.js](https://github.com/uhop/console-toolkit/blob/main/src/charts/bars/block-frac-grouped.js)
 module draws a chart with grouped block-based fractional bars. See `charts/bars/block-frac.js` for details.
 
 ## Example
 
 ```js
-import drawChart from 'console-painter/charts/bars/block-frac-grouped.js';
-import Box from 'console-painter/box.js';
+import drawChart from 'console-toolkit/charts/bars/block-frac-grouped.js';
+import Box from 'console-toolkit/box.js';
 
 const data = [
   [2.1, 1.9, 2.2],
@@ -351,13 +351,13 @@ It produces the following output:
 
 # `charts/columns/plain.js`
 
-The [charts/columns/plain.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/plain.js)
+The [charts/columns/plain.js](https://github.com/uhop/console-toolkit/blob/main/src/charts/columns/plain.js)
 module draws a chart with stacked columns.
 
 ## Example
 
 ```js
-import drawChart from 'console-painter/charts/columns/plain.js';
+import drawChart from 'console-toolkit/charts/columns/plain.js';
 
 const data = [
   [2, 1, 2],
@@ -385,13 +385,13 @@ It produces the following output:
 
 # `charts/columns/plain-grouped.js`
 
-The [charts/columns/plain-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/plain-grouped.js)
+The [charts/columns/plain-grouped.js](https://github.com/uhop/console-toolkit/blob/main/src/charts/columns/plain-grouped.js)
 module draws a chart with grouped columns. See `charts/columns/plain.js` for details.
 
 ## Example
 
 ```js
-import drawChart from 'console-painter/charts/columns/plain-grouped.js';
+import drawChart from 'console-toolkit/charts/columns/plain-grouped.js';
 
 const data = [
   [2.1, 1.9, 2.2],
@@ -413,14 +413,14 @@ It produces the following output:
 
 # `charts/columns/frac-grouped.js`
 
-The [charts/columns/frac-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/frac-grouped.js)
+The [charts/columns/frac-grouped.js](https://github.com/uhop/console-toolkit/blob/main/src/charts/columns/frac-grouped.js)
 module draws a chart with grouped fractional columns. The width of each column is accurate up to 1/8th of
 a character. See its sister module `charts/bars/frac-grouped.js` for details.
 
 ## Example
 
 ```js
-import drawChart from 'console-painter/charts/columns/frac-grouped.js';
+import drawChart from 'console-toolkit/charts/columns/frac-grouped.js';
 
 const data = [
   [2.1, 1.9, 2.2],
@@ -438,13 +438,13 @@ It produces the following output:
 
 # `charts/columns/block.js`
 
-The [charts/columns/block.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/block.js)
+The [charts/columns/block.js](https://github.com/uhop/console-toolkit/blob/main/src/charts/columns/block.js)
 module draws a chart with block-based columns. See its sister module `charts/bars/block.js` for details.
 
 ## Example
 
 ```js
-import drawChart from 'console-painter/charts/columns/block.js';
+import drawChart from 'console-toolkit/charts/columns/block.js';
 
 const data = [
   [2, 1, 2],
@@ -472,13 +472,13 @@ It produces the following output:
 
 # `charts/columns/block-grouped.js`
 
-The [charts/columns/block-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/block-grouped.js)
+The [charts/columns/block-grouped.js](https://github.com/uhop/console-toolkit/blob/main/src/charts/columns/block-grouped.js)
 module draws a chart with grouped block-based columns. See `charts/columns/block.js` for details.
 
 ## Example
 
 ```js
-import drawChart from 'console-painter/charts/columns/block-grouped.js';
+import drawChart from 'console-toolkit/charts/columns/block-grouped.js';
 
 const data = [
   [2.1, 1.9, 2.2],
@@ -500,14 +500,14 @@ It produces the following output:
 
 # `charts/columns/block-frac.js`
 
-The [charts/columns/block-frac.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/block-frac.js)
+The [charts/columns/block-frac.js](https://github.com/uhop/console-toolkit/blob/main/src/charts/columns/block-frac.js)
 module draws a chart with block-based fractional columns. See its sister module `charts/bars/block-frac.js` for details.
 
 ## Example
 
 ```js
-import drawChart from 'console-painter/charts/columns/block-frac.js';
-import Box from 'console-painter/box.js';
+import drawChart from 'console-toolkit/charts/columns/block-frac.js';
+import Box from 'console-toolkit/box.js';
 
 const data = [
   [2, 1, 2],
@@ -536,14 +536,14 @@ It produces the following output:
 
 # `charts/columns/block-frac-grouped.js`
 
-The [charts/columns/block-frac-grouped.js](https://github.com/uhop/console-painter/blob/main/src/charts/columns/block-frac-grouped.js)
+The [charts/columns/block-frac-grouped.js](https://github.com/uhop/console-toolkit/blob/main/src/charts/columns/block-frac-grouped.js)
 module draws a chart with grouped block-based fractional columns. See `charts/columns/block-frac.js` for details.
 
 ## Example
 
 ```js
-import drawChart from 'console-painter/charts/columns/block-frac-grouped.js';
-import Box from 'console-painter/box.js';
+import drawChart from 'console-toolkit/charts/columns/block-frac-grouped.js';
+import Box from 'console-toolkit/box.js';
 
 const data = [
   [2.1, 1.9, 2.2],
@@ -566,7 +566,7 @@ It produces the following output:
 
 # `charts/themes/default.js`
 
-The [charts/themes/default.js](https://github.com/uhop/console-painter/blob/main/src/charts/themes/default.js)
+The [charts/themes/default.js](https://github.com/uhop/console-toolkit/blob/main/src/charts/themes/default.js)
 module contains the default chart theme. It will be used if no other theme is specified.
 
 A theme is defined by an array of objects, which mixed in with data objects defined above.
@@ -593,9 +593,9 @@ a data object initially, then a custom theme is merged, then a custom data objec
 ## Example
 
 ```js
-import drawChart from 'console-painter/charts/bars/plain.js';
-import style from 'console-painter/style.js';
-import {shades} from 'console-painter/symbols.js';
+import drawChart from 'console-toolkit/charts/bars/plain.js';
+import style from 'console-toolkit/style.js';
+import {shades} from 'console-toolkit/symbols.js';
 
 const data = [
   [2, 1, 2],

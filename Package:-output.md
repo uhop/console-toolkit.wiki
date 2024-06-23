@@ -2,7 +2,7 @@ The `output` package provides helpers to output text to the console.
 
 # `output/show.js`
 
-The [output/show.js](https://github.com/uhop/console-painter/blob/main/src/output/show.js) module
+The [output/show.js](https://github.com/uhop/console-toolkit/blob/main/src/output/show.js) module
 provides simple helpers to output text to the console.
 
 ## Function `log()`
@@ -59,7 +59,7 @@ All functions and classes are exported by name. There is no default export.
 
 # `output/writer.js`
 
-The [output/writer.js](https://github.com/uhop/console-painter/blob/main/src/output/writer.js) module
+The [output/writer.js](https://github.com/uhop/console-toolkit/blob/main/src/output/writer.js) module
 provides a `Writer` class that can be used to write text to any `Writable` stream. It wraps
 [TTY streams](https://nodejs.org/api/tty.html#class-ttywritestream) and [streams](https://nodejs.org/api/stream.html#writable-streams). It is the souped-up version of `Out` described above.
 
@@ -149,7 +149,7 @@ The `Writer` class is exported by name and as the default export.
 
 # `output/updater.js`
 
-The [output/updater.js](https://github.com/uhop/console-painter/blob/main/src/output/updater.js) module
+The [output/updater.js](https://github.com/uhop/console-toolkit/blob/main/src/output/updater.js) module
 provides an `Updater` class that can be used to update the text on the console in place.
 
 ## Class `Updater`
@@ -217,7 +217,7 @@ If `writer.isTTY` is `false`, `update()` and `startRefreshing()` are no-ops.
 Typical usage of the class:
 
 ```js
-import {Updater} from 'console-painter/output/updater.js';
+import {Updater} from 'console-toolkit/output/updater.js';
 
 const frameSource = state => 'state: ' + state;
 
@@ -234,7 +234,7 @@ if (updater.writer.isTTY) {
 If you want to track some asynchronous operations, e.g., a downloading of a file, you can
 call `update()` on progress events (for TTY steams) and `final()` on completion.
 
-For more elaborate example see [scripts/memory.js](http://github.com/uhop/console-painter/blob/main/scripts/memory.js). An example of its output to a file:
+For more elaborate example see [scripts/memory.js](http://github.com/uhop/console-toolkit/blob/main/scripts/memory.js). An example of its output to a file:
 
 ```text
 Memory usage by this process (Press Ctrl+C to exit)

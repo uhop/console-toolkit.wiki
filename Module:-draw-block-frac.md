@@ -1,4 +1,4 @@
-The [draw-block-frac.js](https://github.com/uhop/console-painter/blob/main/src/draw-block-frac.js) module
+The [draw-block-frac.js](https://github.com/uhop/console-toolkit/blob/main/src/draw-block-frac.js) module
 draws a block with fractional dimensions: either width or height. The "real" dimension is drawn
 using 1/8th blocks.
 
@@ -12,7 +12,7 @@ using 1/8th steps (0.125).
 block (space character), if the width has a fractional part, which is close to 0 but not 0:
 
 ```js
-import {drawRealWidthBlock} from 'console-painter/draw-block-frac.js';
+import {drawRealWidthBlock} from 'console-toolkit/draw-block-frac.js';
 
 const box1 = drawRealWidthBlock(3.5, 1);
 box1.width === 4;

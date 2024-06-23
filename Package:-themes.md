@@ -28,10 +28,10 @@ called `2`, which is drawn with double line symbols. Sometimes these themes can 
 horizontal lines are drawn with `2`, while vertical lines with `1`. What sub-themes are defined
 and valid combinations depends on the theme definition.
 
-Example (from [themes/lines/ascii.js](https://github.com/uhop/console-painter/blob/main/src/themes/lines/ascii.js)):
+Example (from [themes/lines/ascii.js](https://github.com/uhop/console-toolkit/blob/main/src/themes/lines/ascii.js)):
 
 ```js
-import {populateTheme} from 'console-painter/themes/utils.js';
+import {populateTheme} from 'console-toolkit/themes/utils.js';
 
 export const theme = {};
 
@@ -70,7 +70,7 @@ populateTheme(theme, table21, 2, 1); // can draw 2 and 1 together
 
 All themes export their theme object as the default export.
 
-All examples below were generated using [scripts/table-theme.js](https://github.com/uhop/console-painter/blob/main/scripts/table-theme.js).
+All examples below were generated using [scripts/table-theme.js](https://github.com/uhop/console-toolkit/blob/main/scripts/table-theme.js).
 
 ## Unicode
 
