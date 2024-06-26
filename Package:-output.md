@@ -169,19 +169,19 @@ with TTY and non-TTY streams.
 | `isRefreshing` | boolean | `true` if the updater is periodically refreshing by timer. |
 | `startRefreshing(ms = 100)` | `this` | Starts refreshing the updater by timer. |
 | `stopRefreshing()` | `this` | Stops refreshing the updater by timer. |
-| `getFrame(state)` | string | Gets the current frame hinting the updater state. |
-| `async writeFrame(state)` | `undefined` | Writes the current frame hinting the updater state. |
+| `getFrame(state, ...args)` | string | Gets the current frame hinting the updater state. |
+| `async writeFrame(state, ...args)` | `undefined` | Writes the current frame hinting the updater state. |
 | `async done()` | `undefined` | Finishes updating: writes the epilogue and stops refreshing the updater. |
-| `async update(state = 'active')` | `this` | Updates the terminal with the current frame. |
-| `async final()` | `this` | Writes the final update and calls `done()`. |
+| `async update(state = 'active', ...args)` | `this` | Updates the terminal with the current frame. |
+| `async final(...args)` | `this` | Writes the final update and calls `done()`. |
 
 `updater` can be either a function or an object. If it is an object, it must implement
 the following methods:
 
 * `state` &mdash; The state setter. The current updater state is assigned to it.
-* `getFrame()` &mdash; The function that returns the current frame.
+* `getFrame(...args)` &mdash; The function that returns the current frame.
 
-If `updater` is a function, it is called as `updater(state)`.
+If `updater` is a function, it is called as `updater(state, ...args)`.
 
 The result of the `getFrame()` method or the `updater` function is strings or a value that can be
 converted to strings.
@@ -232,7 +232,8 @@ if (updater.writer.isTTY) {
 ```
 
 If you want to track some asynchronous operations, e.g., a downloading of a file, you can
-call `update()` on progress events (for TTY steams) and `final()` on completion.
+call `update()` on progress events (for TTY steams) and `final()` on completion. Both methods
+support variadic `...args`, which are passed through to the frame source.
 
 For more elaborate example see [scripts/memory.js](http://github.com/uhop/console-toolkit/blob/main/scripts/memory.js). An example of its output to a file:
 

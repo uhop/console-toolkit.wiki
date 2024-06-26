@@ -194,13 +194,17 @@ const fmt2 = prepareTimeFormat([2, 5, 20], 1000, true);
 
 * `value` &mdash; the time value.
 * `format` &mdash; the time format. See `prepareTimeFormat()` for details.
+  * It implements additional properties:
+    * `keepFractionAsIs` &mdash; keeps fractional part as is if `true`. Otherwise,
+      it removes trailing zeros and, if warranted, the decimal point. Defaults to `false`.
 
 The definition of the function explains how `format` is used the best:
 
 ```js
 const formatTime = (value, format) => {
   let result = (value * format.scale).toFixed(format.precision);
-  if (format.precision > 0) result = result.replace(/\.0+$/, '');
+  if (format.precision > 0 && !format.keepFractionAsIs)
+    result = result.replace(/\.0+$/, '');
   return result + format.unit;
 };
 ```
