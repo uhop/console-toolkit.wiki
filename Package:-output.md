@@ -86,7 +86,7 @@ The `Writer` class has the following members:
 | `async cursorTo(x, y)` | `this` | Moves the cursor to the specified position using absolute coordinates. |
 | `async moveCursor(dx, dy)` | `this` | Moves the cursor to the specified position using relative coordinates. |
 | `async writeString(s)` | `this` | Writes `s` to the stream respecting TTY and colors. |
-| `async write(text, sameColumn, noLastNewLine)` | `this` | Writes `text` to the stream. |
+| `async write(text, options)` | `this` | Writes `text` to the stream. |
 
 `forceColorDepth` is used to override the number of colors. If `forceColorDepth` is defined,
 SGR sequences (responsible for colors and styles) are used even for non-TTY streams.
@@ -122,15 +122,18 @@ you ever need to update text on the terminal after resizing.
 SGR sequences are preserved but other CSI sequences are removed. Otherwise, all CSI sequences
 are removed.
 
-`write(text, sameColumn, noLastNewLine)` is a function to output a text container (strings, a `Box`,
+`write(text, options)` is a function to output a text container (strings, a `Box`,
 or a `Panel` &mdash; see [Concepts](Concepts) for more details). It can stream lines to the steam as usual
 or it can draw lines on the screen in the same column advancing rows.
 
 * `text` &mdash; the text to output it can be any valid value that can be converted to strings.
-* `sameColumn` &mdash; This argument is used only for TTY streams. If `true`, the text is written in
-  the same column as the previous line. If `false`, the text is streamed as is. If `'save'`, it is treated
-  as `true` but the internal mechanism is different. See below for more details.
-* `noLastNewLine` &mdash; if `true`, the last line is not ended with a new line character.
+* `options` &mdash; an object with the following properties:
+  * `sameColumn` &mdash; This argument is used only for TTY streams. If `true`, the text is written in
+    the same column as the previous line. If `false`, the text is streamed as is. If `'save'`, it is treated
+    as `true` but the internal mechanism is different. See below for more details.
+  * `noLastNewLine` &mdash; if `true`, the last line is not ended with a new line character.
+  * `beforeLine` &mdash; the text to output before each line. Defaults to `''`.
+  * `afterLine` &mdash; the text to output after each line. Defaults to `''`.
 
 When using `sameColumn` in TTY streams, `write()` is usually preceded with `cursorTo()` or `moveCursor()`
 to specify the position where the text should be written. When `sameColumn` is `true`, the text is written
@@ -164,6 +167,10 @@ with TTY and non-TTY streams.
 | `writer` | `Writer` | The `Writer` instance to use. |
 | `prologue` | string | The text to output at the beginning. |
 | `epilogue` | string | The text to output at the end. |
+| `beforeFrame` | string | The text to output before each frame. |
+| `afterFrame` | string | The text to output after each frame. |
+| `beforeLine` | string | The text to output before each line. |
+| `afterLine` | string | The text to output after each line. |
 | `noLastNewLine` | boolean | If `true`, the last line is not ended with a new line character. |
 | `isDone` | boolean | `true` if the updater is done. |
 | `isRefreshing` | boolean | `true` if the updater is periodically refreshing by timer. |
@@ -200,10 +207,20 @@ Usually for non-TTY streams the only state used is `'final'`. No periodic update
 `constructor()`'s `options` can have the following properties:
 
 * `prologue` &mdash; the text to output before the first frame. Typically it is sequence of
-  CSI commands to prepare the terminal for updates. Examples: hide the cursor, clear the screen.
+  CSI commands to prepare the terminal for updates. Defaults to `RESET_ALL`.
+  Examples: hide the cursor, clear the screen.
 * `epilogue` &mdash; the text to output after the last frame. Typically it is sequence of
-  CSI commands. Examples: show the cursor, clear the screen.
+  CSI commands. Defaults to `RESET_ALL`. Examples: show the cursor, clear the screen.
+* `beforeFrame` &mdash; the text to output before each frame. Defaults to `''`. Examples:
+  clear the screen from the cursor before drawing a new frame.
+* `afterFrame` &mdash; the text to output after each frame. Defaults to `''`. Examples:
+  clear the screen from the cursor after drawing a new frame.
+* `beforeLine` &mdash; the text to output before each line. Defaults to `''`. Examples:
+  reset or set styles.
+* `afterLine` &mdash; the text to output after each line. Defaults to `''`. Examples:
+  clear the line from the cursor after drawing a new line.
 * `noLastNewLine` &mdash; if `true`, the last line of a frame is not ended with a new line character.
+  Defaults to `false`.
 
 `isRefreshing`, `startRefreshing()` and `stopRefreshing()` are rarely used in non-TTY streams.
 Internally they are based on the [setInterval](https://developer.mozilla.org/en-US/docs/Web/API/setInterval)
