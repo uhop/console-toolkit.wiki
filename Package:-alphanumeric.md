@@ -331,7 +331,7 @@ the following properties:
   * `percentage` &mdash; the difference in percentage formatted using `formatNumber()`.
   * `ratio` &mdash; the difference in ratio formatted using `formatNumber()`.
 
-`percentage` is calculated as `100 * (b - a) / a`, where `a` is the smaller number.
+`percentage` is calculated as `100 * Math.abs(b - a) / a`.
 
 `ratio` is calculated as `b / a`, where `a` is the smaller number.
 
