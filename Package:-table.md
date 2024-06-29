@@ -115,12 +115,29 @@ It provides the following methods:
 | Name | Return type | Description |
 |------|-------------|-------------|
 | `constructor(data, lineTheme, options)` | `Table` | Creates a new table. |
+| `hAxis` | array | The horizontal axis. |
+| `vAxis` | array | The vertical axis. |
+| `widths` | array | The widths of the cells. |
+| `heights` | array | The heights of the cells. |
+| `cells` | 2D array | The cells of the table. |
 | `draw(options)` | `Panel` | Draws the table. |
 | `toPanel(options)` | `Panel` | An alias for `draw()` |
 | `toBox(options)` | `Box` | Returns a box containing the table |
 | `toStrings(options)` | strings | Returns an array of strings |
 
-The table object is usually made by the `Table.make()` static method.
+The table object is usually made by the `Table.make()` static method. After that, you may
+update the resulting table properties to your needs, then draw it. These are updatable properties:
+
+* `hAxis` &mdash; the horizontal axis represented as an array of vertical borders.
+  For example, if your table has two columns, then `hAxis` will be an array of three borders.
+  A value can be `0` (no line), or a line sub-theme value, typically `1` (single line) or
+  `2` (double/thick line).
+* `vAxis` &mdash; the vertical axis represented as an array of horizontal borders similar to `hAxis`.
+* `widths` &mdash; the widths of the cells for each column in characters not counting the borders
+  and the cell padding.
+* `heights` &mdash; the heights of the cells for each row in characters similar to `widths`.
+
+Changing values of these properties will be reflected in the resulting table when it is drawn by `draw()`.
 
 `data` is a 2D array of values or objects representing cells. The values can be:
 
