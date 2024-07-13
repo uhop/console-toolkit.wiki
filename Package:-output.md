@@ -176,6 +176,7 @@ with TTY and non-TTY streams.
 | `isRefreshing` | boolean | `true` if the updater is periodically refreshing by timer. |
 | `startRefreshing(ms = 100)` | `this` | Starts refreshing the updater by timer. |
 | `stopRefreshing()` | `this` | Stops refreshing the updater by timer. |
+| `reset()` | `this` | Resets the updater to the initial state. |
 | `getFrame(state, ...args)` | string | Gets the current frame hinting the updater state. |
 | `async writeFrame(state, ...args)` | `undefined` | Writes the current frame hinting the updater state. |
 | `async done()` | `undefined` | Finishes updating: writes the epilogue and stops refreshing the updater. |

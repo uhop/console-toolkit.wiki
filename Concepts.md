@@ -128,7 +128,7 @@ for an SGR state. The objects, the functions and their source:
 
 | Object | Function | Source |
 |--------|----------|--------|
-| `strings` | `toStrings()` | [strings.js](./Module:-strings#stringsjs) |
+| `strings` | `toStrings()` | [strings.js](./Package:-strings#stringsjs) |
 | `Box` | `toBox()` | [box.js](./Module:-box#function-tobox) |
 | `Panel` | `toPanel()` | [panel.js](./Module:-panel#function-topanel) |
 | SGR state | `toState()` | [ansi/sgr-state.js](./Package:-ansi#ansisgr-statejs) |

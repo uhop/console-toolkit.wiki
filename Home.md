@@ -7,7 +7,7 @@ To learn more start with the [Concepts](./Concepts) document.
 The modules of the toolkit are:
 
 * Text containers:
-  * [strings](./Module:-strings) &mdash; a set of utilities to work with strings.
+  * [strings](./Package:-strings) &mdash; a set of utilities to work with strings.
     * It is the simplest text container of the toolkit: an array of strings.
   * [box](./Module:-box) &mdash; the `Box` text container.
   * [panel](./Module:-panel) &mdash; the `Panel` text container.

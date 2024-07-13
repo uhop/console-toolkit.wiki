@@ -4,7 +4,7 @@ for more details.
 
 The main difference between the `Box` class and `strings` (an array of strings)
 is that the `Box` class is wrapped around an array of strings of equal size.
-See [strings.js](./Module:-strings) for more details on `strings`.
+See [strings.js](./Package:-strings) for more details on `strings`.
 
 # `box.js`
 
@@ -25,7 +25,7 @@ The class has the following members:
 | `toStrings()` | strings | Returns `box` &mdash; the wrapped array of strings. |
 | `clone()` | `Box` | Clones the `Box` object. |
 | `toBox()` | `Box` | An alias of `clone()`. |
-| `clip(width, includeLastCommand)` | `Box` | Returns a new object with strings clipped to `width`. |
+| `clip(width, options)` | `Box` | Returns a new object with strings clipped to `width`. |
 | `removeRows(y, n)` | `Box` | Returns a new object with rows removed: `n` rows starting at `y`. |
 | `addBottom(box, {symbol = ' ', align = 'left'} = {})` | `Box` | Returns a new object with `box` added at the bottom. |
 | `addRight(box, {symbol = ' ', align = 'top'} = {})` | `Box` | Returns a new object with `box` added at the right. |
@@ -47,12 +47,12 @@ for (const line of text.box) console.log(line);
 the first string in the array. If `height` is 0, `width` is assumed to be 0.
 
 `toStrings()` returns `box`. This is the provision to convert boxes to strings by the `toStrings()`
-function of the [strings.js](./Module:-strings) module.
+function of the [strings.js](./Package:-strings) module.
 
 `clone()` and `toBox()` create a copy of a box.
 
 `clip()` clips strings to a given width. Internally it just applies `clip()` of the
-[strings.js](./Module:-strings) module. See there for more information on arguments.
+[strings.js](./Package:-strings) module. See there for more information on arguments.
 
 `addBottom()` and `addRight()` stack boxes vertically and horizontally. If boxes are of different sizes,
 the smaller ones are padded with `symbol` using the `align` argument. For example, if we stack vertically
