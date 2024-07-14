@@ -120,6 +120,26 @@ to make user experience better.
 The `getLength()` function described above is used to calculate the length of a string taking into account
 Unicode code points correctly.
 
+## Double-wide symbols
+
+Some Unicode characters are double-wide. On a screen with a monospaced font, they take up two positions.
+Unfortunately, it depends on the font and how it is designed so while it is possible to calculate
+the length, it is not possible to display them correctly on a screen with the 100% certainty.
+
+By default the toolkit assumes that all characters are single-wide. But it can use the third-party
+packages to support double-wide characters:
+
+* [emoji-regex](https://www.npmjs.com/package/emoji-regex)
+to detect double-wide emojis.
+* [get-east-asian-width](https://www.npmjs.com/package/get-east-asian-width)
+for East Asian characters.
+
+If those packages are present, the toolkit will use them to calculate the length correctly.
+It is possible to install any of them or both because they are used independently.
+
+__*Warning:*__ these packages are not 100% reliable and not guaranteed to work in all cases. They are not
+listed as the `dependencies` in `package.json`. You should install them explicitly.
+
 # Unification of arguments
 
 If a function assumes that an argument is strings, or a box, or a panel, it passes the argument through
