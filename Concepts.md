@@ -140,6 +140,8 @@ It is possible to install any of them or both because they are used independentl
 __*Warning:*__ these packages are not 100% reliable and not guaranteed to work in all cases. They are not
 listed as the `dependencies` in `package.json`. You should install them explicitly.
 
+__*Note on Bun*__: `getLength()` function uses [Bun.stringWidth()](https://bun.sh/docs/api/utils#bun-stringwidth-6-756x-faster-string-width-alternative) automatically.
+
 # Unification of arguments
 
 If a function assumes that an argument is strings, or a box, or a panel, it passes the argument through

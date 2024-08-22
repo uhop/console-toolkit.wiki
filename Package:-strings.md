@@ -25,6 +25,8 @@ For example, if your project uses emoji but not East Asian characters, you can i
 include those modules by default. And the visible width can depend on used fonts.
 Please, use this feature with caution.
 
+*Note on Bun*: `getLength()` function uses [Bun.stringWidth()](https://bun.sh/docs/api/utils#bun-stringwidth-6-756x-faster-string-width-alternative) automatically.
+
 # `strings.js`
 
 This is the main module of the `strings` package. It depends on other modules described below.
