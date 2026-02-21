@@ -5,18 +5,18 @@ blocks, tables, charts, etc.
 
 The theme structure is defined as follows:
 
-* `t` &mdash; the top row of a table consisting of three symbols: the top-left symbol,
+- `t` &mdash; the top row of a table consisting of three symbols: the top-left symbol,
   the top-middle symbol, and the top-right symbol.
-* `m` &mdash; the middle row of a table consisting of three symbols: the middle-left symbol,
+- `m` &mdash; the middle row of a table consisting of three symbols: the middle-left symbol,
   the middle-middle symbol, and the middle-right symbol.
-* `b` &mdash; the bottom row of a table consisting of three symbols: the bottom-left symbol,
+- `b` &mdash; the bottom row of a table consisting of three symbols: the bottom-left symbol,
   the bottom-middle symbol, and the bottom-right symbol.
-* `v` &mdash; the vertical separators consisting of three symbols: the left vertical separator,
+- `v` &mdash; the vertical separators consisting of three symbols: the left vertical separator,
   the internal vertical separator, and the right vertical separator.
-* `h` &mdash; the horizontal separators consisting of three symbols: the top horizontal
+- `h` &mdash; the horizontal separators consisting of three symbols: the top horizontal
   separator, the internal horizontal separator, and the bottom horizontal separator.
-* `w` &mdash; the width of a symbol. The default value is 1.
-* `f` &mdash; the fill symbol. The default value is a space (` `). It is used to fill the interior of
+- `w` &mdash; the width of a symbol. The default value is 1.
+- `f` &mdash; the fill symbol. The default value is a space (` `). It is used to fill the interior of
   a box by box drawing functions.
 
 `t`, `m`, `b`, and `v` should have the same width (`w`) for each symbol. `h` should have

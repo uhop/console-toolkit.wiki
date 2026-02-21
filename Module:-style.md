@@ -34,16 +34,16 @@ All style objects are read-only and can be saved and reused freely.
 
 The following namespaces are defined:
 
-* Color-only namespaces:
-  * `fg` - foreground colors. Example: `fg.red`.
-  * `bg` - background colors. Example: `bg.red`.
-  * `bright` - bright colors. Example: `bright.red`.
-  * `dark` - dark colors. Example: `dark.red`.
-* Extended color namespaces:
-  * `colorDecoration` - colors to decorate underlines. Example: `colorDecoration.red` or
+- Color-only namespaces:
+  - `fg` - foreground colors. Example: `fg.red`.
+  - `bg` - background colors. Example: `bg.red`.
+  - `bright` - bright colors. Example: `bright.red`.
+  - `dark` - dark colors. Example: `dark.red`.
+- Extended color namespaces:
+  - `colorDecoration` - colors to decorate underlines. Example: `colorDecoration.red` or
     `decoration.red` (using an alias).
-* Reset commands namespace:
-  * `reset` - reset other SGR commands. Example: `reset.all`, `reset.bold`.
+- Reset commands namespace:
+  - `reset` - reset other SGR commands. Example: `reset.all`, `reset.bold`.
 
 Namespaces effect only the next command. For example, `fg.red` will change the foreground to red
 but the next commands will be applied directly to the style itself.
@@ -52,39 +52,39 @@ but the next commands will be applied directly to the style itself.
 
 Extended color namespace defines the following color helpers:
 
-* Standard colors:
-  * `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`, `default`.
-  * The actual rendering of the above colors depends on an internal state defined by a possible
+- Standard colors:
+  - `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`, `default`.
+  - The actual rendering of the above colors depends on an internal state defined by a possible
     `bright` or `dark` namespace.
-* Bright colors:
-  * `brightBlack`, `brightRed`, `brightGreen`, `brightYellow`, `brightBlue`, `brightMagenta`, `brightCyan`, `brightWhite`.
-  * These colors are always bright regardless of the current namespace.
-* Dark colors:
-  * `darkBlack`, `darkRed`, `darkGreen`, `darkYellow`, `darkBlue`, `darkMagenta`, `darkCyan`, `darkWhite`.
-  * These colors are always dark regardless of the current namespace.
-* Brightness namespaces:
-  * `bright` - bright colors. Example: `bright.red`.
-  * `dark` - dark colors. Example: `dark.red`.
-* `default` - the default color. Effectively it resets the color to the terminal's default.
-* Helpers for the 256 color mode:
-  * `color(c)` - sets the color by an index.
-  * `stdRgb256(r, g, b)`, `brightStdRgb256(r, g, b)`, `darkStdRgb256(r, g, b)` - sets the standard color by RGB values. RGB values are essentially boolean values.
-  * `rgb256(r, g, b)` - sets the color by RGB values. Color components are in the range 0-255.
-  * `hex256(hex)` - sets the color by a hex value (`0xRRGGBB`). Example: `hex256(0xFF0000)`.
-  * `rgb6(r, g, b)` - sets the color by RGB values. Color components are in the range 0-5.
-  * `grayscale256(gray)` - sets the color by the grayscale value. The intensity component is in the range 0-255.
-  * `grayscale24(gray)` - sets the color by the grayscale value. The intensity component is in the range 0-23.
-* Helpers for the true color mode:
-  * `trueColor(r, g, b)` - sets the color by RGB values. Color components are in the range 0-255.
-  * `trueGrayscale(gray)` - sets the color by the grayscale value. The intensity component is in the range 0-255.
-  * `hexTrueColor(hex)` - sets the color by a hex value (`0xRRGGBB`). Example: `hexTrueColor(0xFF0000)`.
-* Helpers for the composite color mode. It depends on the set color depth and selects the color mode
+- Bright colors:
+  - `brightBlack`, `brightRed`, `brightGreen`, `brightYellow`, `brightBlue`, `brightMagenta`, `brightCyan`, `brightWhite`.
+  - These colors are always bright regardless of the current namespace.
+- Dark colors:
+  - `darkBlack`, `darkRed`, `darkGreen`, `darkYellow`, `darkBlue`, `darkMagenta`, `darkCyan`, `darkWhite`.
+  - These colors are always dark regardless of the current namespace.
+- Brightness namespaces:
+  - `bright` - bright colors. Example: `bright.red`.
+  - `dark` - dark colors. Example: `dark.red`.
+- `default` - the default color. Effectively it resets the color to the terminal's default.
+- Helpers for the 256 color mode:
+  - `color(c)` - sets the color by an index.
+  - `stdRgb256(r, g, b)`, `brightStdRgb256(r, g, b)`, `darkStdRgb256(r, g, b)` - sets the standard color by RGB values. RGB values are essentially boolean values.
+  - `rgb256(r, g, b)` - sets the color by RGB values. Color components are in the range 0-255.
+  - `hex256(hex)` - sets the color by a hex value (`0xRRGGBB`). Example: `hex256(0xFF0000)`.
+  - `rgb6(r, g, b)` - sets the color by RGB values. Color components are in the range 0-5.
+  - `grayscale256(gray)` - sets the color by the grayscale value. The intensity component is in the range 0-255.
+  - `grayscale24(gray)` - sets the color by the grayscale value. The intensity component is in the range 0-23.
+- Helpers for the true color mode:
+  - `trueColor(r, g, b)` - sets the color by RGB values. Color components are in the range 0-255.
+  - `trueGrayscale(gray)` - sets the color by the grayscale value. The intensity component is in the range 0-255.
+  - `hexTrueColor(hex)` - sets the color by a hex value (`0xRRGGBB`). Example: `hexTrueColor(0xFF0000)`.
+- Helpers for the composite color mode. It depends on the set color depth and selects the color mode
   (true color or 256-color) automatically:
-  * `rgb(r, g, b)` - sets the color by RGB values. Color components are in the range 0-255.
-  * `grayscale(gray)` - sets the color by the grayscale value. The intensity component is in the range 0-255.
-  * `hex(hex)` - sets the color by a hex value (`0xRRGGBB`). Example: `hex(0xFF0000)`.
-* Aliases:
-  * `stdRgb(r, g, b)`, `brightStdRgb(r, g, b)`, `darkStdRgb(r, g, b)` - aliases for `stdRgb256()`, `brightStdRgb256()`, `darkStdRgb256()`.
+  - `rgb(r, g, b)` - sets the color by RGB values. Color components are in the range 0-255.
+  - `grayscale(gray)` - sets the color by the grayscale value. The intensity component is in the range 0-255.
+  - `hex(hex)` - sets the color by a hex value (`0xRRGGBB`). Example: `hex(0xFF0000)`.
+- Aliases:
+  - `stdRgb(r, g, b)`, `brightStdRgb(r, g, b)`, `darkStdRgb(r, g, b)` - aliases for `stdRgb256()`, `brightStdRgb256()`, `darkStdRgb256()`.
 
 This namespace is used by the `colorDecoration` namespace and, indirectly, by the `fg` and `bg` namespaces.
 
@@ -93,8 +93,8 @@ This namespace is used by the `colorDecoration` namespace and, indirectly, by th
 Color namespace is based on the extended color namespace described above.
 It adds/redefines the following color helpers:
 
-* Standard colors:
-  * `stdRgb(r, g, b)`, `brightStdRgb(r, g, b)`, `darkStdRgb(r, g, b)` - sets the standard color by RGB values. Unlike the extended color namespace, it doesn't use 256 colors but the standard color commands.
+- Standard colors:
+  - `stdRgb(r, g, b)`, `brightStdRgb(r, g, b)`, `darkStdRgb(r, g, b)` - sets the standard color by RGB values. Unlike the extended color namespace, it doesn't use 256 colors but the standard color commands.
 
 This namespace is used by the `fg` and `bg` namespaces.
 
@@ -116,39 +116,39 @@ Example: `dark.red`.
 
 This namespace defines commands, which can be reset:
 
-* Resettable SGR commands:
-  * `font`, `bold`, `dim`, `italic`, `underline`, `blink`, `rapidBlink`, `inverse`, `hidden`, `strikeThrough`, `curlyUnderline`, `doubleUnderline`, `color`, `bgColor` `overline`, `decorationColor`.
-  Example: `reset.bold`.
-* `all` - resets all the above. Example: `reset.all`.
+- Resettable SGR commands:
+  - `font`, `bold`, `dim`, `italic`, `underline`, `blink`, `rapidBlink`, `inverse`, `hidden`, `strikeThrough`, `curlyUnderline`, `doubleUnderline`, `color`, `bgColor` `overline`, `decorationColor`.
+    Example: `reset.bold`.
+- `all` - resets all the above. Example: `reset.all`.
 
 ### Style namespace
 
 This is the interface provided directly by the `Style` class:
 
-* `constructor(initState, currentState = initState, colorDepth = 24)` - creates a new style object.
-  * The module provides a singleton exported as `style` and defined as `new Style({})`.
-  Given that style objects are read-only it usually makes sense to use it as a starting point
-  for all styling rather than creating a new object.
-* `add(string)` - adds SGR commands extracted from the string.
-* `addState(state)` - adds the state.
-* `mark(fn)` - marks the current state and calls a function with it.
-* `getInitialState(fn)` - if an optional function is provided, it is called with the initial state and the current style object is returned to continue chaining. Otherwise, the initial state is returned.
-* `getState(fn)` - if an optional function is provided, it is called with the current state and the current style object is returned to continue chaining. Otherwise, the current state is returned.
-* `colorDepth` - returns the current color depth. It can be 1, 4, 8, or 24.
-* `setColorDepth(depth)` - returns a new style object with the given color depth. It should be 1, 4, 8, or 24.
-* `text(string)` - returns the given string with the SGR commands applied.
-* `toString()` - returns the SGR commands as a string.
-* Namespaces mentioned above: `fg`, `bg`, `bright`, `dark`, `reset`, `colorDecoration`.
-* Color commands described in the color and the extended color namespaces.
-Used as is they will change the foreground color.
-* The color commands defined above prefixed with `bg` - used as is they will change the background color.
-Examples: `bgRed`, `bgTrueColor(255, 0, 0)`.
-* Color commands defined in the extended color namespace prefixed with `decoration` - used as is they will change the decoration color (the underline color). Examples: `decorationRed`, `decorationHex(0xFF0000)`.
-* Various aliases (see [style.js](https://github.com/uhop/console-toolkit/blob/main/src/style.js) for more details). The notable ones are:
-  * `brightBlack` is aliased as `grey` and `gray`.
-  * All `grayXXX` are aliased as `greyXXX`.
-  * `colorDecoration` is aliased as `decoration`.
-  * `fg` and `bg` are aliased as `foreground` and `background`.
+- `constructor(initState, currentState = initState, colorDepth = 24)` - creates a new style object.
+  - The module provides a singleton exported as `style` and defined as `new Style({})`.
+    Given that style objects are read-only it usually makes sense to use it as a starting point
+    for all styling rather than creating a new object.
+- `add(string)` - adds SGR commands extracted from the string.
+- `addState(state)` - adds the state.
+- `mark(fn)` - marks the current state and calls a function with it.
+- `getInitialState(fn)` - if an optional function is provided, it is called with the initial state and the current style object is returned to continue chaining. Otherwise, the initial state is returned.
+- `getState(fn)` - if an optional function is provided, it is called with the current state and the current style object is returned to continue chaining. Otherwise, the current state is returned.
+- `colorDepth` - returns the current color depth. It can be 1, 4, 8, or 24.
+- `setColorDepth(depth)` - returns a new style object with the given color depth. It should be 1, 4, 8, or 24.
+- `text(string)` - returns the given string with the SGR commands applied.
+- `toString()` - returns the SGR commands as a string.
+- Namespaces mentioned above: `fg`, `bg`, `bright`, `dark`, `reset`, `colorDecoration`.
+- Color commands described in the color and the extended color namespaces.
+  Used as is they will change the foreground color.
+- The color commands defined above prefixed with `bg` - used as is they will change the background color.
+  Examples: `bgRed`, `bgTrueColor(255, 0, 0)`.
+- Color commands defined in the extended color namespace prefixed with `decoration` - used as is they will change the decoration color (the underline color). Examples: `decorationRed`, `decorationHex(0xFF0000)`.
+- Various aliases (see [style.js](https://github.com/uhop/console-toolkit/blob/main/src/style.js) for more details). The notable ones are:
+  - `brightBlack` is aliased as `grey` and `gray`.
+  - All `grayXXX` are aliased as `greyXXX`.
+  - `colorDecoration` is aliased as `decoration`.
+  - `fg` and `bg` are aliased as `foreground` and `background`.
 
 ## Function `s`
 
@@ -178,7 +178,7 @@ If an argument is a function, it is called with the current style object. The re
 a style object too:
 
 ```js
-console.log(s`Hello, ${style => style.hex(0xFF0000)}world!`);
+console.log(s`Hello, ${style => style.hex(0xff0000)}world!`);
 
 const error = style.reset.all.bright.yellow.bg.red;
 console.log(s`Hello, {{save}}${style => style.addState(error.getState())}world{{restore}}!`);
@@ -235,13 +235,13 @@ console.log(c`Hello, {{red}}world!`, 'not red anymore');
 
 The module exports the following names:
 
-| Name | Description |
-|------|-------------|
+| Name          | Description                                                             |
+| ------------- | ----------------------------------------------------------------------- |
 | `RESET_STATE` | The reexport from [ansi/sgr-state.js](./Package:-ansi#ansisgr-statejs). |
-| `Style` | The main class. |
-| `style` | The singleton instance of the `Style` class. |
-| `s` | The `s` function. |
-| `c` | The `c` function. |
+| `Style`       | The main class.                                                         |
+| `style`       | The singleton instance of the `Style` class.                            |
+| `s`           | The `s` function.                                                       |
+| `c`           | The `c` function.                                                       |
 
 `style` is defined as:
 

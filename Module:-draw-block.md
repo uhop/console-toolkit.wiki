@@ -15,32 +15,32 @@ If the symbol is not specified, `drawBlock()` will use the value supplied by the
 `drawBlock(width, height, blockTheme, options)` draws a rectangle of given dimensions using
 the specified theme. The `options` argument is an object with the following properties:
 
-* `top` &mdash; the sub-theme to use for the top side of the rectangle. The default value is `1`.
-* `bottom` &mdash; the sub-theme to use for the bottom side of the rectangle. The default value
+- `top` &mdash; the sub-theme to use for the top side of the rectangle. The default value is `1`.
+- `bottom` &mdash; the sub-theme to use for the bottom side of the rectangle. The default value
   is `1`.
-* `left` &mdash; the sub-theme to use for the left side of the rectangle. The default value
+- `left` &mdash; the sub-theme to use for the left side of the rectangle. The default value
   is `1`.
-* `right` &mdash; the sub-theme to use for the right side of the rectangle. The default value
+- `right` &mdash; the sub-theme to use for the right side of the rectangle. The default value
   is `1`.
-* `vTheme` &mdash; the sub-theme to use for the vertical sides of the rectangle. The default
+- `vTheme` &mdash; the sub-theme to use for the vertical sides of the rectangle. The default
   value is `1`.
-* `hTheme` &mdash; the sub-theme to use for the horizontal sides of the rectangle. The default
+- `hTheme` &mdash; the sub-theme to use for the horizontal sides of the rectangle. The default
   value is `1`.
-* `theme` &mdash; the sub-theme to use for the entire rectangle. The default value is `1`.
-* `symbol` &mdash; the symbol to use to fill the interior of the rectangle.
+- `theme` &mdash; the sub-theme to use for the entire rectangle. The default value is `1`.
+- `symbol` &mdash; the symbol to use to fill the interior of the rectangle.
   The default value is space (' ').
 
 The algorithm to assign the sub-themes is as follows:
 
-* If `top` is not specified, use `hTheme`.
-* If `hTheme` is not specified, use `theme`.
-* If `theme` is not specified, use `1`.
+- If `top` is not specified, use `hTheme`.
+- If `hTheme` is not specified, use `theme`.
+- If `theme` is not specified, use `1`.
 
 The same algorithm is used for `bottom`. `left` and `right` are similar but use `vTheme` in
 the calculation chain.
 
 If `symbol` is not specified the `f` property of the `blockTheme` is used. If it is not specified
-by the theme  space (` `) is used.
+by the theme space (` `) is used.
 
 The return value is a `Box` object with the rectangle drawn.
 

@@ -7,8 +7,8 @@ the main user-facing module of the package.
 
 The module exports:
 
-* `Spinner` class of `spinner/spinner.js` module exported by name.
-* `spin()` function of `spinner/spin.js` module exported by name and as the default export.
+- `Spinner` class of `spinner/spinner.js` module exported by name.
+- `spin()` function of `spinner/spin.js` module exported by name and as the default export.
 
 ```js
 import spin, {Spinner} from 'console-toolkit/spinner/index.js';
@@ -24,23 +24,23 @@ The latter can be instantiated with a spinner definition.
 
 The `SpinnerBase` class has the following properties:
 
-| Name | Return type | Description |
-|------|-------------|-------------|
-| `constructor(isStarted)` | `SpinnerBase` | Creates a new `SpinnerBase` instance. |
-| `isStarted` | boolean | Returns `true` if the spinner is started. |
-| `isActive` | boolean | Returns `true` if the spinner is active. |
-| `isFinished` | boolean | Returns `true` if the spinner is finished. |
-| `state` | string | Gets/sets the state of the spinner. |
-| `reset()` | &mdash; | Resets the spinner. |
-| `nextFrameIndex(length)` | number | Gets the next frame index from `0` to `length - 1`. |
-| `getFrame()` | string | Gets the current frame. |
+| Name                     | Return type   | Description                                         |
+| ------------------------ | ------------- | --------------------------------------------------- |
+| `constructor(isStarted)` | `SpinnerBase` | Creates a new `SpinnerBase` instance.               |
+| `isStarted`              | boolean       | Returns `true` if the spinner is started.           |
+| `isActive`               | boolean       | Returns `true` if the spinner is active.            |
+| `isFinished`             | boolean       | Returns `true` if the spinner is finished.          |
+| `state`                  | string        | Gets/sets the state of the spinner.                 |
+| `reset()`                | &mdash;       | Resets the spinner.                                 |
+| `nextFrameIndex(length)` | number        | Gets the next frame index from `0` to `length - 1`. |
+| `getFrame()`             | string        | Gets the current frame.                             |
 
 `state` can be one of the following string values:
 
-* the empty string (`''`) &mdash; the spinner is not started.
-* `'active'` &mdash; the spinner is active.
-* `'paused'` &mdash; the spinner is paused.
-* `'finished'` &mdash; the spinner is finished.
+- the empty string (`''`) &mdash; the spinner is not started.
+- `'active'` &mdash; the spinner is active.
+- `'paused'` &mdash; the spinner is paused.
+- `'finished'` &mdash; the spinner is finished.
 
 `reset()` resets the spinner to its initial state.
 
@@ -56,18 +56,18 @@ The `SpinnerBase` class implements the same interface as an updater object in
 
 The `Spinner` class has the following properties:
 
-| Name | Return type | Description |
-|------|-------------|-------------|
-| `constructor(spinnerDefinition, isStarted)` | `Spinner` | Creates a new `Spinner` instance. |
+| Name                                        | Return type | Description                       |
+| ------------------------------------------- | ----------- | --------------------------------- |
+| `constructor(spinnerDefinition, isStarted)` | `Spinner`   | Creates a new `Spinner` instance. |
 
 The `Spinner` class extends `SpinnerBase` class and implements `getFrame()` method.
 
 `spinnerDefinition` is an object with the following properties:
 
-* `frames` &mdash; an array of frames. A frame could be a strings object or a value that can be coerced
+- `frames` &mdash; an array of frames. A frame could be a strings object or a value that can be coerced
   to strings. See [Concepts: strings](./Concepts#strings).
-* `notStarted` &mdash; an array of frames used when the spinner is not started. Defaults to `[' ']`.
-* `finished` &mdash; an array of frames used when the spinner is finished. Defaults to `['✓']`.
+- `notStarted` &mdash; an array of frames used when the spinner is not started. Defaults to `[' ']`.
+- `finished` &mdash; an array of frames used when the spinner is finished. Defaults to `['✓']`.
 
 This class is used to create spinners defined in `spinner/spinners.js` (see below).
 
@@ -101,10 +101,10 @@ if (updater.writer.isTTY) {
 
 The following arguments are supported:
 
-* a function &mdash; it will be called `fn(state)` and should return a string.
-* a `SpinnerBase` object &mdash; the state will be set and the `getFrame()` method is called, which should return a string.
-* an array of strings &mdash; its elements will be used sequentially.
-* a string &mdash; it will be used as is.
+- a function &mdash; it will be called `fn(state)` and should return a string.
+- a `SpinnerBase` object &mdash; the state will be set and the `getFrame()` method is called, which should return a string.
+- an array of strings &mdash; its elements will be used sequentially.
+- a string &mdash; it will be used as is.
 
 ## Exports
 

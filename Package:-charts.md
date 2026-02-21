@@ -1,20 +1,20 @@
 The `charts` package provides bar/column charts for displaying data. The charts can be classified
 into several types:
 
-* Orientation:
-  * Bar charts: horizontal rectangles.
-  * Column charts: vertical rectangles.
-* Comparative drawing:
-  * Stacked: all values are stacked on top of each other.
-  * Grouped: all values are grouped together in a cluster.
-* Drawing elements:
-  * Plain: each series is drawn with characters.
-  * Frac: each series is draw as a rectangle with fractional width or height.
-    * Uses `drawRealWidthBlock()` or `drawRealHeightBlock()` function of
+- Orientation:
+  - Bar charts: horizontal rectangles.
+  - Column charts: vertical rectangles.
+- Comparative drawing:
+  - Stacked: all values are stacked on top of each other.
+  - Grouped: all values are grouped together in a cluster.
+- Drawing elements:
+  - Plain: each series is drawn with characters.
+  - Frac: each series is draw as a rectangle with fractional width or height.
+    - Uses `drawRealWidthBlock()` or `drawRealHeightBlock()` function of
       [Module: draw-block-frac](./Module:-draw-block-frac).
-  * Block: each series is drawn as a rectangle.
-    * Uses `drawBlock()` function of [Module: draw-block](./Module:-draw-block).
-  * Block-frac: each series is drawn as a rectangle with fractional width or height
+  - Block: each series is drawn as a rectangle.
+    - Uses `drawBlock()` function of [Module: draw-block](./Module:-draw-block).
+  - Block-frac: each series is drawn as a rectangle with fractional width or height
     to provide visual gaps between series.
 
 Charts are drawn using numeric data and a theme.
@@ -22,14 +22,14 @@ Charts are drawn using numeric data and a theme.
 Logically data is a 2D array of non-negative numbers. Data is represented as an array of series.
 Series is an array of non-negative numbers, `null` (no data), or objects with the following properties:
 
-* `value` &mdash; a non-negative number. All other values will be replaced with `0`.
+- `value` &mdash; a non-negative number. All other values will be replaced with `0`.
 
 The rest of properties are optional:
 
-* `label` &mdash; a string that labels the value.
-* `colorState` &mdash; a state object. See [Package: ansi](./Package:-ansi#state) for details.
-* `state` &mdash; a state object.
-* `symbol` &mdash; a character that will be used to draw the rectangle.
+- `label` &mdash; a string that labels the value.
+- `colorState` &mdash; a state object. See [Package: ansi](./Package:-ansi#state) for details.
+- `state` &mdash; a state object.
+- `symbol` &mdash; a character that will be used to draw the rectangle.
 
 If a series has only one element in the array, it can be used directly as is. If a data
 object has just `value`, it can be represented by the value itself. For example: `[1, 2]`
@@ -51,26 +51,26 @@ array described above. `width` is the width (or height for column charts) of the
 
 The `options` argument is an object with the following properties:
 
-* `theme` &mdash; a chart theme object. It is described below.
-* `maxValue` &mdash; an optional maximum value. If not specified, the maximum value is calculated
+- `theme` &mdash; a chart theme object. It is described below.
+- `maxValue` &mdash; an optional maximum value. If not specified, the maximum value is calculated
   from the data. If it is value is `-1`, the data series will fit into `width`.
-* `gap` &mdash; an optional gap between series in characters. If not specified, the gap is 0.
-* `groupGap` &mdash; an optional gap between groups in characters. If not specified, the gap is 1.
+- `gap` &mdash; an optional gap between series in characters. If not specified, the gap is 0.
+- `groupGap` &mdash; an optional gap between groups in characters. If not specified, the gap is 1.
   This property is used only for grouped charts.
-* `initState` &mdash; an optional initial state object.
-* `reverse` &mdash; an optional flag that reverses the order of the series. This flag is used
+- `initState` &mdash; an optional initial state object.
+- `reverse` &mdash; an optional flag that reverses the order of the series. This flag is used
   to draw charts in an alternative order: from right to left or top to bottom.
-  * Bar charts always produce strings. Strings produced with `{reverse: true}` are meant to be
+  - Bar charts always produce strings. Strings produced with `{reverse: true}` are meant to be
     aligned to the right. It can be done with `Box.make(strings, {align: 'right'})`.
-* `rectSize` &mdash; an optional height of a bar (width of a column) in characters. Defaults to 1.
-* `blockTheme` &mdash; an optional block theme object. See [block themes](./Package:-themes#block-themes) for details. This property is used only for block-based charts.
-  * Additionally: `t`, `l`, `r` and `b` flags are used to draw (if set) the top, left, right and bottom borders.
-* `drawEmptyBorder` &mdash; an optional flag that draws an empty border. This property is used
+- `rectSize` &mdash; an optional height of a bar (width of a column) in characters. Defaults to 1.
+- `blockTheme` &mdash; an optional block theme object. See [block themes](./Package:-themes#block-themes) for details. This property is used only for block-based charts.
+  - Additionally: `t`, `l`, `r` and `b` flags are used to draw (if set) the top, left, right and bottom borders.
+- `drawEmptyBorder` &mdash; an optional flag that draws an empty border. This property is used
   only for block-frac-based charts. See [Module: draw-block-frac](./Module:-draw-block-frac) for details.
-* `drawItem()` &mdash; an optional function that draws an item. This property is used only by
+- `drawItem()` &mdash; an optional function that draws an item. This property is used only by
   `bars/plain.js` charts. It overlays the `label` property over an item.
-  * `truncate` &mdash; an optional flag that truncates the label if it is too long.
-  * `useEllipsis` &mdash; an optional flag that uses ellipsis if the label is too long.
+  - `truncate` &mdash; an optional flag that truncates the label if it is too long.
+  - `useEllipsis` &mdash; an optional flag that uses ellipsis if the label is too long.
 
 Example:
 
@@ -130,17 +130,14 @@ const chart2 = drawChart(data, 50, {maxValue: -1});
 for (const line of chart2) console.log(line);
 
 const labels = ['zero', 'one', 'two', 'three', 'four', 'five'];
-const dataWithLabels = data.map(series =>
-  series.map(datum => ({value: datum, label: labels[datum]})));
+const dataWithLabels = data.map(series => series.map(datum => ({value: datum, label: labels[datum]})));
 
 console.log('\nStacked bars with labels:');
-const chart3 = drawChart(dataWithLabels, 50,
-  {drawItem: drawItemLabel, initState: style.black});
+const chart3 = drawChart(dataWithLabels, 50, {drawItem: drawItemLabel, initState: style.black});
 for (const line of chart3) console.log(line);
 
 console.log('\nStacked bars with labels and reversed:');
-const chart4 = drawChart(dataWithLabels, 50,
-  {drawItem: drawItemLabel, initState: style.black, reverse: true});
+const chart4 = drawChart(dataWithLabels, 50, {drawItem: drawItemLabel, initState: style.black, reverse: true});
 const box = Box.make(chart4, {align: 'right'});
 for (const line of box.box) console.log(line);
 ```
@@ -579,13 +576,13 @@ don't use empty parts. But column charts use `Box` instances and have to fill em
 
 The default theme uses the following colors in this order:
 
-* Bright versions of colors as `colorState`: cyan, magenta, blue, yellow, green, red.
-* Dark versions of the same colors in the same order.
+- Bright versions of colors as `colorState`: cyan, magenta, blue, yellow, green, red.
+- Dark versions of the same colors in the same order.
 
 The default `empty` property defined as follows:
 
-* `symbol` &mdash; a space character (`' '`).
-* `state` &mdash; a "reset all" state object.
+- `symbol` &mdash; a space character (`' '`).
+- `state` &mdash; a "reset all" state object.
 
 The default theme serves as a foundation for other themes. Its elements are copied into
 a data object initially, then a custom theme is merged, then a custom data object is merged.
@@ -606,16 +603,14 @@ const data = [
 
 console.log('Custom theme: ASCII');
 
-const customTheme1 = [...'#=o'].
-  map(symbol => ({state: style.reset.all, symbol}));
+const customTheme1 = [...'#=o'].map(symbol => ({state: style.reset.all, symbol}));
 
 const chart1 = drawChart(data, 50, {theme: customTheme1});
 for (const line of chart1) console.log(line);
 
 console.log('\nCustom theme: shades');
 
-const customTheme2 = shades.toReversed().
-  map(symbol => ({state: style.reset.all.bright.yellow, symbol}));
+const customTheme2 = shades.toReversed().map(symbol => ({state: style.reset.all.bright.yellow, symbol}));
 
 const chart2 = drawChart(data, 50, {theme: customTheme2});
 for (const line of chart2) console.log(line);

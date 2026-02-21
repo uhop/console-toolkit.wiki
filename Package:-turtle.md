@@ -4,9 +4,9 @@ The `turtle` package implements the venerable [Turtle graphics](https://en.wikip
 
 This is the main user-facing module: [turtle/index.js](https://github.com/uhop/console-toolkit/blob/main/src/turtle/index.js). It exposes other modules:
 
-* `turtle/turtle.js` defines the `Turtle` class, which is exposed by name and as the default export.
-* `turtle/draw-unicode.js` defines the `draw()` function, which is exposed by name.
-  * The `Turtle` class is augmented with `toBox()` and `toStrings()` methods based on the `draw()` function.
+- `turtle/turtle.js` defines the `Turtle` class, which is exposed by name and as the default export.
+- `turtle/draw-unicode.js` defines the `draw()` function, which is exposed by name.
+  - The `Turtle` class is augmented with `toBox()` and `toStrings()` methods based on the `draw()` function.
 
 See the corresponding objects below for more details.
 
@@ -21,96 +21,96 @@ This is the class that is responsible for drawing.
 
 The following static members are used to specify a direction:
 
-| Name | Alias | Value |
-|------|-------|-------|
-| `RIGHT` | `EAST` |0 |
-| `DOWN` | `SOUTH` | 1 |
-| `LEFT` | `WEST` | 2 |
-| `UP` | `NORTH` | 3 |
+| Name    | Alias   | Value |
+| ------- | ------- | ----- |
+| `RIGHT` | `EAST`  | 0     |
+| `DOWN`  | `SOUTH` | 1     |
+| `LEFT`  | `WEST`  | 2     |
+| `UP`    | `NORTH` | 3     |
 
 These values are used in the `Turtle` methods.
 
 The class defines the following properties:
 
-| Name | Type | Description |
-|------|------|-------------|
-| `width` | number | The width of the canvas. |
-| `height` | number | The height of the canvas. |
-| `direction` | number | The current direction. |
-| `position` | `{x: number, y: number}` | The current position. |
-| `theme` | number or string | The current sub-theme for a line. |
-| `stack` | array | The stack used by `save()` and `restore()`. Stores `direction`, `position` and `theme`. |
+| Name        | Type                     | Description                                                                             |
+| ----------- | ------------------------ | --------------------------------------------------------------------------------------- |
+| `width`     | number                   | The width of the canvas.                                                                |
+| `height`    | number                   | The height of the canvas.                                                               |
+| `direction` | number                   | The current direction.                                                                  |
+| `position`  | `{x: number, y: number}` | The current position.                                                                   |
+| `theme`     | number or string         | The current sub-theme for a line.                                                       |
+| `stack`     | array                    | The stack used by `save()` and `restore()`. Stores `direction`, `position` and `theme`. |
 
 See the definition of a theme with sub-themes in [Package: themes](./Package:-themes).
 
 The `Turtle` class defines the following methods:
 
-| Name | Return | Description |
-|------|--------|-------------|
-| `constructor(width, height, theme = 1)` | `Turtle` | Creates a new `Turtle` of given width and height with empty cells. |
-| `reset()` | `this` | Resets the `position` to `{x: 0, y: 0}`. |
-| `set(x, y)` | `this` | Sets the `position` to `{x, y}`. |
-| `setX(x)` | `this` | Sets the `x` coordinate of the `position`. |
-| `setY(y)` | `this` | Sets the `y` coordinate of the `position`. |
-| `add(dx, dy)` | `this` | Adds `dx` and `dy` to the `position`. |
-| `addX(dx)` | `this` | Adds `dx` to the `x` coordinate of the `position`. |
-| `addY(dy)` | `this` | Adds `dy` to the `y` coordinate of the `position`. |
-| `setTheme(theme)` | `this` | Sets the `theme`. |
-| `setDirection(direction)` | `this` | Sets the `direction`. |
-| `setUp()` | `this` | Sets the `direction` to `Turtle.UP`. |
-| `setDown()` | `this` | Sets the `direction` to `Turtle.DOWN`. |
-| `setLeft()` | `this` | Sets the `direction` to `Turtle.LEFT`. |
-| `setRight()` | `this` | Sets the `direction` to `Turtle.RIGHT`. |
-| `left()` | `this` | Turns left by 90 degrees. |
-| `right()` | `this` | Turns right by 90 degrees. |
-| `save()` | `this` | Saves the current `direction`, `position` and `theme` in the `stack`. |
-| `restore()` | `this` | Restores the last `direction`, `position` and `theme` from the `stack`. |
-| `move(direction, distance)` | `this` | Moves from the current `position` in the given `direction` by `distance` drawing a line. |
-| `moveUp(distance)` | `this` | Moves from the current `position` up by `distance` drawing a line. |
-| `moveDown(distance)` | `this` | Moves from the current `position` down by `distance` drawing a line. |
-| `moveLeft(distance)` | `this` | Moves form the current `position` left by `distance` drawing a line. |
-| `moveRight(distance)` | `this` | Moves from the current `position` right by `distance` drawing a line. |
-| `forward(distance)` | `this` | Moves from the `position` in the current `direction` by `distance` drawing a line. |
-| `backward(distance)` | `this` | Moves from the `position` in the direction opposite to the current `direction` by `distance` drawing a line. |
-| `markHalf(direction)` | `this` | Draws a half-line in the current `position` in the given `direction`. |
-| `markHalfUp()` | `this` | Draws a half-line in the current `position` up. |
-| `markHalfDown()` | `this` | Draws a half-line in the current `position` down. |
-| `markHalfLeft()` | `this` | Draws a half-line in the current `position` left. |
-| `markHalfRight()` | `this` | Draws a half-line in the current `position` right. |
-| `markHalfForward()` | `this` | Draws a half-line in the current `position` in the current `direction`. |
-| `markHalfBackward()` | `this` | Draws a half-line in the current `position` in the direction opposite to the current `direction`. |
+| Name                                    | Return   | Description                                                                                                  |
+| --------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------ |
+| `constructor(width, height, theme = 1)` | `Turtle` | Creates a new `Turtle` of given width and height with empty cells.                                           |
+| `reset()`                               | `this`   | Resets the `position` to `{x: 0, y: 0}`.                                                                     |
+| `set(x, y)`                             | `this`   | Sets the `position` to `{x, y}`.                                                                             |
+| `setX(x)`                               | `this`   | Sets the `x` coordinate of the `position`.                                                                   |
+| `setY(y)`                               | `this`   | Sets the `y` coordinate of the `position`.                                                                   |
+| `add(dx, dy)`                           | `this`   | Adds `dx` and `dy` to the `position`.                                                                        |
+| `addX(dx)`                              | `this`   | Adds `dx` to the `x` coordinate of the `position`.                                                           |
+| `addY(dy)`                              | `this`   | Adds `dy` to the `y` coordinate of the `position`.                                                           |
+| `setTheme(theme)`                       | `this`   | Sets the `theme`.                                                                                            |
+| `setDirection(direction)`               | `this`   | Sets the `direction`.                                                                                        |
+| `setUp()`                               | `this`   | Sets the `direction` to `Turtle.UP`.                                                                         |
+| `setDown()`                             | `this`   | Sets the `direction` to `Turtle.DOWN`.                                                                       |
+| `setLeft()`                             | `this`   | Sets the `direction` to `Turtle.LEFT`.                                                                       |
+| `setRight()`                            | `this`   | Sets the `direction` to `Turtle.RIGHT`.                                                                      |
+| `left()`                                | `this`   | Turns left by 90 degrees.                                                                                    |
+| `right()`                               | `this`   | Turns right by 90 degrees.                                                                                   |
+| `save()`                                | `this`   | Saves the current `direction`, `position` and `theme` in the `stack`.                                        |
+| `restore()`                             | `this`   | Restores the last `direction`, `position` and `theme` from the `stack`.                                      |
+| `move(direction, distance)`             | `this`   | Moves from the current `position` in the given `direction` by `distance` drawing a line.                     |
+| `moveUp(distance)`                      | `this`   | Moves from the current `position` up by `distance` drawing a line.                                           |
+| `moveDown(distance)`                    | `this`   | Moves from the current `position` down by `distance` drawing a line.                                         |
+| `moveLeft(distance)`                    | `this`   | Moves form the current `position` left by `distance` drawing a line.                                         |
+| `moveRight(distance)`                   | `this`   | Moves from the current `position` right by `distance` drawing a line.                                        |
+| `forward(distance)`                     | `this`   | Moves from the `position` in the current `direction` by `distance` drawing a line.                           |
+| `backward(distance)`                    | `this`   | Moves from the `position` in the direction opposite to the current `direction` by `distance` drawing a line. |
+| `markHalf(direction)`                   | `this`   | Draws a half-line in the current `position` in the given `direction`.                                        |
+| `markHalfUp()`                          | `this`   | Draws a half-line in the current `position` up.                                                              |
+| `markHalfDown()`                        | `this`   | Draws a half-line in the current `position` down.                                                            |
+| `markHalfLeft()`                        | `this`   | Draws a half-line in the current `position` left.                                                            |
+| `markHalfRight()`                       | `this`   | Draws a half-line in the current `position` right.                                                           |
+| `markHalfForward()`                     | `this`   | Draws a half-line in the current `position` in the current `direction`.                                      |
+| `markHalfBackward()`                    | `this`   | Draws a half-line in the current `position` in the direction opposite to the current `direction`.            |
 
 The class defines the following aliases to accommodate various programming styles:
 
-| Name | Alias of |
-|------|----------|
-| `home()` | `reset()` |
-| `goto()` | `set()` |
-| `setPos()` | `set()` |
-| `setPosition()` | `set()` |
-| `advance()` | `add()` |
-| `lt()` | `left()` |
-| `rt()` | `right()` |
-| `fd()` | `forward()` |
-| `fwd()` | `forward()` |
-| `bk()` | `backward()` |
-| `bwd()` | `backward()` |
-| `back()` | `backward()` |
-| `setPen()` | `setTheme()` |
-| `setWidth()` | `setTheme()` |
-| `setDir()` | `setDirection()` |
-| `setNorth()` | `setUp()` |
-| `setSouth()` | `setDown()` |
-| `setWest()` | `setLeft()` |
-| `setEast()` | `setRight()` |
-| `moveNorth()` | `moveUp()` |
-| `moveSouth()` | `moveDown()` |
-| `moveWest()` | `moveLeft()` |
-| `moveEast()` | `moveRight()` |
-| `markHalfNorth()` | `markHalfUp()` |
-| `markHalfSouth()` | `markHalfDown()` |
-| `markHalfWest()` | `markHalfLeft()` |
-| `markHalfEast()` | `markHalfRight()` |
+| Name              | Alias of          |
+| ----------------- | ----------------- |
+| `home()`          | `reset()`         |
+| `goto()`          | `set()`           |
+| `setPos()`        | `set()`           |
+| `setPosition()`   | `set()`           |
+| `advance()`       | `add()`           |
+| `lt()`            | `left()`          |
+| `rt()`            | `right()`         |
+| `fd()`            | `forward()`       |
+| `fwd()`           | `forward()`       |
+| `bk()`            | `backward()`      |
+| `bwd()`           | `backward()`      |
+| `back()`          | `backward()`      |
+| `setPen()`        | `setTheme()`      |
+| `setWidth()`      | `setTheme()`      |
+| `setDir()`        | `setDirection()`  |
+| `setNorth()`      | `setUp()`         |
+| `setSouth()`      | `setDown()`       |
+| `setWest()`       | `setLeft()`       |
+| `setEast()`       | `setRight()`      |
+| `moveNorth()`     | `moveUp()`        |
+| `moveSouth()`     | `moveDown()`      |
+| `moveWest()`      | `moveLeft()`      |
+| `moveEast()`      | `moveRight()`     |
+| `markHalfNorth()` | `markHalfUp()`    |
+| `markHalfSouth()` | `markHalfDown()`  |
+| `markHalfWest()`  | `markHalfLeft()`  |
+| `markHalfEast()`  | `markHalfRight()` |
 
 ### Notes on methods
 

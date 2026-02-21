@@ -10,13 +10,13 @@ This is the main user-facing module: [ansi/index.js](https://github.com/uhop/con
 It exposes other modules in this directory: `ansi/csi.js` and `ansi/sgr.js`.
 Additionally it exports a few constants (see the file for details). The most important ones:
 
-| Name | Description |
-|------|-------------|
-| `CURSOR_SAVE` | Save the current cursor position. |
-| `CURSOR_RESTORE` | Restore the previously saved cursor position. |
-| `CURSOR_GO_UP1` | Move the cursor up one line. |
-| `CURSOR_DELETE` | Delete the character under the cursor. |
-| `ESC` | The escape character. Used to form other sequences. |
+| Name             | Description                                         |
+| ---------------- | --------------------------------------------------- |
+| `CURSOR_SAVE`    | Save the current cursor position.                   |
+| `CURSOR_RESTORE` | Restore the previously saved cursor position.       |
+| `CURSOR_GO_UP1`  | Move the cursor up one line.                        |
+| `CURSOR_DELETE`  | Delete the character under the cursor.              |
+| `ESC`            | The escape character. Used to form other sequences. |
 
 # `ansi/csi.js`
 
@@ -26,44 +26,44 @@ See [CSI](https://en.wikipedia.org/wiki/ANSI_escape_code#CSIsection) for more de
 
 The most important cursor-related ones:
 
-| Name | Description |
-|------|-------------|
-| `CURSOR_UP1` | Move the cursor up one line. |
-| `CURSOR_DOWN1` | Move the cursor down one line. |
-| `CURSOR_FORWARD1` | Move the cursor forward one character. |
-| `CURSOR_RIGHT1` | Alias of `CURSOR_FORWARD1`. |
-| `CURSOR_BACK1` | Move the cursor backward one character. |
-| `CURSOR_LEFT1` | Alias of `CURSOR_BACK1`. |
-| `CURSOR_NEXT_LINE1` | Move the cursor to the beginning of the next line. |
-| `CURSOR_PREV_LINE1` | Move the cursor to the beginning of the previous line. |
-| `CURSOR_COLUMN1` | Move the cursor to the specified column. |
-| `CURSOR_HOME` | Move the cursor to the beginning of the screen. |
-| `CURSOR_SAVE_POS` | Save the current cursor position. |
-| `CURSOR_RESTORE_POS` | Restore the previously saved cursor position. |
-| `CURSOR_NORMAL` | Show the cursor. |
-| `CURSOR_INVISIBLE` | Hide the cursor. |
+| Name                 | Description                                            |
+| -------------------- | ------------------------------------------------------ |
+| `CURSOR_UP1`         | Move the cursor up one line.                           |
+| `CURSOR_DOWN1`       | Move the cursor down one line.                         |
+| `CURSOR_FORWARD1`    | Move the cursor forward one character.                 |
+| `CURSOR_RIGHT1`      | Alias of `CURSOR_FORWARD1`.                            |
+| `CURSOR_BACK1`       | Move the cursor backward one character.                |
+| `CURSOR_LEFT1`       | Alias of `CURSOR_BACK1`.                               |
+| `CURSOR_NEXT_LINE1`  | Move the cursor to the beginning of the next line.     |
+| `CURSOR_PREV_LINE1`  | Move the cursor to the beginning of the previous line. |
+| `CURSOR_COLUMN1`     | Move the cursor to the specified column.               |
+| `CURSOR_HOME`        | Move the cursor to the beginning of the screen.        |
+| `CURSOR_SAVE_POS`    | Save the current cursor position.                      |
+| `CURSOR_RESTORE_POS` | Restore the previously saved cursor position.          |
+| `CURSOR_NORMAL`      | Show the cursor.                                       |
+| `CURSOR_INVISIBLE`   | Hide the cursor.                                       |
 
 Note that some of codes are similar to ones defined in `ansi/index.js` but actually different.
 
 The most important clearing-related ones:
 
-| Name | Description |
-|------|-------------|
-| `CLEAR_SCREEN` | Clear the screen. |
-| `CLEAR_SCREEN_ALL` | Clear the screen and scrollback buffer. |
-| `CLEAR_EOS` | Clear from the cursor to the end of the screen. |
-| `CLEAR_BOS` | Clear from the beginning of the screen to the cursor. |
-| `CLEAR_LINE` | Clear from the current line. |
-| `CLEAR_EOL` | Clear from the cursor to the end of the line. |
-| `CLEAR_BOL` | Clear from the beginning of the line to the cursor. |
+| Name               | Description                                           |
+| ------------------ | ----------------------------------------------------- |
+| `CLEAR_SCREEN`     | Clear the screen.                                     |
+| `CLEAR_SCREEN_ALL` | Clear the screen and scrollback buffer.               |
+| `CLEAR_EOS`        | Clear from the cursor to the end of the screen.       |
+| `CLEAR_BOS`        | Clear from the beginning of the screen to the cursor. |
+| `CLEAR_LINE`       | Clear from the current line.                          |
+| `CLEAR_EOL`        | Clear from the cursor to the end of the line.         |
+| `CLEAR_BOL`        | Clear from the beginning of the line to the cursor.   |
 
 The most important screen-related ones:
 
-| Name | Description |
-|------|-------------|
-| `SCREEN_SAVE` | Save the current screen. |
-| `SCREEN_RESTORE` | Restore the previously saved screen. |
-| `SCREEN_ALT_ON` | Enable the alternative screen buffer. |
+| Name             | Description                            |
+| ---------------- | -------------------------------------- |
+| `SCREEN_SAVE`    | Save the current screen.               |
+| `SCREEN_RESTORE` | Restore the previously saved screen.   |
+| `SCREEN_ALT_ON`  | Enable the alternative screen buffer.  |
 | `SCREEN_ALT_OFF` | Disable the alternative screen buffer. |
 
 Again, some codes are similar to ones defined in `ansi/index.js` but actually different.
@@ -135,11 +135,11 @@ const Commands = {
 
 The most important helper functions:
 
-| Function | Return | Description |
-|----------|--------|-------------|
-| `reset(command)` | string or `undefined` | Return a command to reset the given command. |
-| `setCommands(commands)` | string | Return a well-formed SGR sequence from the given array of commands. |
-| `colorNumber(color)` | number | Return the number of the given color. |
+| Function                | Return                | Description                                                         |
+| ----------------------- | --------------------- | ------------------------------------------------------------------- |
+| `reset(command)`        | string or `undefined` | Return a command to reset the given command.                        |
+| `setCommands(commands)` | string                | Return a well-formed SGR sequence from the given array of commands. |
+| `colorNumber(color)`    | number                | Return the number of the given color.                               |
 
 `reset()` takes a code (as a string or a number) or a name as a string (defined in `Commands` above) and returns a command to reset the given command or `undefined` if the command was not found.
 
@@ -184,14 +184,14 @@ the `Commands` constant above.
 
 Each property can have the following values:
 
-* `null` - the property is reset. It corresponds to a `RESET_XXX` command, e.g., `RESET_BOLD`.
-* `undefined` - the property is not set and we don't know its current value.
-* a string - the property is set to the given value.
-  * In most cases it is a corresponding command, e.g., `Commands.BOLD`.
-  * Some properties are overloaded and the value would be the current command in effect. For example,
+- `null` - the property is reset. It corresponds to a `RESET_XXX` command, e.g., `RESET_BOLD`.
+- `undefined` - the property is not set and we don't know its current value.
+- a string - the property is set to the given value.
+  - In most cases it is a corresponding command, e.g., `Commands.BOLD`.
+  - Some properties are overloaded and the value would be the current command in effect. For example,
     `underline` is overloaded to be `Commands.UNDERLINE`, `Commands.DOUBLE_UNDERLINE`, or
     `Commands.CURLY_UNDERLINE`.
-  * Color properties (`foreground`, `background`, `decoration`) can be command strings
+  - Color properties (`foreground`, `background`, `decoration`) can be command strings
     for standard colors, or arrays of commands for extended colors (3 elements for the 256 color mode,
     5 elements for the true color mode).
 
@@ -207,18 +207,18 @@ a state with bold text on but no other properties are changed (we don't care abo
 
 The module exposes the following functions:
 
-| Function | Return | Description |
-|----------|--------|-------------|
-| `toState(state)` | state | Sanitizes a state. |
-| `extractState(string, initState)` | state | Extracts a state from the given string and adds it to the initial state. |
-| `combineStates(...states)` | state | Combines multiple states into one in the given order. |
-| `commandToState(command)` | state | Takes an array of commands and returns a state. |
-| `addCommandsToState(state, commands)` | state | Takes an array of commands and adds them to the state. |
-| `stateToCommands(state)` | array | Takes a state and returns an array of commands. |
-| `stateTransition(prevState, nextState)` | array | Takes two states and returns an array of commands corresponding to the transition from the previous state to the next state. |
-| `stateReverseTransition(prevState, nextState)` | array | Takes two states and returns an array of commands corresponding to the reverse transition from the next state to the previous state. |
-| `stringifyCommands(commands)` | string | Takes an array of commands and returns a string representation of them as an SGR sequence. |
-| `optimize(string, initState = {})` | string | Takes an SGR sequence and an initial state and returns an optimized version of it. |
+| Function                                       | Return | Description                                                                                                                          |
+| ---------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `toState(state)`                               | state  | Sanitizes a state.                                                                                                                   |
+| `extractState(string, initState)`              | state  | Extracts a state from the given string and adds it to the initial state.                                                             |
+| `combineStates(...states)`                     | state  | Combines multiple states into one in the given order.                                                                                |
+| `commandToState(command)`                      | state  | Takes an array of commands and returns a state.                                                                                      |
+| `addCommandsToState(state, commands)`          | state  | Takes an array of commands and adds them to the state.                                                                               |
+| `stateToCommands(state)`                       | array  | Takes a state and returns an array of commands.                                                                                      |
+| `stateTransition(prevState, nextState)`        | array  | Takes two states and returns an array of commands corresponding to the transition from the previous state to the next state.         |
+| `stateReverseTransition(prevState, nextState)` | array  | Takes two states and returns an array of commands corresponding to the reverse transition from the next state to the previous state. |
+| `stringifyCommands(commands)`                  | string | Takes an array of commands and returns a string representation of them as an SGR sequence.                                           |
+| `optimize(string, initState = {})`             | string | Takes an SGR sequence and an initial state and returns an optimized version of it.                                                   |
 
 `toState()` is a sanitizer for states. When it takes `null` it returns `RESET_STATE`. If the input is
 an object with a method `getState()` it calls it and returns the result. Otherwise, it returns
@@ -243,31 +243,31 @@ module exports most commonly used SGR commands as string constants. See the file
 
 The provided commands:
 
-* Common SGR commands:
-  * `BOLD`, `DIM`, `ITALIC`, `UNDERLINE`, `BLINK`, `RAPID_BLINK`, `INVERSE`, `HIDDEN`,
+- Common SGR commands:
+  - `BOLD`, `DIM`, `ITALIC`, `UNDERLINE`, `BLINK`, `RAPID_BLINK`, `INVERSE`, `HIDDEN`,
     `STRIKETHROUGH`, `OVERLINE`.
-* Reset commands:
-  * Reset all: `RESET_ALL`, `RESET` (an alias of `RESET_ALL`).
-  * Reset individual commands with prefixing them with `RESET_`:
+- Reset commands:
+  - Reset all: `RESET_ALL`, `RESET` (an alias of `RESET_ALL`).
+  - Reset individual commands with prefixing them with `RESET_`:
     `RESET_BOLD`, `RESET_DIM`, `RESET_ITALIC`, `RESET_UNDERLINE`, `RESET_BLINK`,
     `RESET_RAPID_BLINK`, `RESET_INVERSE`, `RESET_HIDDEN`, `RESET_STRIKETHROUGH`,
     `RESET_OVERLINE`.
-  * Reset colors and fonts: `RESET_COLOR`, `RESET_BG_COLOR`, `RESET_FONT`.
-* Color commands:
-  * Foreground color names: `BLACK`, `RED`, `GREEN`, `YELLOW`, `BLUE`, `MAGENTA`, `CYAN`, `WHITE`.
-  * Bright foreground color names prefixed with `BRIGHT_`: `BRIGHT_BLACK`, `BRIGHT_RED`, `BRIGHT_GREEN`,
+  - Reset colors and fonts: `RESET_COLOR`, `RESET_BG_COLOR`, `RESET_FONT`.
+- Color commands:
+  - Foreground color names: `BLACK`, `RED`, `GREEN`, `YELLOW`, `BLUE`, `MAGENTA`, `CYAN`, `WHITE`.
+  - Bright foreground color names prefixed with `BRIGHT_`: `BRIGHT_BLACK`, `BRIGHT_RED`, `BRIGHT_GREEN`,
     `BRIGHT_YELLOW`, `BRIGHT_BLUE`, `BRIGHT_MAGENTA`, `BRIGHT_CYAN`, `BRIGHT_WHITE`.
-  * Background color names prefixed with `BG_`: `BG_BLACK`, `BG_RED`, `BG_GREEN`, `BG_YELLOW`,
+  - Background color names prefixed with `BG_`: `BG_BLACK`, `BG_RED`, `BG_GREEN`, `BG_YELLOW`,
     `BG_BLUE`, `BG_MAGENTA`, `BG_CYAN`, `BG_WHITE`.
-  * Bright background color names prefixed with `BG_BRIGHT_`: `BG_BRIGHT_BLACK`, `BG_BRIGHT_RED`,
+  - Bright background color names prefixed with `BG_BRIGHT_`: `BG_BRIGHT_BLACK`, `BG_BRIGHT_RED`,
     `BG_BRIGHT_GREEN`, `BG_BRIGHT_YELLOW`, `BG_BRIGHT_BLUE`, `BG_BRIGHT_MAGENTA`, `BG_BRIGHT_CYAN`,
     `BG_BRIGHT_WHITE`.
-  * Explicit foreground color names prefixed with `FG_`: `FG_BLACK`, `FG_RED`, `FG_GREEN`,
+  - Explicit foreground color names prefixed with `FG_`: `FG_BLACK`, `FG_RED`, `FG_GREEN`,
     `FG_YELLOW`, `FG_BLUE`, `FG_MAGENTA`, `FG_CYAN`, `FG_WHITE`.
-  * Explicit bright foreground color names prefixed with `FG_BRIGHT_`: `FG_BRIGHT_BLACK`,
+  - Explicit bright foreground color names prefixed with `FG_BRIGHT_`: `FG_BRIGHT_BLACK`,
     `FG_BRIGHT_RED`, `FG_BRIGHT_GREEN`, `FG_BRIGHT_YELLOW`, `FG_BRIGHT_BLUE`, `FG_BRIGHT_MAGENTA`,
     `FG_BRIGHT_CYAN`, `FG_BRIGHT_WHITE`.
-  * Gray aliases: `GRAY` and `GREY` as aliases of `BRIGHT_BLACK`, `BG_GRAY` and `BG_GREY` as
+  - Gray aliases: `GRAY` and `GREY` as aliases of `BRIGHT_BLACK`, `BG_GRAY` and `BG_GREY` as
     aliases of `BG_BRIGHT_BLACK`, `FG_GRAY` and `FG_GREY` as aliases of `FG_BRIGHT_BLACK`.
 
 ## Exports
