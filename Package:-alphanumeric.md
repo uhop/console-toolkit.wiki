@@ -92,11 +92,11 @@ All utilities have the following signature: `getXXX(fraction, useFractionForZero
 The following utilities are available:
 
 - `getFraction(fraction, useFractionForZero)` &mdash; uses the `fractions` table to find the symbol for the given fraction.
-- `getThird(fraction, useFractionForZero)` &mdash; uses the `thirds` table.
-- `getQuarter(fraction, useFractionForZero)` &mdash; uses the `quarters` table. AKA `getFourth()`.
-- `getFifth(fraction, useFractionForZero)` &mdash; uses the `fifths` table.
-- `getSixth(fraction, useFractionForZero)` &mdash; uses the `sixths` table.
-- `getEighth(fraction, useFractionForZero)` &mdash; uses the `eighths` table.
+- `getThirds(fraction, useFractionForZero)` &mdash; uses the `thirds` table.
+- `getQuarters(fraction, useFractionForZero)` &mdash; uses the `quarters` table. AKA `getFourths()`.
+- `getFifths(fraction, useFractionForZero)` &mdash; uses the `fifths` table.
+- `getSixths(fraction, useFractionForZero)` &mdash; uses the `sixths` table.
+- `getEighths(fraction, useFractionForZero)` &mdash; uses the `eighths` table.
 
 ## Example
 

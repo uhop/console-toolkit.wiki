@@ -78,7 +78,7 @@ The padding methods pad strings with `symbol` on specified sides.
 
 `pad()` can apply padding on all sides at once. It is more efficient than applying individual padding methods. It is modeled after the CSS padding algorithm:
 
-- `pad(t)` is equal to `pad(t, 0)`
+- `pad(t)` is equal to `pad(t, t, t, t)`
 - `pad(t, r)` is equal to `pad(t, r, t, r)`
 - `pad(t, r, b)` is equal to `pad(t, r, b, r)`
 - `pad(t, r, b, l)` uses given values for top, right, bottom, and left padding respectively.
@@ -97,6 +97,7 @@ to the `toStrings()` function of the `strings.js` module:
   - A function could return a function, but `Box.make()` restricts the recursion to 10 invocations.
 - An instance of `Box` &mdash; calls `clone()` on it and returns the result.
 - An object with the `toBox()` method &mdash; calls `toBox()` on it and returns the result.
+- An object with the `toPanel()` method &mdash; calls `toPanel()` on it, then `toBox()` on the result.
 - Anything else &mdash; passes it through `toStrings()`.
 
 At this point it deals with strings (the array of string values):

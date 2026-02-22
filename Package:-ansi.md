@@ -212,7 +212,7 @@ The module exposes the following functions:
 | `toState(state)`                               | state  | Sanitizes a state.                                                                                                                   |
 | `extractState(string, initState)`              | state  | Extracts a state from the given string and adds it to the initial state.                                                             |
 | `combineStates(...states)`                     | state  | Combines multiple states into one in the given order.                                                                                |
-| `commandToState(command)`                      | state  | Takes an array of commands and returns a state.                                                                                      |
+| `commandsToState(commands)`                    | state  | Takes an array of commands and returns a state.                                                                                      |
 | `addCommandsToState(state, commands)`          | state  | Takes an array of commands and adds them to the state.                                                                               |
 | `stateToCommands(state)`                       | array  | Takes a state and returns an array of commands.                                                                                      |
 | `stateTransition(prevState, nextState)`        | array  | Takes two states and returns an array of commands corresponding to the transition from the previous state to the next state.         |

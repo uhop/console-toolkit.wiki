@@ -34,6 +34,7 @@ This is the most elaborate text container out of three. It provides the followin
 | Name                                                       | Return  | Description                                                                                           |
 | ---------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
 | `constructor(width, height)`                               | `Panel` | Creates a new `Panel` object with empty cells.                                                        |
+| `Panel.make(s, options)`                                   | `Panel` | Creates a `Panel` from various input types (Panel, Box, string, function, etc.).                      |
 | `width`                                                    | number  | The width of the panel.                                                                               |
 | `height`                                                   | number  | The height of the panel.                                                                              |
 | `box`                                                      | array   | The 2D array of cells.                                                                                |
