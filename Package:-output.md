@@ -1,17 +1,17 @@
-The `output` package provides helpers to output text to the console.
+The `output` package provides helpers for outputting text to the console.
 
 # `output/show.js`
 
-The [output/show.js](https://github.com/uhop/console-toolkit/blob/main/src/output/show.js) module
-provides simple helpers to output text to the console.
+[output/show.js](https://github.com/uhop/console-toolkit/blob/main/src/output/show.js)
+provides simple helpers for console output.
 
 ## Function `log()`
 
-The `log()` function is a simple wrapper around `console.log()`.
+`log()` is a wrapper around `console.log()`.
 
 `log(text, options)` outputs `text` to the console:
 
-- `text` &mdash; the text to output it can be any valid value that can be converted to a `Box`.
+- `text` &mdash; any value convertible to a `Box`.
 - `options` &mdash; an object with the following properties:
   - `endOfLineCommand` &mdash; a string, which is appended at the end of the line but before the new line.
     Defaults to `\x1B[m` (`RESET_ALL`).
@@ -21,17 +21,15 @@ If `colorDepth` is less than 4 (16 colors), all CSI sequences will be removed fr
 
 ## Function `out()`
 
-`out(text, options)` outputs `text` to the console. It is very similar to `log()`, but can output
-to any `Writable` stream. For that purpose, `options` has an additional property:
+`out(text, options)` is similar to `log()` but can write to any `Writable` stream via an additional option:
 
 - `stream` &mdash; the `Writable` stream to output to. Defaults to `process.stdout`.
 
 ## Class `Out`
 
-`Out` is a class that can be used to output text to any `Writable` stream. Essentially, it is a repackaged
-version of `out()` described above.
+`Out` wraps `out()` into a reusable class bound to a stream.
 
-The class has the following members:
+Members:
 
 | Name                  | Return type | Description                                             |
 | --------------------- | ----------- | ------------------------------------------------------- |
@@ -44,14 +42,11 @@ For [TTY](https://nodejs.org/api/tty.html#writestreamistty) streams `colorDepth`
 using [stream.getColorDepth()](https://nodejs.org/api/tty.html#writestreamgetcolordepthenv).
 For other streams it is assumed to be 1.
 
-`out()` is the same as the stand-alone `out()` function above with the same parameters. The difference is
-that `options.stream` is overridden with `this.stream`, and if `options.colorDepth` is not specified,
-`this.colorDepth` is used.
+`out()` works like the stand-alone function but uses `this.stream` and falls back to `this.colorDepth`.
 
 ## Function `debug()`
 
-The `debug(string)` function is used to debug escape sequences. It prints non-printable characters in
-the hexadecimal format using `console.log()`.
+`debug(string)` prints non-printable characters in hexadecimal format via `console.log()`. Useful for debugging escape sequences.
 
 ## Exports
 
@@ -59,16 +54,16 @@ All functions and classes are exported by name. There is no default export.
 
 # `output/writer.js`
 
-The [output/writer.js](https://github.com/uhop/console-toolkit/blob/main/src/output/writer.js) module
-provides a `Writer` class that can be used to write text to any `Writable` stream. It wraps
-[TTY streams](https://nodejs.org/api/tty.html#class-ttywritestream) and [streams](https://nodejs.org/api/stream.html#writable-streams). It is the souped-up version of `Out` described above.
+[output/writer.js](https://github.com/uhop/console-toolkit/blob/main/src/output/writer.js)
+provides `Writer` — a full-featured class for writing text to any `Writable` stream,
+wrapping both [TTY](https://nodejs.org/api/tty.html#class-ttywritestream) and plain streams.
 
-When writing to a non-TTY stream, e.g., a file, all CSI escape sequences are removed automatically.
-It is possible to preserve colors and styles using the `forceColorDepth` option.
+For non-TTY streams (e.g., files), CSI escape sequences are removed automatically.
+Use `forceColorDepth` to preserve colors and styles.
 
 ## Class `Writer`
 
-The `Writer` class has the following members:
+Members:
 
 | Name                                                    | Return type           | Description                                                            |
 | ------------------------------------------------------- | --------------------- | ---------------------------------------------------------------------- |
@@ -108,9 +103,7 @@ For TTY streams, practically all accessors and methods delegate to the correspon
 | `cursorTo()`        | [cursorTo()](https://nodejs.org/api/tty.html#writestreamcursortox-y-callback)           |
 | `moveCursor()`      | [moveCursor()](https://nodejs.org/api/tty.html#writestreammovecursordx-dy-callback)     |
 
-Read the corresponding TTY documentation for more details, e.g., what arguments are required and what
-return values are expected. The documentation explains how to watch for the `resize` event if
-you ever need to update text on the terminal after resizing.
+See the Node.js TTY documentation for argument details and return values, including the `resize` event.
 
 `cleanLine(dir)` interprets `dir` as a direction for `clearLine()`:
 
@@ -122,11 +115,10 @@ you ever need to update text on the terminal after resizing.
 SGR sequences are preserved but other CSI sequences are removed. Otherwise, all CSI sequences
 are removed.
 
-`write(text, options)` is a function to output a text container (strings, a `Box`,
-or a `Panel` &mdash; see [Concepts](Concepts) for more details). It can stream lines to the steam as usual
-or it can draw lines on the screen in the same column advancing rows.
+`write(text, options)` outputs a text container (strings, `Box`, or `Panel` — see [Concepts](Concepts)).
+It can stream lines normally or draw them in place, advancing rows.
 
-- `text` &mdash; the text to output it can be any valid value that can be converted to strings.
+- `text` &mdash; any value convertible to strings.
 - `options` &mdash; an object with the following properties:
   - `sameColumn` &mdash; This argument is used only for TTY streams. If `true`, the text is written in
     the same column as the previous line. If `false`, the text is streamed as is. If `'save'`, it is treated
@@ -135,16 +127,12 @@ or it can draw lines on the screen in the same column advancing rows.
   - `beforeLine` &mdash; the text to output before each line. Defaults to `''`.
   - `afterLine` &mdash; the text to output after each line. Defaults to `''`.
 
-When using `sameColumn` in TTY streams, `write()` is usually preceded with `cursorTo()` or `moveCursor()`
-to specify the position where the text should be written. When `sameColumn` is `true`, the text is written
-line by line. After each line the cursor is moved to the beginning of the line and one row down.
-When `sameColumn` is `'save'`, before writing a line `CURSOR_SAVE_POS` is issued and after writing
-`CURSOR_RESTORE_POS` is issued, then `CURSOR_DOWN1`.
+When using `sameColumn` on TTY streams, precede `write()` with `cursorTo()` or `moveCursor()`.
+With `true`, each line is written then the cursor moves to column start + one row down.
+With `'save'`, `CURSOR_SAVE_POS`/`CURSOR_RESTORE_POS` + `CURSOR_DOWN1` are used instead.
 
-While the `'save'` option seems universal and can deal with accidental line wrapping, in some cases
-it may not be appropriate. Terminals do not support a stack for saved positions, so if your code
-already uses `CURSOR_SAVE_POS` and `CURSOR_RESTORE_POS` you should use the `true` value instead to
-avoid breaking your code.
+The `'save'` option handles accidental line wrapping but conflicts with code that already uses
+cursor save/restore (terminals don't support a stack). Use `true` in that case.
 
 ## Exports
 
@@ -152,13 +140,12 @@ The `Writer` class is exported by name and as the default export.
 
 # `output/updater.js`
 
-The [output/updater.js](https://github.com/uhop/console-toolkit/blob/main/src/output/updater.js) module
-provides an `Updater` class that can be used to update the text on the console in place.
+[output/updater.js](https://github.com/uhop/console-toolkit/blob/main/src/output/updater.js)
+provides `Updater` — a class for updating console text in place.
 
 ## Class `Updater`
 
-The `Updater` class is the main mechanism to create CLI UI with updatable sections of text. It can be used
-with TTY and non-TTY streams.
+`Updater` is the main mechanism for creating CLI UI with updatable text sections. Works with both TTY and non-TTY streams.
 
 | Name                                                        | Return type        | Description                                                              |
 | ----------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------ |
@@ -191,8 +178,7 @@ the following methods:
 
 If `updater` is a function, it is called as `updater(state, ...args)`.
 
-The result of the `getFrame()` method or the `updater` function is strings or a value that can be
-converted to strings.
+Both forms should return strings or a value convertible to strings.
 
 `state` can be one of the following string values:
 
@@ -201,9 +187,9 @@ converted to strings.
 - `'paused'` &mdash; updates are paused.
 - `'finished'` &mdash; updates are finished.
 
-The `updater` can incorporate this information into its frames.
+The `updater` can use this state to customize its frames.
 
-Usually for non-TTY streams the only state used is `'final'`. No periodic updates are done.
+For non-TTY streams, typically only `'finished'` is used — no periodic updates occur.
 
 `constructor()`'s `options` can have the following properties:
 
@@ -249,11 +235,10 @@ if (updater.writer.isTTY) {
 }
 ```
 
-If you want to track some asynchronous operations, e.g., a downloading of a file, you can
-call `update()` on progress events (for TTY steams) and `final()` on completion. Both methods
-support variadic `...args`, which are passed through to the frame source.
+To track async operations (e.g., file downloads), call `update()` on progress events (TTY)
+and `final()` on completion. Both pass variadic `...args` to the frame source.
 
-For more elaborate example see [scripts/memory.js](http://github.com/uhop/console-toolkit/blob/main/scripts/memory.js). An example of its output to a file:
+For a more elaborate example see [scripts/memory.js](http://github.com/uhop/console-toolkit/blob/main/scripts/memory.js). Sample output to a file:
 
 ```text
 Memory usage by this process (Press Ctrl+C to exit)

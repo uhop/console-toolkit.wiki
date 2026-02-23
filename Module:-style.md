@@ -1,8 +1,7 @@
 The [style.js](https://github.com/uhop/console-toolkit/blob/main/src/style.js) module
-provides a way to style output. It is based on [ansi/sgr-state.js](./Package:-ansi#ansisgr-statejs).
+provides a user-friendly way to style output, built on [ansi/sgr-state.js](./Package:-ansi#ansisgr-statejs).
 
-It provides a simple user-friendly way to define states, and apply them either directly
-or using specialized back-quote functions.
+Define styles with a chainable API and apply them directly or via tagged template literals.
 
 ```js
 import style, {s} from 'console-toolkit/style.js';
@@ -23,12 +22,10 @@ console.log(s`{{bold}}Hello, {{save.blue}}world{{restore}}!{{reset.all}}`);
 
 ## Class `Style`
 
-The `Style` class provides a chainable way to define states. It defines SGR commands defined in
-[ansi/sgr.js](./Package:-ansi#ansisgrjs) as getters and methods converting them from
-the snake case to the camel case, e.g., `RESET_ALL` to `resetAll` and `BOLD` to `bold`.
-The color names are also defined to change colors.
-Additionally it provides helpers to define custom colors and some helpful namespaces
-to make commands more readable.
+The `Style` class provides a chainable API for defining SGR states. SGR commands from
+[ansi/sgr.js](./Package:-ansi#ansisgrjs) are exposed as camelCase getters and methods
+(e.g., `RESET_ALL` → `resetAll`, `BOLD` → `bold`). Color names, custom color helpers,
+and namespaces are also provided.
 
 All style objects are read-only and can be saved and reused freely.
 
@@ -45,12 +42,12 @@ The following namespaces are defined:
 - Reset commands namespace:
   - `reset` - reset other SGR commands. Example: `reset.all`, `reset.bold`.
 
-Namespaces effect only the next command. For example, `fg.red` will change the foreground to red
-but the next commands will be applied directly to the style itself.
+Namespaces affect only the next command. For example, `fg.red` changes the foreground to red,
+but subsequent commands apply directly to the style itself.
 
 ### Extended color namespace
 
-Extended color namespace defines the following color helpers:
+The extended color namespace defines these color helpers:
 
 - Standard colors:
   - `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`, `default`.
@@ -78,8 +75,7 @@ Extended color namespace defines the following color helpers:
   - `trueColor(r, g, b)` - sets the color by RGB values. Color components are in the range 0-255.
   - `trueGrayscale(gray)` - sets the color by the grayscale value. The intensity component is in the range 0-255.
   - `hexTrueColor(hex)` - sets the color by a hex value (`0xRRGGBB`). Example: `hexTrueColor(0xFF0000)`.
-- Helpers for the composite color mode. It depends on the set color depth and selects the color mode
-  (true color or 256-color) automatically:
+- Composite color helpers (auto-select true color or 256-color based on color depth):
   - `rgb(r, g, b)` - sets the color by RGB values. Color components are in the range 0-255.
   - `grayscale(gray)` - sets the color by the grayscale value. The intensity component is in the range 0-255.
   - `hex(hex)` - sets the color by a hex value (`0xRRGGBB`). Example: `hex(0xFF0000)`.
@@ -90,8 +86,7 @@ This namespace is used by the `colorDecoration` namespace and, indirectly, by th
 
 ### Color namespace
 
-Color namespace is based on the extended color namespace described above.
-It adds/redefines the following color helpers:
+The color namespace extends the extended color namespace above, adding/redefining:
 
 - Standard colors:
   - `stdRgb(r, g, b)`, `brightStdRgb(r, g, b)`, `darkStdRgb(r, g, b)` - sets the standard color by RGB values. Unlike the extended color namespace, it doesn't use 256 colors but the standard color commands.
@@ -100,21 +95,19 @@ This namespace is used by the `fg` and `bg` namespaces.
 
 ### Bright namespace
 
-This namespace is used to make standard colors brighter. Using it opens up a color
-or an extended color (for `colorDecoration`) namespace.
+Makes standard colors brighter. Opens a color or extended color (for `colorDecoration`) namespace.
 
 Example: `bright.red`.
 
 ### Dark namespace
 
-This namespace is used to make standard colors darker. Using it opens up a color
-or an extended color (for `colorDecoration`) namespace.
+Makes standard colors darker. Opens a color or extended color (for `colorDecoration`) namespace.
 
 Example: `dark.red`.
 
 ### Reset namespace
 
-This namespace defines commands, which can be reset:
+Defines resettable commands:
 
 - Resettable SGR commands:
   - `font`, `bold`, `dim`, `italic`, `underline`, `blink`, `rapidBlink`, `inverse`, `hidden`, `strikeThrough`, `curlyUnderline`, `doubleUnderline`, `color`, `bgColor` `overline`, `decorationColor`.
@@ -123,7 +116,7 @@ This namespace defines commands, which can be reset:
 
 ### Style namespace
 
-This is the interface provided directly by the `Style` class:
+The interface provided directly by the `Style` class:
 
 - `constructor(initState, currentState = initState, colorDepth = 24)` - creates a new style object.
   - The module provides a singleton exported as `style` and defined as `new Style({})`.
@@ -152,30 +145,25 @@ This is the interface provided directly by the `Style` class:
 
 ## Function `s`
 
-The `s` function is a helper function for the `Style` class. It helps styling text. It is used
-as a back-quote function:
+`s` is a tagged template literal for styling text:
 
 ```js
 console.log(s`Hello, {{bold}}world{{reset.bold}}!`);
 ```
 
-Static strings are interpolated using a mustache-like syntax (`{{...}}`). The commands inside are
-interpreted as `Style` commands described above. Only argument-less accessors are supported.
-If you need to use a method there is a way to do it.
+Static strings use a mustache-like syntax (`{{...}}`) for style commands.
+Only argument-less accessors are supported; methods require interpolation (see below).
 
-Two pseudo-commands can be used with `s`: `save` and `restore`. `save` saves the current state on a stack.
-`restore` restores the state from the top of the stack. It can be used to modify the state and then
-return to the original state:
+Two pseudo-commands are available: `save` pushes the current state onto a stack,
+and `restore` pops it. Use them to temporarily change the state:
 
 ```js
 console.log(s`{{green}}Hello, {{save.resetAll.brightYellow.bgRed}}cruel{{restore}} world!`);
 ```
 
-State commands can be chained but they cannot end in a namespace command. For example, this is not allowed:
-`{{bright}}Hello{{red}}`.
+Commands can be chained but must not end on a namespace. For example, `{{bright}}Hello{{red}}` is invalid.
 
-If an argument is a function, it is called with the current style object. The returned object should be
-a style object too:
+If an interpolated argument is a function, it receives the current style and should return a style:
 
 ```js
 console.log(s`Hello, ${style => style.hex(0xff0000)}world!`);
@@ -193,8 +181,7 @@ const forceful = style.bold.black;
 console.log(s`Hello, ${forceful}world!`);
 ```
 
-By default, `s` uses `{}` as the initial state. It is possible to override it using the second
-form of `s`:
+By default, `s` starts with an empty state `{}`. Override it with the configuration form:
 
 ```js
 const text = s({initState: null, setState: style.red})`Danger, Will Robinson! Danger!`;
@@ -207,23 +194,23 @@ console.log(warning`Danger, Will Robinson! Danger!`);
 
 Internally it creates a new style object and sets its states: `new Style(initState, setState)`.
 
-By the end of the string the current state will be continued:
+The style persists after the string ends:
 
 ```js
 console.log(s`Hello, {{red}}world!`, 'this will be red too');
 ```
 
-One way to avoid that is to end with the explicit reset:
+To prevent this, end with an explicit reset:
 
 ```js
 console.log(s`Hello, {{red}}world!{{reset.all}}`, 'not red anymore');
 ```
 
-If you want to do it automatically reverting your style changes at the end of the string, use `c`.
+Or use `c` to auto-reset.
 
 ## Function `c`
 
-`c` is exactly like `s` but it always resets the style at the end:
+`c` is identical to `s` but automatically resets the style at the end:
 
 ```js
 import {c} from 'console-toolkit/style.js';
@@ -233,7 +220,7 @@ console.log(c`Hello, {{red}}world!`, 'not red anymore');
 
 ## Exports
 
-The module exports the following names:
+Exports:
 
 | Name          | Description                                                             |
 | ------------- | ----------------------------------------------------------------------- |

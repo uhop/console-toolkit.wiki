@@ -1,6 +1,5 @@
 The [symbols.js](https://github.com/uhop/console-toolkit/blob/main/src/symbols.js) module contains
-a collection of frequently used Unicode characters that are used in the toolkit and can be used
-to provide a compelling user experience.
+frequently used Unicode characters for drawing and decoration.
 
 These symbols are used to draw lines, tables, charts, etc.
 

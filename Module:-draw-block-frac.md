@@ -1,6 +1,5 @@
 The [draw-block-frac.js](https://github.com/uhop/console-toolkit/blob/main/src/draw-block-frac.js) module
-draws a block with fractional dimensions: either width or height. The "real" dimension is drawn
-using 1/8th blocks.
+draws blocks with fractional width or height using 1/8th-step Unicode block characters.
 
 # Function `drawRealWidthBlock()`
 
@@ -8,8 +7,7 @@ using 1/8th blocks.
 dimensions. `height` is an integer value. `realWidth` is a float value, which will be interpreted
 using 1/8th steps (0.125).
 
-`drawEmptyBorder` is a boolean value that specifies whether the block should end with an empty
-block (space character), if the width has a fractional part, which is close to 0 but not 0:
+`drawEmptyBorder` controls whether a trailing space is added when the fractional part is close to 0 but nonzero:
 
 ```js
 import {drawRealWidthBlock} from 'console-toolkit/draw-block-frac.js';
@@ -30,8 +28,7 @@ const box5 = drawRealWidthBlock(3, 1, true);
 box5.width === 3;
 ```
 
-The return values is a `Box` object. The integer part is fill with full blocks
-and the optional fractional part is on the right.
+Returns a `Box`. The integer part is filled with full blocks; the fractional part is on the right.
 
 # Function `drawRealHeightBlock()`
 
@@ -39,8 +36,7 @@ and the optional fractional part is on the right.
 dimensions. `width` is an integer value. `realHeight` is a float value, which will be interpreted
 using 1/8th steps (0.125).
 
-This function is similar to `drawRealWidthBlock()`. The difference is that it draws a block oriented
-vertically with the optional fractional part on the top.
+Similar to `drawRealWidthBlock()`, but oriented vertically with the fractional part on top.
 
 # Exports
 

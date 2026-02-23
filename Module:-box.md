@@ -1,10 +1,6 @@
 The [box.js](https://github.com/uhop/console-toolkit/blob/main/src/box.js) module provides
-a `Box` class, which is a wrapper around an array of strings. See [Concepts](./Concepts#box)
-for more details.
-
-The main difference between the `Box` class and `strings` (an array of strings)
-is that the `Box` class is wrapped around an array of strings of equal size.
-See [strings.js](./Package:-strings) for more details on `strings`.
+the `Box` class — a wrapper around an array of equal-width strings. See [Concepts](./Concepts#box)
+for background and [strings.js](./Package:-strings) for the underlying `strings` type.
 
 # `box.js`
 
@@ -14,7 +10,7 @@ import Box from '../box.js';
 
 ## Class `Box`
 
-The class has the following members:
+Members:
 
 | Name                                                  | Return  | Description                                                       |
 | ----------------------------------------------------- | ------- | ----------------------------------------------------------------- |
@@ -31,9 +27,9 @@ The class has the following members:
 | `addRight(box, {symbol = ' ', align = 'top'} = {})`   | `Box`   | Returns a new object with `box` added at the right.               |
 | `flipV()`                                             | `Box`   | Returns a new object with strings flipped vertically.             |
 
-`constructor()` takes an array of strings as an argument. If `normalized` is `true`, the `Box` object
-assumes that the strings in the array are all the same size and takes the ownership of the array.
-If the argument is `Box`, it will be copied. Otherwise, the `Box.make()` algorithm is used (see below).
+`constructor()` takes an array of strings. If `normalized` is `true`, the strings are assumed to be
+equal-width and the array is used directly. If the argument is a `Box`, it is copied.
+Otherwise, the `Box.make()` algorithm is used (see below).
 
 `box` is the only property of the `Box` object. It is an array of strings of equal length.
 All `strings`-related functions can be used with it:
@@ -43,20 +39,19 @@ const text = new Box(strings);
 for (const line of text.box) console.log(line);
 ```
 
-`width` and `height` are the width and height of the box. `width` is assumed to be a length of
-the first string in the array. If `height` is 0, `width` is assumed to be 0.
+`width` is the length of the first string; `height` is the number of strings.
+If `height` is 0, `width` is 0.
 
-`toStrings()` returns `box`. This is the provision to convert boxes to strings by the `toStrings()`
-function of the [strings.js](./Package:-strings) module.
+`toStrings()` returns `box`, enabling conversion via the [strings.js](./Package:-strings) `toStrings()` function.
 
 `clone()` and `toBox()` create a copy of a box.
 
 `clip()` clips strings to a given width. Internally it just applies `clip()` of the
 [strings.js](./Package:-strings) module. See there for more information on arguments.
 
-`addBottom()` and `addRight()` stack boxes vertically and horizontally. If boxes are of different sizes,
-the smaller ones are padded with `symbol` using the `align` argument. For example, if we stack vertically
-a 2 by 2 box and another 1 by 3 box using `addBottom()` with `align: 'left'`, the result will be a 3 by 3 box. The 2 by 2 box will be padded with `symbol` on the right side up to 3 characters.
+`addBottom()` and `addRight()` stack boxes vertically and horizontally. If boxes differ in size,
+the narrower/shorter one is padded with `symbol` according to `align`. For example, stacking a 2×2 box
+above a 1×3 box with `align: 'left'` produces a 3×3 box — the 2×2 box is padded on the right.
 
 The padding methods:
 
@@ -90,8 +85,7 @@ The padding methods pad strings with `symbol` on specified sides.
 | `Box.make(s, {symbol = ' ', align = 'left'})` | `Box`  | Returns a new `Box` object made out of `s`.                                |
 | `Box.makeBlank(width, height, symbol = ' ')`  | `Box`  | Returns a new `Box` object with `width` and `height` filled with `symbol`. |
 
-`Box.make()` is used to convert its argument to a `Box` object. Its algorithm is similar
-to the `toStrings()` function of the `strings.js` module:
+`Box.make()` converts its argument to a `Box`. The algorithm is similar to `toStrings()` in `strings.js`:
 
 - A function &mdash; calls it with no arguments and reapplies `Box.make()` to its result.
   - A function could return a function, but `Box.make()` restricts the recursion to 10 invocations.
@@ -100,19 +94,18 @@ to the `toStrings()` function of the `strings.js` module:
 - An object with the `toPanel()` method &mdash; calls `toPanel()` on it, then `toBox()` on the result.
 - Anything else &mdash; passes it through `toStrings()`.
 
-At this point it deals with strings (the array of string values):
+At this point it has an array of strings:
 
-- It identifies the longest string in the array.
-- All other strings will be aligned and padded to that length.
-- Alignment values are:
+- It finds the longest string.
+- Shorter strings are aligned and padded to that length.
+- Alignment values:
   - `left` or `l` &mdash; push strings to the left and pad with `symbol` on the right
   - `right` or `r` &mdash; push strings to the right and pad with `symbol` on the left
   - anything else &mdash; center strings and pad on both sides
 
 The resulting strings are used as the normalized `box` value of a new `Box` object.
 
-Just like `strings`, `Box` instances can represent a rectangle N by M, where N and M are positive integers.
-It can represent N by 0 and 0 by 0 boxes, but not 0 by M.
+Like `strings`, a `Box` can represent an N×M rectangle (N, M ≥ 0), including N×0 and 0×0, but not 0×M.
 
 ## Function `toBox()`
 

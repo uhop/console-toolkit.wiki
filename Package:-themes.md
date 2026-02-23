@@ -1,5 +1,4 @@
-The `themes` package defines collections of symbols that are used to draw lines,
-blocks, tables, charts, etc.
+The `themes` package defines symbol collections for drawing lines, blocks, tables, and charts.
 
 # Theme definition
 
@@ -22,11 +21,9 @@ The theme structure is defined as follows:
 `t`, `m`, `b`, and `v` should have the same width (`w`) for each symbol. `h` should have
 three symbols of length 1.
 
-The same theme object can define several sub-themes with different names. Usually the default
-theme is named `1` and it is drawn with a single line symbols. Some themes may define the sub-theme
-called `2`, which is drawn with double line symbols. Sometimes these themes can be combined, e.g.,
-horizontal lines are drawn with `2`, while vertical lines with `1`. What sub-themes are defined
-and valid combinations depends on the theme definition.
+A theme object can define multiple sub-themes. Sub-theme `1` typically uses single-line symbols;
+`2` uses double or bold lines. Sub-themes can be combined (e.g., horizontal `2` with vertical `1`).
+Available sub-themes and valid combinations depend on the theme.
 
 Example (from [themes/lines/ascii.js](https://github.com/uhop/console-toolkit/blob/main/src/themes/lines/ascii.js)):
 
@@ -188,8 +185,8 @@ h: 1 - v: 1  h: 1 - v: 2
 
 # Block themes
 
-Block themes are similar to line themes but design to generate a block. Usually they have
-a rectangular frame and filled with a full block symbol (not shown in examples).
+Block themes are similar to line themes but designed for filled blocks. They typically have
+a rectangular frame filled with a full block symbol (not shown in examples).
 
 ## Unicode
 
@@ -217,24 +214,18 @@ h: 1 - v: 1
 
 # `themes/utils.js`
 
-The utilities are used to generate a theme object from a theme definition.
+Utilities for building theme objects from definitions.
 
 ## Function `populateTheme()`
 
-This function is used to define custom themes for lines, blocks, tables, etc.
-
 `populateTheme(lineTheme, tableDefinition, hTheme, vTheme)` populates `lineTheme` with
-the theme definition for given `hTheme` and `vTheme`.
+entries for the given `hTheme`/`vTheme` combination.
 
-`hTheme` is a sub-theme id used for the horizontal axis to define vertical lines.
-`vTheme` is the same but for the vertical axis.
+- `hTheme` — sub-theme id for the horizontal axis (vertical lines).
+- `vTheme` — sub-theme id for the vertical axis (horizontal lines).
+- `tableDefinition` — object with `t`, `m`, `b`, `v`, `h`, `w`, `f` (see above).
 
-`tableDefinition` is an object with the properties defined in the beginning of the document:
-`t`, `m`, `b`, `v`, `h`, `w` and `f`.
-
-`lineTheme` is an object that will be populated with the theme definition.
-
-See any theme file to learn more about defining a theme.
+See any theme file for examples.
 
 ## Exports
 

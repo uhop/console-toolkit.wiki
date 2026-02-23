@@ -1,7 +1,6 @@
 The [strings.js](https://github.com/uhop/console-toolkit/blob/main/src/strings.js) package
-provides helpers for working with strings. See [Concepts](./Concepts#strings) for more details.
-
-`strings` is the simplest text container of the toolkit: an array of strings.
+provides helpers for working with strings — the simplest text container: an array of strings.
+See [Concepts](./Concepts#strings) for background.
 
 ```js
 const strings = ['one', 'two', 'three'];
@@ -9,33 +8,27 @@ const strings = ['one', 'two', 'three'];
 for (const line of strings) console.log(line);
 ```
 
-**_Important note:_** Unicode symbols can have a double width. Notable examples would be East Asian
-symbols and some emoji.
-`strings` does not require any dependencies but can use
+**_Important note:_** Some Unicode symbols (East Asian characters, certain emoji) are double-wide.
+`strings` can optionally use
 [emoji-regex](https://www.npmjs.com/package/emoji-regex) and
-[get-east-asian-width](https://www.npmjs.com/package/get-east-asian-width) modules for
-advanced features. These modules can detect and report double width characters.
-Without them, `strings` assumes that every symbol takes 1 character space on a screen.
+[get-east-asian-width](https://www.npmjs.com/package/get-east-asian-width) to detect them.
+Without these packages, all symbols are assumed to be single-wide.
 
-These modules are loaded dynamically, if they are available. It is possible to include only one of them.
-For example, if your project uses emoji but not East Asian characters, you can include only
-`emoji-regex` module.
+Both are loaded dynamically if available. You can install either or both.
 
-_Warning:_ unfortunately character width detection is not 100% reliable. That's why we didn't
-include those modules by default. And the visible width can depend on used fonts.
-Please, use this feature with caution.
+_Warning:_ character width detection is not 100% reliable and depends on the font. Use with caution.
 
 _Note on Bun_: `getLength()` function uses [Bun.stringWidth()](https://bun.sh/docs/api/utils#bun-stringwidth-6-756x-faster-string-width-alternative) automatically.
 
 # `strings.js`
 
-This is the main module of the `strings` package. It depends on other modules described below.
+The main module of the `strings` package. It depends on the sub-modules described below.
 
 ```js
 import {getLength, toStrings} from 'console-toolkit/strings.js';
 ```
 
-The module exposes the following names:
+Exports:
 
 | Name                                                | Return   | Description                                                 |
 | --------------------------------------------------- | -------- | ----------------------------------------------------------- |
@@ -53,14 +46,13 @@ The module exposes the following names:
   Defaults to `false`.
 - `matcher` &mdash; a regular expression used to match the string. Defaults to `matchCsiNoGroups`.
 
-`getLength()` calculate the visible length of a string excluding invisible SGR commands and taking into
-account Unicode code points that take up to two UTF16 items. If it returns 5, it means that the string
-will take exactly 5 characters on the screen.
+`getLength()` calculates the visible length of a string, excluding invisible SGR commands and
+accounting for multi-code-unit Unicode characters. A return value of 5 means the string occupies
+exactly 5 screen columns.
 
-`getMaxLength()` returns the maximum length of the strings by applying `getLength()` to each of them.
+`getMaxLength()` returns the maximum length across all strings.
 
-`clip()` clips the string to the given length and returns it. Just like `getLength()`, it takes into
-account invisible SGR commands and Unicode code points that take up two UTF16 items.
+`clip()` clips a string to the given display width, handling SGR commands and multi-code-unit characters.
 
 Example:
 
@@ -72,7 +64,7 @@ const b = clip(s, 1, {includeLastCommand: true}); // '\x1B[1mX\x1B[m'
 
 `clipStrings()` clips strings by applying `clip()` to each of them.
 
-`toStrings(arg)` sanitizes its argument converting it to a string array:
+`toStrings(arg)` converts its argument to a string array:
 
 - A function &mdash; calls it with no arguments and reapplies `toString()` to its result.
   - A function could return a function, but `toStrings()` restricts the recursion to 10 invocations.
@@ -80,10 +72,10 @@ const b = clip(s, 1, {includeLastCommand: true}); // '\x1B[1mX\x1B[m'
 - A string is split by newlines and returned as an array of strings.
 - An array is copied (shallow) and returned as is.
 - An object with a function property `toStrings()` is called and its result is returned.
-- Other non-`null` objects are converted to strings (`String(arg)`) and `toString()` is reapplied to the result.
-- For other objects an empty array is returned.
+- Other non-`null` objects are converted via `String(arg)` and reprocessed.
+- Everything else returns an empty array.
 
-`strings` are capable to express almost all possible text rectangles:
+`strings` can express almost all text rectangles:
 
 - ['', ''] &mdash; 2 by 0 rectangle
 - ['z'] &mdash; 1 by 1 rectangle
@@ -97,13 +89,13 @@ All objects described above are exported. There is no default export.
 
 # `strings/parse.js`
 
-The module export a generator function used to parse strings.
+Exports a generator function for parsing strings.
 
 ```js
 import parse from 'console-toolkit/strings/parse.js';
 ```
 
-It exports `parse()` function and regular expressions used in it:
+Exports:
 
 | Name                                   | Return    | Description                                                 |
 | -------------------------------------- | --------- | ----------------------------------------------------------- |
@@ -142,14 +134,14 @@ All objects described above are exported. `parse()` is the default export.
 
 # `strings/split.js`
 
-The module exports functions used to split strings into graphemes (individual symbols) and calculate
-a string width, optionally detecting double width characters (see the note above).
+Exports functions to split strings into graphemes and calculate display width,
+optionally detecting double-wide characters (see note above).
 
 ```js
 import {split, size} from 'console-toolkit/strings/split.js';
 ```
 
-The module exposes the following functions:
+Exports:
 
 | Name                          | Return               | Description                       |
 | ----------------------------- | -------------------- | --------------------------------- |
@@ -177,14 +169,10 @@ const getLength = (s, matcher) => {
 
 `split()` returns an object with the following properties:
 
-- `graphemes` &mdash; an array of graphemes. Each grapheme represents a single symbol and has
-  the following properties:
-  - `symbol` &mdash; the symbol as a string. The string represents a single symbol.
-  - `width` &mdash; the width of the symbol in graphemes. The width can be 1 or 2.
-    - It can be 2 only if optional modules are used: `get-east-asian-width` and/or `emoji-regex`.
-- `width` &mdash; the width of the string. It represents how much character spaces it will take
-  on a screen.
-  - It is the same as the value returned by `size()`.
+- `graphemes` &mdash; an array of graphemes, each with:
+  - `symbol` &mdash; the symbol as a string.
+  - `width` &mdash; display width (1 or 2; 2 only when optional packages are installed).
+- `width` &mdash; total display width of the string (same as `size()`).
 
 This function is used to implement `clip()` of `strings/clip.js` and create `Panel` of
 [Module: panel](Module:-panel).
@@ -195,19 +183,19 @@ All objects described above are exported. `split()` is the default export.
 
 # `strings/clip.js`
 
-The module defines a function used to clip a string.
+Clips a string to a given display width.
 
 ```js
 import clip from 'console-toolkit/strings/clip.js';
 ```
 
-The module exposes the following function:
+Export:
 
 | Name                                | Return | Description                 |
 | ----------------------------------- | ------ | --------------------------- |
 | `clip(string, width, options = {})` | string | Returns the clipped string. |
 
-The function is described above as `clip()` of `strings.js`.
+See `clip()` in `strings.js` above for details.
 
 ## Exports
 

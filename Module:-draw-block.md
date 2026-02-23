@@ -1,14 +1,13 @@
 The [draw-block.js](https://github.com/uhop/console-toolkit/blob/main/src/draw-block.js) module provides
-the `drawBlock()` function, which draws a rectangle, and its cousin `drawFrame()` function,
-which draws a frame. Both functions use a [theme](./Package:-themes).
+`drawBlock()` (filled rectangle) and `drawFrame()` (outline only). Both use a [theme](./Package:-themes).
 
 ```js
 import {drawBlock, drawFrame} from 'console-toolkit/draw-block.js';
 ```
 
-Technically, they draw a frame using a block theme, then fill the interior with some symbol.
-If the symbol is not specified, `drawBlock()` will use the value supplied by the theme, while
-`drawFrame()` will use space (` `).
+Both draw a frame using a block theme, then fill the interior with a symbol.
+If no symbol is specified, `drawBlock()` uses the theme's default fill, while
+`drawFrame()` uses a space.
 
 # Function `drawBlock()`
 
@@ -39,8 +38,7 @@ The algorithm to assign the sub-themes is as follows:
 The same algorithm is used for `bottom`. `left` and `right` are similar but use `vTheme` in
 the calculation chain.
 
-If `symbol` is not specified the `f` property of the `blockTheme` is used. If it is not specified
-by the theme space (` `) is used.
+If `symbol` is not specified, the `f` property of `blockTheme` is used. If the theme doesn't define it, a space is used.
 
 The return value is a `Box` object with the rectangle drawn.
 
@@ -49,9 +47,7 @@ The return value is a `Box` object with the rectangle drawn.
 `drawFrame(width, height, frameTheme, options)` draws a frame of given dimensions using
 the specified theme. The `options` argument is the same as for `drawBlock()`.
 
-The difference between `drawFrame()` and `drawBlock()` is that `drawFrame()` draws a frame
-and forces to use space (` `) for the interior of the frame, if `symbol` was not specified
-in the `options` argument.
+Unlike `drawBlock()`, `drawFrame()` defaults to a space for the interior when `symbol` is not specified.
 
 # Exports
 

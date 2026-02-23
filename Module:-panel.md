@@ -1,18 +1,15 @@
 The [panel.js](https://github.com/uhop/console-toolkit/blob/main/src/panel.js) module provides
-a `Panel` class, which is a 2D array of cells corresponding to characters (one position) on the screen.
-Each cell can be empty (`null`), or an object with `symbol` and `state` properties.
+the `Panel` class — a 2D array of cells, each representing one screen position.
+A cell is either `null` (empty) or an object with `symbol` and `state` properties.
 See [Concepts](./Concepts#panel).
 
-The `Panel` class works closely with the [Box](./Module:-box) class and
-[strings](./Package:-strings). All three can be easily converted between each other.
+`Panel` interoperates with [Box](./Module:-box) and [strings](./Package:-strings) — all three convert between each other.
 
 # `panel.js`
 
 ```js
 import Panel from 'console-toolkit/panel.js';
 ```
-
-This module defines the `Panel` class.
 
 ## Class `Panel`
 
@@ -29,7 +26,7 @@ panel.put(1, 1, box).fillState({state: errorStyle});
 for (const line of panel.toStrings()) console.log(line);
 ```
 
-This is the most elaborate text container out of three. It provides the following members:
+The most feature-rich of the three text containers. Members:
 
 | Name                                                       | Return  | Description                                                                                           |
 | ---------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------- |
@@ -114,28 +111,24 @@ when it is padded, when it is cleared, and when rows or columns are inserted. Wh
 is converted to a `Box` or strings, the API takes a symbol and a state, which are used
 when rendering empty cells. Usually the symbol is space (` `) and the state is `RESET_STATE`.
 
-Non-empty cells are represented by `{symbol, state}` objects. `symbol` should be a string
-that renders as a single character on the scree. It cannot include ASCI escape sequences, but
-can be an arbitrary Unicode character. `state` is an object similar to `RESET_STATE`. See
-[state](./Package:-ansi#state) for a description of the properties.
+Non-empty cells are `{symbol, state}` objects. `symbol` is a string that renders as a single
+character — it cannot include ANSI escape sequences but can be any Unicode character.
+`state` is an object like `RESET_STATE`. See [state](./Package:-ansi#state) for details.
 
 `constructor()` creates a new `Panel` object with the given width and height filled with empty cells.
 
-`put(x, y, box, emptySymbol = '\x07')` inserts a text box at the given location. Strings can have
-SGR sequences, which will be correctly interpreted. `emptySymbol` defines a character that will be
-interpreted as an empty cell. By default it is `BELL` (ASCII 7).
+`put(x, y, box, emptySymbol = '\x07')` inserts a text box at the given position. SGR sequences
+in the strings are correctly interpreted. `emptySymbol` defines which character maps to an empty cell
+(default: `BELL`, ASCII 7).
 
-`applyFn(x, y, width, height, fn, options)` applies `fn` to every cell in the given rectangle in the panel.
-It serves as the foundation for all other cell level methods. `fn(x, y, cell)` takes the position
-of the cell and the cell object. It returns the new cell object or `undefined`. The new cell object
-will replace the old cell. `options` is an object, which is passed to `size()` of
-[strings/split.js](Package:-strings.md) used to calculate a width of the returned character. Other
-`applyFn()`-based methods can take the same `options` as an argument. See how the methods are
-defined above.
+`applyFn(x, y, width, height, fn, options)` applies `fn` to every cell in the given rectangle.
+It is the foundation for all other cell-level methods. `fn(x, y, cell)` receives the cell position
+and object; it returns a new cell or `undefined`. `options` is passed to `size()` of
+[strings/split.js](Package:-strings.md) for character width calculation. Other `applyFn()`-based
+methods accept the same `options`.
 
-`combineStateAfter()` and `combineStateBefore()` combine the state of the cells in the given rectangle
-with the `state`. Empty cells are assumed to have `emptySymbol` and `emptyState`. The application
-of states is not symmetric:
+`combineStateAfter()` and `combineStateBefore()` merge the `state` with each cell's state in the
+given rectangle. Empty cells use `emptySymbol` and `emptyState`. The order matters:
 
 ```js
 import {Colors, Commands, getColor} from 'console-toolkit/ansi/colors.js';
@@ -151,14 +144,12 @@ const after = combineStates(state2, state1);
 // {bold: null, background: getColor(Colors.GREEN), foreground: getColor(Colors.RED)}
 ```
 
-So if we want to define some generic properties they should be applied "before". If we want to
-override the generic properties they should be applied "after".
+Use "before" to set defaults and "after" to override existing properties.
 
-`addRight()` and `addBottom()` stack the `panel` argument on the current panel. If panels are
-of different sizes, the extra space of the smaller panel is padded with empty cells.
+`addRight()` and `addBottom()` stack the `panel` argument onto the current panel. If sizes differ,
+the smaller panel is padded with empty cells.
 
-`transpose()` rotates the panel around the main axis. If the original panel was 3 by 4,
-the transposed panel will be 4 by 3:
+`transpose()` rotates the panel around the main diagonal. A 3×4 panel becomes 4×3:
 
 ```js
 import Panel from 'console-toolkit/panel.js';
@@ -177,12 +168,12 @@ t.deepEqual(panel.box[0][2], transposed.box[2][0]);
 t.deepEqual(panel.box[3][0], transposed.box[0][3]);
 ```
 
-`rotateRight()` and `rotateLeft()` rotate the panel 90 degrees to the right and left, respectively.
-Just like `transpose()`, they produce a new panel of H by W size.
+`rotateRight()` and `rotateLeft()` rotate 90° clockwise and counter-clockwise.
+Like `transpose()`, they produce a new panel with swapped dimensions.
 
 ## Function `toPanel()`
 
-The `toPanel()` method is an alias for `Panel.make()`.
+`toPanel()` is an alias for `Panel.make()`.
 
 ## Exports
 

@@ -1,5 +1,4 @@
-The `charts` package provides bar/column charts for displaying data. The charts can be classified
-into several types:
+The `charts` package provides bar and column charts. Charts are classified by:
 
 - Orientation:
   - Bar charts: horizontal rectangles.
@@ -9,7 +8,7 @@ into several types:
   - Grouped: all values are grouped together in a cluster.
 - Drawing elements:
   - Plain: each series is drawn with characters.
-  - Frac: each series is draw as a rectangle with fractional width or height.
+  - Frac: each series is drawn as a rectangle with fractional width or height.
     - Uses `drawRealWidthBlock()` or `drawRealHeightBlock()` function of
       [Module: draw-block-frac](./Module:-draw-block-frac).
   - Block: each series is drawn as a rectangle.
@@ -19,8 +18,7 @@ into several types:
 
 Charts are drawn using numeric data and a theme.
 
-Logically data is a 2D array of non-negative numbers. Data is represented as an array of series.
-Series is an array of non-negative numbers, `null` (no data), or objects with the following properties:
+Data is a 2D array of non-negative numbers. Each series is an array of non-negative numbers, `null` (no data), or objects with:
 
 - `value` &mdash; a non-negative number. All other values will be replaced with `0`.
 
@@ -31,29 +29,25 @@ The rest of properties are optional:
 - `state` &mdash; a state object.
 - `symbol` &mdash; a character that will be used to draw the rectangle.
 
-If a series has only one element in the array, it can be used directly as is. If a data
-object has just `value`, it can be represented by the value itself. For example: `[1, 2]`
-instead of `[[1], [2]]` or `[[{value: 1}], [{value: 2}]]`.
+Single-element series can be used directly: `[1, 2]` instead of `[[1], [2]]`.
+Data objects with only `value` can be replaced by the value itself.
 
-Not all charts can use all properties. See the documentation of the chart type for details.
-For example, column charts don't use `label` property, while block-based charts don't use
-`symbol` property.
+Not all charts use all properties. For example, column charts ignore `label`;
+block-based charts ignore `symbol`.
 
 `colorState` and `state` are combined together to form the final state object in this order.
 
 All bar charts can be found in [bars/](https://github.com/uhop/console-toolkit/blob/main/src/charts/bars/).
 All column charts can be found in [columns/](https://github.com/uhop/console-toolkit/blob/main/src/charts/columns/).
 
-All charts are represented by drawing functions, which return strings and look like this: `drawBarChart(values, width, options)`.
+All charts export a drawing function: `drawChart(values, width, options)`.
 
-The arguments `values` and `width` are required. The `options` argument is optional. `values` is the data
-array described above. `width` is the width (or height for column charts) of the chart in characters.
+`values` and `width` are required. `width` is the chart width (or height for column charts) in characters.
 
 The `options` argument is an object with the following properties:
 
 - `theme` &mdash; a chart theme object. It is described below.
-- `maxValue` &mdash; an optional maximum value. If not specified, the maximum value is calculated
-  from the data. If it is value is `-1`, the data series will fit into `width`.
+- `maxValue` &mdash; maximum value. If omitted, calculated from data. If `-1`, series are scaled to fit `width`.
 - `gap` &mdash; an optional gap between series in characters. If not specified, the gap is 0.
 - `groupGap` &mdash; an optional gap between groups in characters. If not specified, the gap is 1.
   This property is used only for grouped charts.
@@ -210,10 +204,9 @@ It produces the following output:
 The [charts/bars/block.js](https://github.com/uhop/console-toolkit/blob/main/src/charts/bars/block.js)
 module draws a chart with block-based bars.
 
-Such bars consists of two major parts: a frame and a body. The body is filled with solid full blocks.
-The frame is drawn with fractional blocks. In order to avoid visual gaps between bars, the frame is
-not drawn on certain sides. It can be forced with the `t`, `l`, `r` and `b` flags. If a flag is falsy,
-the corresponding part is not drawn.
+Each bar has a frame and a body (solid full blocks). The frame uses fractional blocks.
+To avoid visual gaps between bars, certain frame sides are omitted by default.
+Use the `t`, `l`, `r`, `b` flags to control which sides are drawn.
 
 This chart ignores the `symbol` and `label` properties because it uses special symbols to represent bars.
 These symbols can be specified in the `blockTheme` option. See [Module: draw-block](./Module:-draw-block).
@@ -566,13 +559,11 @@ It produces the following output:
 The [charts/themes/default.js](https://github.com/uhop/console-toolkit/blob/main/src/charts/themes/default.js)
 module contains the default chart theme. It will be used if no other theme is specified.
 
-A theme is defined by an array of objects, which mixed in with data objects defined above.
-Typically it defines `colorState`, `state` and/or `symbol` properties. These objects are
-selected in the order they appear in the array.
+A theme is an array of objects mixed into data objects. Each typically defines `colorState`,
+`state`, and/or `symbol`. Objects are selected in order.
 
-The empty part of a chart is defined in the `empty` property of the theme object (the array)
-with the same structure. Bar charts produce strings, which should be properly aligned. They
-don't use empty parts. But column charts use `Box` instances and have to fill empty parts.
+The `empty` property of the theme array defines how empty chart areas are filled.
+Bar charts produce strings and don't use empty parts; column charts use `Box` instances and do.
 
 The default theme uses the following colors in this order:
 
@@ -584,8 +575,7 @@ The default `empty` property defined as follows:
 - `symbol` &mdash; a space character (`' '`).
 - `state` &mdash; a "reset all" state object.
 
-The default theme serves as a foundation for other themes. Its elements are copied into
-a data object initially, then a custom theme is merged, then a custom data object is merged.
+The default theme is the foundation: its elements are applied first, then a custom theme, then custom data.
 
 ## Example
 

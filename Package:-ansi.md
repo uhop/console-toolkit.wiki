@@ -1,14 +1,12 @@
-The `ansi` package provides a set of ANSI codes for terminal output, helpers, and
-a state machine for SGR sequences (colors and text styles).
+The `ansi` package provides ANSI codes for terminal output, helpers, and
+an SGR state machine (colors and text styles).
 
-The definitive list of ANSI codes is available in the [Wikipedia article](https://en.wikipedia.org/wiki/ANSI_escape_code). The most important module for users of the toolkit is `ansi/sgr-state.js` described
-below.
+See the [Wikipedia article](https://en.wikipedia.org/wiki/ANSI_escape_code) for a full reference. The most important module for users is `ansi/sgr-state.js` described below.
 
 # `ansi/index.js` AKA `ansi`
 
-This is the main user-facing module: [ansi/index.js](https://github.com/uhop/console-toolkit/blob/main/src/ansi/index.js).
-It exposes other modules in this directory: `ansi/csi.js` and `ansi/sgr.js`.
-Additionally it exports a few constants (see the file for details). The most important ones:
+The main user-facing module: [ansi/index.js](https://github.com/uhop/console-toolkit/blob/main/src/ansi/index.js).
+Re-exports `ansi/csi.js` and `ansi/sgr.js`, plus a few additional constants:
 
 | Name             | Description                                         |
 | ---------------- | --------------------------------------------------- |
@@ -20,11 +18,11 @@ Additionally it exports a few constants (see the file for details). The most imp
 
 # `ansi/csi.js`
 
-The module [ansi/csi.js](https://github.com/uhop/console-toolkit/blob/main/src/ansi/csi.js)
-provides CSI sequences (including SGR defined in `ansi/sgr.js`).
-See [CSI](https://en.wikipedia.org/wiki/ANSI_escape_code#CSIsection) for more details.
+[ansi/csi.js](https://github.com/uhop/console-toolkit/blob/main/src/ansi/csi.js)
+provides CSI sequences (including SGR from `ansi/sgr.js`).
+See [CSI](https://en.wikipedia.org/wiki/ANSI_escape_code#CSIsection) for details.
 
-The most important cursor-related ones:
+Cursor-related:
 
 | Name                 | Description                                            |
 | -------------------- | ------------------------------------------------------ |
@@ -43,9 +41,9 @@ The most important cursor-related ones:
 | `CURSOR_NORMAL`      | Show the cursor.                                       |
 | `CURSOR_INVISIBLE`   | Hide the cursor.                                       |
 
-Note that some of codes are similar to ones defined in `ansi/index.js` but actually different.
+Some codes look similar to those in `ansi/index.js` but use different escape sequences.
 
-The most important clearing-related ones:
+Clearing:
 
 | Name               | Description                                           |
 | ------------------ | ----------------------------------------------------- |
@@ -57,7 +55,7 @@ The most important clearing-related ones:
 | `CLEAR_EOL`        | Clear from the cursor to the end of the line.         |
 | `CLEAR_BOL`        | Clear from the beginning of the line to the cursor.   |
 
-The most important screen-related ones:
+Screen:
 
 | Name             | Description                            |
 | ---------------- | -------------------------------------- |
@@ -66,16 +64,15 @@ The most important screen-related ones:
 | `SCREEN_ALT_ON`  | Enable the alternative screen buffer.  |
 | `SCREEN_ALT_OFF` | Disable the alternative screen buffer. |
 
-Again, some codes are similar to ones defined in `ansi/index.js` but actually different.
+Again, some overlap with `ansi/index.js` but use different sequences.
 
 # `ansi/sgr.js`
 
-The module [ansi/sgr.js](https://github.com/uhop/console-toolkit/blob/main/src/ansi/sgr.js)
-provides SGR sequences and defined all supporting constants and functions.
-See [SGR](https://en.wikipedia.org/wiki/ANSI_escape_code#SGR) for more details and
-the file itself.
+[ansi/sgr.js](https://github.com/uhop/console-toolkit/blob/main/src/ansi/sgr.js)
+provides SGR sequences with all supporting constants and functions.
+See [SGR](https://en.wikipedia.org/wiki/ANSI_escape_code#SGR) for details.
 
-The most important constants:
+Key constants:
 
 ```js
 // Standard colors
@@ -133,27 +130,24 @@ const Commands = {
 };
 ```
 
-The most important helper functions:
+Key helper functions:
 
-| Function                | Return                | Description                                                         |
-| ----------------------- | --------------------- | ------------------------------------------------------------------- |
-| `reset(command)`        | string or `undefined` | Return a command to reset the given command.                        |
-| `setCommands(commands)` | string                | Return a well-formed SGR sequence from the given array of commands. |
-| `colorNumber(color)`    | number                | Return the number of the given color.                               |
+| Function                | Return                | Description                                                          |
+| ----------------------- | --------------------- | -------------------------------------------------------------------- |
+| `reset(command)`        | string or `undefined` | Returns the reset command for the given command.                     |
+| `setCommands(commands)` | string                | Returns a well-formed SGR sequence from the given array of commands. |
+| `colorNumber(color)`    | number                | Returns the number of the given color.                               |
 
-`reset()` takes a code (as a string or a number) or a name as a string (defined in `Commands` above) and returns a command to reset the given command or `undefined` if the command was not found.
+`reset()` takes a code (string or number) or a command name from `Commands` and returns the corresponding reset command, or `undefined` if not found.
 
-`setCommands()` takes an array of commands or a string and returns a well-formed SGR sequence. Passing
-the empty string or an empty array will return a `RESET_ALL` command.
+`setCommands()` takes an array of commands or a string and returns a well-formed SGR sequence. An empty string or array produces `RESET_ALL`.
 
-`colorNumber()` takes a color name or a number and returns the number of the given color suitable for
-forming a color command. It is used as a sanitizer for color inputs.
+`colorNumber()` takes a color name or number and returns a sanitized color number suitable for forming color commands.
 
 # `ansi/sgr-state.js`
 
-The module [ansi/sgr-state.js](https://github.com/uhop/console-toolkit/blob/main/src/ansi/sgr-state.js)
-is the most important user-facing module: it defines a state machine for SGR sequences. See the file
-to learn the implementation.
+[ansi/sgr-state.js](https://github.com/uhop/console-toolkit/blob/main/src/ansi/sgr-state.js)
+is the most important user-facing module — it defines the SGR state machine.
 
 ## State
 
@@ -177,35 +171,24 @@ const RESET_STATE = {
 };
 ```
 
-The structure above defines a state for all supported SGR commands.
+Property names correspond to command names in `Commands` above.
 
-As you can see the names of individual properties correspond to command names defined in
-the `Commands` constant above.
+Each property can be:
 
-Each property can have the following values:
+- `null` — reset (corresponds to a `RESET_XXX` command, e.g., `RESET_BOLD`).
+- `undefined` — unknown / not set.
+- a string — set to the given command value (e.g., `Commands.BOLD`).
+  - Some properties accept multiple commands: `underline` can be `UNDERLINE`, `DOUBLE_UNDERLINE`, or `CURLY_UNDERLINE`.
+  - Color properties (`foreground`, `background`, `decoration`) can be a command string
+    for standard colors, or an array of commands for extended colors (3 elements for 256-color, 5 for true color).
 
-- `null` - the property is reset. It corresponds to a `RESET_XXX` command, e.g., `RESET_BOLD`.
-- `undefined` - the property is not set and we don't know its current value.
-- a string - the property is set to the given value.
-  - In most cases it is a corresponding command, e.g., `Commands.BOLD`.
-  - Some properties are overloaded and the value would be the current command in effect. For example,
-    `underline` is overloaded to be `Commands.UNDERLINE`, `Commands.DOUBLE_UNDERLINE`, or
-    `Commands.CURLY_UNDERLINE`.
-  - Color properties (`foreground`, `background`, `decoration`) can be command strings
-    for standard colors, or arrays of commands for extended colors (3 elements for the 256 color mode,
-    5 elements for the true color mode).
+> Note: `bold` and `dim` share the same reset command but are treated as independent states
+> by most terminals. The toolkit keeps them separate; however, resetting one resets both.
 
-> Note: `bold` and `dim` are documented as intensities and share the same reset command.
-> But actual implementations treat them as independent states. It is possible to combine them.
-> The toolkit keep them separate, but when interpreting SGR sequences they are treated as
-> the same state and will be reset together.
+`RESET_STATE` has all properties set to `null` (fully reset). An empty `{}` means "unknown state".
+`{bold: '1'}` means bold is on, other properties unchanged.
 
-Given all that we can say that `RESET_STATE` (defined above) is a state with all properties
-reset to the initial values. An empty naked object `{}` is also a valid state. It defines
-a state when we have no idea what the current state is. An object `{bold: '1'}` defines
-a state with bold text on but no other properties are changed (we don't care about their states).
-
-The module exposes the following functions:
+Functions:
 
 | Function                                       | Return | Description                                                                                                                          |
 | ---------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -220,35 +203,30 @@ The module exposes the following functions:
 | `stringifyCommands(commands)`                  | string | Takes an array of commands and returns a string representation of them as an SGR sequence.                                           |
 | `optimize(string, initState = {})`             | string | Takes an SGR sequence and an initial state and returns an optimized version of it.                                                   |
 
-`toState()` is a sanitizer for states. When it takes `null` it returns `RESET_STATE`. If the input is
-an object with a method `getState()` it calls it and returns the result. Otherwise, it returns
-the object itself. If the input is a string it calls `extractState()` and returns the result. Otherwise,
-it return `{}` &mdash; an empty state with no known properties.
+`toState()` sanitizes its input: `null` → `RESET_STATE`; objects with `getState()` are called;
+strings are passed through `extractState()`; everything else returns `{}`.
 
-`extractState()` takes a string, extracts SGR sequences from it and adds them to the initial state.
-All other text is ignored.
+`extractState()` parses SGR sequences from a string and merges them into the initial state. Non-SGR text is ignored.
 
-`stateTransition()` produces a array of commands, which will transition from the previous state
-to the next one. `stateReverseTransition()` does the opposite. It is used to generate cleanup sequences.
-It is not an exact inverse of `stateTransition()` because it should handle the case when
-the previous state is `undefined`.
+`stateTransition()` produces the minimal commands to go from one state to another.
+`stateReverseTransition()` produces the reverse — used for cleanup sequences.
+It is not an exact inverse because it must handle `undefined` properties.
 
-`optimize()` is used throughout the toolkit to optimize generated sequences. It takes a string and
-replaces all SGR sequences with their optimized versions preserving other text.
+`optimize()` replaces all SGR sequences in a string with minimal equivalents, preserving other text.
 
 # `ansi/sgr-constants.js`
 
-The [ansi/sgr-constants.js](https://github.com/uhop/console-toolkit/blob/main/src/ansi/sgr-constants.js)
-module exports most commonly used SGR commands as string constants. See the file for more details.
+[ansi/sgr-constants.js](https://github.com/uhop/console-toolkit/blob/main/src/ansi/sgr-constants.js)
+exports commonly used SGR commands as pre-built escape sequence strings.
 
-The provided commands:
+Provided commands:
 
 - Common SGR commands:
   - `BOLD`, `DIM`, `ITALIC`, `UNDERLINE`, `BLINK`, `RAPID_BLINK`, `INVERSE`, `HIDDEN`,
     `STRIKETHROUGH`, `OVERLINE`.
 - Reset commands:
   - Reset all: `RESET_ALL`, `RESET` (an alias of `RESET_ALL`).
-  - Reset individual commands with prefixing them with `RESET_`:
+  - Individual resets (prefixed with `RESET_`):
     `RESET_BOLD`, `RESET_DIM`, `RESET_ITALIC`, `RESET_UNDERLINE`, `RESET_BLINK`,
     `RESET_RAPID_BLINK`, `RESET_INVERSE`, `RESET_HIDDEN`, `RESET_STRIKETHROUGH`,
     `RESET_OVERLINE`.

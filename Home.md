@@ -1,39 +1,33 @@
-`console-toolkit` is a toolkit that provides a set of utilities to produce fancy console output.
-Create a compelling user experience with [TUI](https://en.wikipedia.org/wiki/Text-based_user_interface),
-write [CLI](https://en.wikipedia.org/wiki/Command-line_interface) applications with ease.
+`console-toolkit` is a toolkit for producing rich console output.
+Build compelling [TUI](https://en.wikipedia.org/wiki/Text-based_user_interface) and
+[CLI](https://en.wikipedia.org/wiki/Command-line_interface) applications with ease.
 
-To learn more start with the [Concepts](./Concepts) document.
+Start with the [Concepts](./Concepts) page to learn more.
 
-The modules of the toolkit are:
+Modules:
 
 - Text containers:
-  - [strings](./Package:-strings) &mdash; a set of utilities to work with strings.
-    - It is the simplest text container of the toolkit: an array of strings.
+  - [strings](./Package:-strings) &mdash; string array utilities (the simplest text container).
   - [box](./Module:-box) &mdash; the `Box` text container.
   - [panel](./Module:-panel) &mdash; the `Panel` text container.
-- [style](./Module:-style) &mdash; a set of utilities to work with colors and text styles.
-  - This is one of the central modules of the toolkit.
+- [style](./Module:-style) &mdash; colors and text styles (a central module of the toolkit).
 - Draw blocks:
-  - [draw-block](./Module:-draw-block) &mdash; a set of utilities to draw blocks.
-  - [draw-block-frac](./Module:-draw-block-frac) &mdash; a set of utilities to draw fractional blocks.
-    - Yes, it is possible!
-- [symbols](./Module:-symbols) &mdash; the curated set of Unicode symbols to spice up your console output.
+  - [draw-block](./Module:-draw-block) &mdash; draw filled blocks and frames.
+  - [draw-block-frac](./Module:-draw-block-frac) &mdash; draw fractional blocks using 1/8th-step Unicode characters.
+- [symbols](./Module:-symbols) &mdash; curated Unicode symbols for console output.
 
-The packages of the toolkit are:
+Packages:
 
-- [ANSI](./Package:-ansi) &mdash; a set of utilities to produce
-  [ANSI escape sequences](https://en.wikipedia.org/wiki/ANSI_escape_code), specifically
+- [ANSI](./Package:-ansi) &mdash; low-level [ANSI escape sequences](https://en.wikipedia.org/wiki/ANSI_escape_code):
   [CSI](https://en.wikipedia.org/wiki/ANSI_escape_code#CSIsection) and
-  [SGR](https://en.wikipedia.org/wiki/ANSI_escape_code#SGR) escape sequences.
-  - This is one of the most important packages of the toolkit used for colors and text styles.
-- [alphanumeric](./Package:-alphanumeric) &mdash; the curated set of Unicode symbols to produce decorated
-  output, e.g., numbers.
+  [SGR](https://en.wikipedia.org/wiki/ANSI_escape_code#SGR) (colors, text styles).
+- [alphanumeric](./Package:-alphanumeric) &mdash; decorative Unicode number and letter sets.
 - Drawing helpers:
-  - [plot](./Package:-plot) &mdash; a set of utilities to draw bitmaps.
-  - [turtle](./Package:-turtle) &mdash; an implementation of the [Turtle graphics](https://en.wikipedia.org/wiki/Turtle_graphics) to draw vector-based (line-based) graphics.
-- [themes](./Package:-themes) &mdash; a collection of line- and block-based themes for console output.
-- [spinner](./Package:-spinner) &mdash; spinners and utilities to produce an updatable texts.
+  - [plot](./Package:-plot) &mdash; bitmap plotting.
+  - [turtle](./Package:-turtle) &mdash; [Turtle graphics](https://en.wikipedia.org/wiki/Turtle_graphics) for vector line drawing.
+- [themes](./Package:-themes) &mdash; line and block themes.
+- [spinner](./Package:-spinner) &mdash; spinner animations.
 - Complex visuals:
   - [charts](./Package:-charts) &mdash; bar/column charts and their themes.
   - [table](./Package:-table) &mdash; fancy tables.
-- [output](./Package:-output) &mdash; helpers to output text containers and create updatable displays.
+- [output](./Package:-output) &mdash; output helpers: streaming, in-place updates.

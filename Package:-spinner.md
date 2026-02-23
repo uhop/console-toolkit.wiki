@@ -1,11 +1,10 @@
-The `spinner` package provides a foundation for updatable texts, including spinners.
+The `spinner` package provides updatable text components, including spinners.
 
 # `spinner/index.js`
 
-The [spinner/index.js](https://github.com/uhop/console-toolkit/blob/main/src/spinner/index.js) module is
-the main user-facing module of the package.
+The main entry point: [spinner/index.js](https://github.com/uhop/console-toolkit/blob/main/src/spinner/index.js).
 
-The module exports:
+Exports:
 
 - `Spinner` class of `spinner/spinner.js` module exported by name.
 - `spin()` function of `spinner/spin.js` module exported by name and as the default export.
@@ -16,13 +15,12 @@ import spin, {Spinner} from 'console-toolkit/spinner/index.js';
 
 # `spinner/spinner.js`
 
-The [spinner/spinner.js](https://github.com/uhop/console-toolkit/blob/main/src/spinner/spinner.js) module
-provides the `SpinnerBase` and `Spinner` classes. The former serves as a foundation for updatable texts.
-The latter can be instantiated with a spinner definition.
+[spinner/spinner.js](https://github.com/uhop/console-toolkit/blob/main/src/spinner/spinner.js)
+provides `SpinnerBase` (foundation for updatable texts) and `Spinner` (instantiated with a spinner definition).
 
 ## Class `SpinnerBase`
 
-The `SpinnerBase` class has the following properties:
+Members:
 
 | Name                     | Return type   | Description                                         |
 | ------------------------ | ------------- | --------------------------------------------------- |
@@ -44,28 +42,25 @@ The `SpinnerBase` class has the following properties:
 
 `reset()` resets the spinner to its initial state.
 
-`nextFrameIndex(length)` can be used to get a frame from an array of frames.
+`nextFrameIndex(length)` cycles through frame indices.
 
-`getFrame()` can be used to get the current frame. `SpinnerBase` implements this method
-as a stub, which returns a static string. It should be overridden in subclasses.
+`getFrame()` returns the current frame. `SpinnerBase` provides a stub returning a static string — override in subclasses.
 
-The `SpinnerBase` class implements the same interface as an updater object in
-[output/updater.js](./Package:-output#class-updater).
+`SpinnerBase` implements the same interface as an updater object in [output/updater.js](./Package:-output#class-updater).
 
 ## Class `Spinner`
 
-The `Spinner` class has the following properties:
+Members:
 
 | Name                                        | Return type | Description                       |
 | ------------------------------------------- | ----------- | --------------------------------- |
 | `constructor(spinnerDefinition, isStarted)` | `Spinner`   | Creates a new `Spinner` instance. |
 
-The `Spinner` class extends `SpinnerBase` class and implements `getFrame()` method.
+`Spinner` extends `SpinnerBase` and implements `getFrame()`.
 
 `spinnerDefinition` is an object with the following properties:
 
-- `frames` &mdash; an array of frames. A frame could be a strings object or a value that can be coerced
-  to strings. See [Concepts: strings](./Concepts#strings).
+- `frames` &mdash; an array of frames. Each frame is a strings value or anything coercible to strings. See [Concepts: strings](./Concepts#strings).
 - `notStarted` &mdash; an array of frames used when the spinner is not started. Defaults to `[' ']`.
 - `finished` &mdash; an array of frames used when the spinner is finished. Defaults to `['✓']`.
 
@@ -77,9 +72,9 @@ This class is used to create spinners defined in `spinner/spinners.js` (see belo
 
 # `spinner/spin.js`
 
-The [spinner/spin.js](https://github.com/uhop/console-toolkit/blob/main/src/spinner/spin.js) module
-provides the `spin()` function, which is a back-quote function to create an updatable string. It returns
-a specialized object based on the `SpinnerBase` class.
+[spinner/spin.js](https://github.com/uhop/console-toolkit/blob/main/src/spinner/spin.js)
+provides `spin()` — a tagged template literal that creates an updatable string.
+Returns a `SpinnerBase`-based object.
 
 ```js
 import spin, {Spinner} from 'console-toolkit/spinner/index.js';
@@ -112,5 +107,5 @@ The following arguments are supported:
 
 # `spinner/spinners.js`
 
-The [spinner/spinners.js](https://github.com/uhop/console-toolkit/blob/main/src/spinner/spinners.js) module
-exports a collection of spinner definitions. See file for more details.
+[spinner/spinners.js](https://github.com/uhop/console-toolkit/blob/main/src/spinner/spinners.js)
+exports a collection of spinner definitions. See the file for details.

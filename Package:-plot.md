@@ -1,10 +1,10 @@
-The `plot` package implements a bitmap-based canvas: a 2D array of bits, which can be either on or
-off. It contrasts with the [turtle](./Package:-turtle) package, which is based on a vector graphics.
+The `plot` package implements a bitmap canvas: a 2D array of on/off bits.
+It contrasts with the vector-based [turtle](./Package:-turtle) package.
 
 # `plot/index.js` AKA `plot`
 
-The [plot/index.js](https://github.com/uhop/console-toolkit/blob/main/src/plot/index.js) module
-is the main entry point for the `plot` package. It exposes other modules in this directory:
+The main entry point: [plot/index.js](https://github.com/uhop/console-toolkit/blob/main/src/plot/index.js).
+Re-exports and augments:
 
 - Exports the `Bitmap` class from `plot/bitmap.js` by name and as the default export.
 - Augments `Bitmap` with `line()` method from `plot/draw-line.js`.
@@ -45,14 +45,13 @@ It produces:
 
 # `plot/bitmap.js`
 
-The [plot/bitmap.js](https://github.com/uhop/console-toolkit/blob/main/src/plot/bitmap.js) module
-is the heart of the `plot` package. It implements a bitmap canvas as an array of integer numbers,
-where each number represents a block of the bitmap. For example, by default each number uses
-25 bits representing a 5 by 5 rectangular block.
+[plot/bitmap.js](https://github.com/uhop/console-toolkit/blob/main/src/plot/bitmap.js)
+is the core of the `plot` package. It stores the bitmap as an array of integers,
+each representing a block (by default 25 bits for a 5×5 block).
 
 ## Class `Bitmap`
 
-The implementation is packaged as the `Bitmap` class with the following members:
+Members:
 
 | Name                                                          | Return type | Description                                                        |
 | ------------------------------------------------------------- | ----------- | ------------------------------------------------------------------ |
@@ -67,10 +66,8 @@ The implementation is packaged as the `Bitmap` class with the following members:
 | `clear(value)`                                                | `this`      | Sets all bits to the specified value.                              |
 | `toBox(one = fullBlock, zero = ' ')`                          | `Box`       | Returns a bitmap as a box.                                         |
 
-`blockWidth` and `blockHeight` define how many bits are in each block and how they are split.
-In JavaScript integers can use up to 53 bits, but bitwise operators can only use up to 32 bits.
-It means that `blockWidth * blockHeight` must be less than 32 to avoid integer overflow and
-a possible sign extension. By default, they both are set to 5.
+`blockWidth * blockHeight` must be less than 32 (JavaScript bitwise operator limit).
+Both default to 5.
 
 `setBit()` supports the following values:
 
@@ -80,15 +77,10 @@ a possible sign extension. By default, they both are set to 5.
 
 `clear(value)` supports zero and non-zero values to set all bits to off and on respectively.
 
-`toBox()` returns a `Box` object with the bitmap as a box. The `one` and `zero` arguments define
-what symbols to use for on and off bits respectively. By default, `one` is set to `fullBlock`
-(`█`) of [Module: symbols](./Module:-symbols) and `zero` is set to space (` `).
+`toBox()` returns a `Box` with `one` (default: `█`) for on bits and `zero` (default: space) for off bits.
 
-Note that visually a character is not a square but rather a rectangle roughly of 2:1 aspect ratio.
-Take it into account when drawing the bitmap.
-
-Rendering one bit as a character could be wasteful. Consider using `plot/to-quads.js` instead,
-which uses quadrants instead of characters and packs four bits per character.
+Note: a character is roughly 2:1 (height:width), not square. Consider using `plot/to-quads.js`
+for 4 pixels per character.
 
 ## Exports
 
@@ -96,14 +88,14 @@ The `Bitmap` class is exported by name and as the default export.
 
 # `plot/draw-line.js`
 
-The [plot/draw-line.js](https://github.com/uhop/console-toolkit/blob/main/src/plot/draw-line.js) module
-provides a `drawLine()` fiuntion to draw lines.
+[plot/draw-line.js](https://github.com/uhop/console-toolkit/blob/main/src/plot/draw-line.js)
+draws lines on a bitmap.
 
-# Function `drawLine()`
+## Function `drawLine()`
 
-`drawLine(bmp, x0, y0, x1, y1, value = 1)` draws a line from `(x0, y0)` to `(x1, y1)` in the
-bitmap `bmp` using the specified `value`. By default, the `value` is set to `1`. Internally it uses
-`setBit()` to draw pixels using the [Bresenham's algorithm](https://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm). See `setBit()` above for details on the `value` argument.
+`drawLine(bmp, x0, y0, x1, y1, value = 1)` draws a line from `(x0, y0)` to `(x1, y1)` using
+[Bresenham's algorithm](https://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm).
+See `setBit()` above for `value` semantics.
 
 ## Exports
 
@@ -111,14 +103,13 @@ The `drawLine()` function is exported by name and as the default export.
 
 # `plot/draw-rect.js`
 
-The [plot/draw-rect.js](https://github.com/uhop/console-toolkit/blob/main/src/plot/draw-rect.js) module
-provides a `drawRect()` function to draw rectangles.
+[plot/draw-rect.js](https://github.com/uhop/console-toolkit/blob/main/src/plot/draw-rect.js)
+draws rectangles on a bitmap.
 
 ## Function `drawRect()`
 
-`drawRect(bmp, x0, y0, x1, y1, value = 1)` draws a rectangle in the bitmap `bmp` using
-the specified `value` from `(x0, y0)` to `(x1, y1)`. By default, the `value` is set to `1`.
-See `setBit()` above for details on the `value` argument.
+`drawRect(bmp, x0, y0, x1, y1, value = 1)` draws a rectangle from `(x0, y0)` to `(x1, y1)`.
+See `setBit()` above for `value` semantics.
 
 ## Exports
 
@@ -126,15 +117,12 @@ The `drawRect()` function is exported by name and as the default export.
 
 # `plot/to-quads.js`
 
-The [plot/to-quads.js](https://github.com/uhop/console-toolkit/blob/main/src/plot/to-quads.js) module
-provides a `toQuads()` function to convert a bitmap to a `Box` using the Unicode quadrant symbols.
+[plot/to-quads.js](https://github.com/uhop/console-toolkit/blob/main/src/plot/to-quads.js)
+converts a bitmap to a `Box` using Unicode quadrant symbols.
 
 ## Function `toQuads()`
 
-`toQuads(bmp)` converts the bitmap `bmp` to a `Box` using the Unicode quadrant symbols. Using quadrants
-allows to pack four pixels per character. It makes pixels smaller and the whole picture will shrink
-in half in both dimensions.
-
+`toQuads(bmp)` packs four pixels per character using quadrant symbols, halving both dimensions.
 See the example above.
 
 ## Exports
