@@ -38,7 +38,7 @@ Exports:
 | `getMaxLength(strings, matcher = matchCsiNoGroups)` | number   | Returns the maximum length of the strings.                  |
 | `clip(string, width, options = {})`                 | string   | Returns the clipped string.                                 |
 | `clipStrings(strings, width, options = {})`         | strings  | Returns the clipped strings.                                |
-| `toStrings(arg)`                                    | strings  | Creates a string array from variety sources.                |
+| `toStrings(arg)`                                    | strings  | Creates a string array from various sources.                |
 
 `options` is an optional object with the following optional properties:
 

@@ -1,7 +1,7 @@
 The toolkit was born out of frustration with the state of CLI interfaces.
 Every time I wrote a new CLI utility I faced an uphill battle to create a compelling user experience.
 
-It makes it easy to paint things in the terminal and provides common functionality in a cohesive way:
+The toolkit makes it easy to paint things in the terminal and provides common functionality in a cohesive way:
 
 - Support for [ANSI escape sequences](https://en.wikipedia.org/wiki/ANSI_escape_code), mainly [CSI](https://en.wikipedia.org/wiki/ANSI_escape_code#CSIsection) and [SGR](https://en.wikipedia.org/wiki/ANSI_escape_code#SGR).
   - Colors, font styles, etc.
@@ -113,7 +113,7 @@ The `getLength()` function handles this correctly.
 Some Unicode characters are double-wide, occupying two columns in a monospaced font.
 The exact rendering depends on the font, so correct display cannot be guaranteed with 100% certainty.
 
-By default the toolkit assumes all characters are single-wide. It can use third-party packages for double-wide support:
+By default, the toolkit assumes all characters are single-wide. It can use third-party packages for double-wide support:
 
 - [emoji-regex](https://www.npmjs.com/package/emoji-regex)
   to detect double-wide emojis.

@@ -55,7 +55,7 @@ The `options` argument is an object with the following properties:
 - `reverse` &mdash; an optional flag that reverses the order of the series. This flag is used
   to draw charts in an alternative order: from right to left or top to bottom.
   - Bar charts always produce strings. Strings produced with `{reverse: true}` are meant to be
-    aligned to the right. It can be done with `Box.make(strings, {align: 'right'})`.
+    aligned to the right. This can be done with `Box.make(strings, {align: 'right'})`.
 - `rectSize` &mdash; an optional height of a bar (width of a column) in characters. Defaults to 1.
 - `blockTheme` &mdash; an optional block theme object. See [block themes](./Package:-themes#block-themes) for details. This property is used only for block-based charts.
   - Additionally: `t`, `l`, `r` and `b` flags are used to draw (if set) the top, left, right and bottom borders.
@@ -94,7 +94,7 @@ The [charts/bars/plain.js](https://github.com/uhop/console-toolkit/blob/main/src
 module draws a chart with stacked bars.
 
 The module exports two functions used to draw individual items: `defaultDrawItem()` and `drawItemLabel()`.
-The former is used as the default for `drawItem` option. The latter is used when we want to overlay
+The former is used as the default for the `drawItem` option. The latter is used when we want to overlay
 a label over an item. See how to use it in the example below.
 
 `defaultDrawItem()` uses the 7/8th block symbol if no `symbol` is inherited from a data item or its

@@ -69,10 +69,10 @@ The padding methods:
 | -------------------- | ------ | ----------------------------------------------------------------------- |
 | `padLeft(n)`         | `this` | Pads the left side of the panel with `n` empty cells.                   |
 | `padRight(n)`        | `this` | Pads the right side of the panel with `n` empty cells.                  |
-| `padLeftRight(n, m)` | `this` | Pads the left and right side of the panel with `n` and `m` empty cells. |
+| `padLeftRight(n, m)` | `this` | Pads the left and right sides of the panel with `n` and `m` empty cells. |
 | `padTop(n)`          | `this` | Pads the top side of the panel with `n` empty rows.                     |
 | `padBottom(n)`       | `this` | Pads the bottom side of the panel with `n` empty rows.                  |
-| `padTopBottom(n, m)` | `this` | Pads the top and bottom side of the panel with `n` and `m` empty rows.  |
+| `padTopBottom(n, m)` | `this` | Pads the top and bottom sides of the panel with `n` and `m` empty rows.  |
 | `pad(t, r, b, l)`    | `this` | Pads the panel with `t`, `r`, `b`, and `l` empty rows/cells.            |
 
 The removing/inserting and resizing methods:
@@ -98,7 +98,7 @@ The geometric transformation methods:
 
 | Name            | Return  | Description                                               |
 | --------------- | ------- | --------------------------------------------------------- |
-| `transpose()`   | `Panel` | Transposes the panel. It rotates it around the main axis. |
+| `transpose()`   | `Panel` | Transposes the panel. Reflects it across the main diagonal. |
 | `rotateRight()` | `Panel` | Rotates the panel 90 degrees to the right.                |
 | `rotateLeft()`  | `Panel` | Rotates the panel 90 degrees to the left.                 |
 | `flipH()`       | `this`  | Flips the panel horizontally.                             |

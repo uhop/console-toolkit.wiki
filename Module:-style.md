@@ -51,8 +51,8 @@ The extended color namespace defines these color helpers:
 
 - Standard colors:
   - `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`, `default`.
-  - The actual rendering of the above colors depends on an internal state defined by a possible
-    `bright` or `dark` namespace.
+  - The actual rendering of the above colors depends on whether the `bright` or `dark` namespace
+    is active.
 - Bright colors:
   - `brightBlack`, `brightRed`, `brightGreen`, `brightYellow`, `brightBlue`, `brightMagenta`, `brightCyan`, `brightWhite`.
   - These colors are always bright regardless of the current namespace.
@@ -62,7 +62,7 @@ The extended color namespace defines these color helpers:
 - Brightness namespaces:
   - `bright` - bright colors. Example: `bright.red`.
   - `dark` - dark colors. Example: `dark.red`.
-- `default` - the default color. Effectively it resets the color to the terminal's default.
+- `default` - the default color. Effectively, it resets the color to the terminal's default.
 - Helpers for the 256 color mode:
   - `color(c)` - sets the color by an index.
   - `stdRgb256(r, g, b)`, `brightStdRgb256(r, g, b)`, `darkStdRgb256(r, g, b)` - sets the standard color by RGB values. RGB values are essentially boolean values.
@@ -120,7 +120,7 @@ The interface provided directly by the `Style` class:
 
 - `constructor(initState, currentState = initState, colorDepth = 24)` - creates a new style object.
   - The module provides a singleton exported as `style` and defined as `new Style({})`.
-    Given that style objects are read-only it usually makes sense to use it as a starting point
+    Given that style objects are read-only, it usually makes sense to use it as a starting point
     for all styling rather than creating a new object.
 - `add(string)` - adds SGR commands extracted from the string.
 - `addState(state)` - adds the state.
@@ -133,10 +133,10 @@ The interface provided directly by the `Style` class:
 - `toString()` - returns the SGR commands as a string.
 - Namespaces mentioned above: `fg`, `bg`, `bright`, `dark`, `reset`, `colorDecoration`.
 - Color commands described in the color and the extended color namespaces.
-  Used as is they will change the foreground color.
-- The color commands defined above prefixed with `bg` - used as is they will change the background color.
+  Used as-is, they change the foreground color.
+- The color commands defined above prefixed with `bg` - used as-is, they change the background color.
   Examples: `bgRed`, `bgTrueColor(255, 0, 0)`.
-- Color commands defined in the extended color namespace prefixed with `decoration` - used as is they will change the decoration color (the underline color). Examples: `decorationRed`, `decorationHex(0xFF0000)`.
+- Color commands defined in the extended color namespace prefixed with `decoration` - used as-is, they change the decoration color (the underline color). Examples: `decorationRed`, `decorationHex(0xFF0000)`.
 - Various aliases (see [style.js](https://github.com/uhop/console-toolkit/blob/main/src/style.js) for more details). The notable ones are:
   - `brightBlack` is aliased as `grey` and `gray`.
   - All `grayXXX` are aliased as `greyXXX`.
@@ -224,7 +224,7 @@ Exports:
 
 | Name          | Description                                                             |
 | ------------- | ----------------------------------------------------------------------- |
-| `RESET_STATE` | The reexport from [ansi/sgr-state.js](./Package:-ansi#ansisgr-statejs). |
+| `RESET_STATE` | Re-export from [ansi/sgr-state.js](./Package:-ansi#ansisgr-statejs). |
 | `Style`       | The main class.                                                         |
 | `style`       | The singleton instance of the `Style` class.                            |
 | `s`           | The `s` function.                                                       |

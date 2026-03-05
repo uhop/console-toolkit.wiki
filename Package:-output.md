@@ -211,7 +211,7 @@ For non-TTY streams, typically only `'finished'` is used — no periodic updates
 
 `isRefreshing`, `startRefreshing()` and `stopRefreshing()` are rarely used in non-TTY streams.
 Internally they are based on the [setInterval](https://developer.mozilla.org/en-US/docs/Web/API/setInterval)
-function. Note: the first frame will be requested in `ms` milliseconds. If you want to update immediately
+function. Note: the first frame will be requested in `ms` milliseconds. If you want to update immediately,
 call `update()` before starting refreshing.
 
 If `isDone` is `true`, `update()`, `done()`, `final()` and `stopRefreshing()` are no-ops.
@@ -238,7 +238,7 @@ if (updater.writer.isTTY) {
 To track async operations (e.g., file downloads), call `update()` on progress events (TTY)
 and `final()` on completion. Both pass variadic `...args` to the frame source.
 
-For a more elaborate example see [scripts/memory.js](http://github.com/uhop/console-toolkit/blob/main/scripts/memory.js). Sample output to a file:
+For a more elaborate example, see [scripts/memory.js](http://github.com/uhop/console-toolkit/blob/main/scripts/memory.js). Sample output to a file:
 
 ```text
 Memory usage by this process (Press Ctrl+C to exit)

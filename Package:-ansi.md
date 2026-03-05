@@ -64,7 +64,7 @@ Screen:
 | `SCREEN_ALT_ON`  | Enable the alternative screen buffer.  |
 | `SCREEN_ALT_OFF` | Disable the alternative screen buffer. |
 
-Again, some overlap with `ansi/index.js` but use different sequences.
+Again, some codes overlap with `ansi/index.js` but use different sequences.
 
 # `ansi/sgr.js`
 

@@ -203,9 +203,9 @@ according to `options` and builds the necessary internal objects.
   - `vCenter` &mdash; the array of row numbers to be centered. Defaults to `[]`.
   - `vBottom` &mdash; the array of row numbers to be bottom-aligned. Defaults to `[]`.
   - `hMinDefault` &mdash; the default minimum width of the cells. Defaults to 0.
-  - `hMin` &mdash; the object, which associates a minimal width with a column number. Defaults to `{}`.
+  - `hMin` &mdash; an object that associates a minimum width with a column number. Defaults to `{}`.
   - `vMinDefault` &mdash; the default minimum height of the cells. Defaults to 0.
-  - `vMin` &mdash; the object, which associates a minimal height with a row number. Defaults to `{}`.
+  - `vMin` &mdash; an object that associates a minimum height with a row number. Defaults to `{}`.
 - `overrides` &mdash; an object, which provides overrides for the `options` argument of
   the `Table` constructor.
 
