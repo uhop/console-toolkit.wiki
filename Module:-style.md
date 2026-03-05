@@ -110,7 +110,7 @@ Example: `dark.red`.
 Defines resettable commands:
 
 - Resettable SGR commands:
-  - `font`, `bold`, `dim`, `italic`, `underline`, `blink`, `rapidBlink`, `inverse`, `hidden`, `strikeThrough`, `curlyUnderline`, `doubleUnderline`, `color`, `bgColor` `overline`, `decorationColor`.
+  - `font`, `bold`, `dim`, `italic`, `underline`, `blink`, `rapidBlink`, `inverse`, `hidden`, `strikeThrough`, `curlyUnderline`, `doubleUnderline`, `color`, `bgColor`, `overline`, `decorationColor`.
     Example: `reset.bold`.
 - `all` - resets all the above. Example: `reset.all`.
 

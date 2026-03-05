@@ -40,7 +40,7 @@ The most feature-rich of the three text containers. Members:
 | `extract(x, y, width, height)`                             | `Panel` | Extracts a sub-panel from the panel.                                                                  |
 | `clone()`                                                  | `Panel` | Returns a copy of the panel.                                                                          |
 | `toPanel()`                                                | `Panel` | An alias for `clone()`.                                                                               |
-| `copyFrom(x, y, width, height, panel, x1 = 0, y1 = 0)`     | `this`  | Copies the contents of the panel from the specified rectangle to `panel` at `x1` and `y1`.            |
+| `copyFrom(x, y, width, height, panel, x1 = 0, y1 = 0)`     | `this`  | Copies a `width`×`height` region from `panel` at `(x1, y1)` into this panel at `(x, y)`.             |
 | `put(x, y, box, {emptySymbol = '\x07'} = {})`              | `this`  | Puts `box` at `x` and `y` treating `emptySymbol` as an empty cell.                                    |
 
 The methods that work on the cell level:

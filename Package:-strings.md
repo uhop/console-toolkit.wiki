@@ -66,7 +66,7 @@ const b = clip(s, 1, {includeLastCommand: true}); // '\x1B[1mX\x1B[m'
 
 `toStrings(arg)` converts its argument to a string array:
 
-- A function &mdash; calls it with no arguments and reapplies `toString()` to its result.
+- A function &mdash; calls it with no arguments and reapplies `toStrings()` to its result.
   - A function could return a function, but `toStrings()` restricts the recursion to 10 invocations.
 - A number or a boolean &mdash; returns `[String(arg)]`.
 - A string is split by newlines and returned as an array of strings.

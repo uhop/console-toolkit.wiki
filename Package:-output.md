@@ -105,7 +105,7 @@ For TTY streams, practically all accessors and methods delegate to the correspon
 
 See the Node.js TTY documentation for argument details and return values, including the `resize` event.
 
-`cleanLine(dir)` interprets `dir` as a direction for `clearLine()`:
+`clearLine(dir)` interprets `dir` as a direction:
 
 - `0` &mdash; clear the entire line.
 - `1` &mdash; clear from the cursor to the end of the line.
