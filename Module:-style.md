@@ -222,13 +222,13 @@ console.log(c`Hello, {{red}}world!`, 'not red anymore');
 
 Exports:
 
-| Name          | Description                                                             |
-| ------------- | ----------------------------------------------------------------------- |
+| Name          | Description                                                          |
+| ------------- | -------------------------------------------------------------------- |
 | `RESET_STATE` | Re-export from [ansi/sgr-state.js](./Package:-ansi#ansisgr-statejs). |
-| `Style`       | The main class.                                                         |
-| `style`       | The singleton instance of the `Style` class.                            |
-| `s`           | The `s` function.                                                       |
-| `c`           | The `c` function.                                                       |
+| `Style`       | The main class.                                                      |
+| `style`       | The singleton instance of the `Style` class.                         |
+| `s`           | The `s` function.                                                    |
+| `c`           | The `c` function.                                                    |
 
 `style` is defined as:
 

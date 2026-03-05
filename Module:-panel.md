@@ -40,7 +40,7 @@ The most feature-rich of the three text containers. Members:
 | `extract(x, y, width, height)`                             | `Panel` | Extracts a sub-panel from the panel.                                                                  |
 | `clone()`                                                  | `Panel` | Returns a copy of the panel.                                                                          |
 | `toPanel()`                                                | `Panel` | An alias for `clone()`.                                                                               |
-| `copyFrom(x, y, width, height, panel, x1 = 0, y1 = 0)`     | `this`  | Copies a `width`×`height` region from `panel` at `(x1, y1)` into this panel at `(x, y)`.             |
+| `copyFrom(x, y, width, height, panel, x1 = 0, y1 = 0)`     | `this`  | Copies a `width`×`height` region from `panel` at `(x1, y1)` into this panel at `(x, y)`.              |
 | `put(x, y, box, {emptySymbol = '\x07'} = {})`              | `this`  | Puts `box` at `x` and `y` treating `emptySymbol` as an empty cell.                                    |
 
 The methods that work on the cell level:
@@ -65,15 +65,15 @@ The methods that work on the cell level:
 
 The padding methods:
 
-| Name                 | Return | Description                                                             |
-| -------------------- | ------ | ----------------------------------------------------------------------- |
-| `padLeft(n)`         | `this` | Pads the left side of the panel with `n` empty cells.                   |
-| `padRight(n)`        | `this` | Pads the right side of the panel with `n` empty cells.                  |
+| Name                 | Return | Description                                                              |
+| -------------------- | ------ | ------------------------------------------------------------------------ |
+| `padLeft(n)`         | `this` | Pads the left side of the panel with `n` empty cells.                    |
+| `padRight(n)`        | `this` | Pads the right side of the panel with `n` empty cells.                   |
 | `padLeftRight(n, m)` | `this` | Pads the left and right sides of the panel with `n` and `m` empty cells. |
-| `padTop(n)`          | `this` | Pads the top side of the panel with `n` empty rows.                     |
-| `padBottom(n)`       | `this` | Pads the bottom side of the panel with `n` empty rows.                  |
+| `padTop(n)`          | `this` | Pads the top side of the panel with `n` empty rows.                      |
+| `padBottom(n)`       | `this` | Pads the bottom side of the panel with `n` empty rows.                   |
 | `padTopBottom(n, m)` | `this` | Pads the top and bottom sides of the panel with `n` and `m` empty rows.  |
-| `pad(t, r, b, l)`    | `this` | Pads the panel with `t`, `r`, `b`, and `l` empty rows/cells.            |
+| `pad(t, r, b, l)`    | `this` | Pads the panel with `t`, `r`, `b`, and `l` empty rows/cells.             |
 
 The removing/inserting and resizing methods:
 
@@ -96,13 +96,13 @@ The stacking methods:
 
 The geometric transformation methods:
 
-| Name            | Return  | Description                                               |
-| --------------- | ------- | --------------------------------------------------------- |
+| Name            | Return  | Description                                                 |
+| --------------- | ------- | ----------------------------------------------------------- |
 | `transpose()`   | `Panel` | Transposes the panel. Reflects it across the main diagonal. |
-| `rotateRight()` | `Panel` | Rotates the panel 90 degrees to the right.                |
-| `rotateLeft()`  | `Panel` | Rotates the panel 90 degrees to the left.                 |
-| `flipH()`       | `this`  | Flips the panel horizontally.                             |
-| `flipV()`       | `this`  | Flips the panel vertically.                               |
+| `rotateRight()` | `Panel` | Rotates the panel 90 degrees to the right.                  |
+| `rotateLeft()`  | `Panel` | Rotates the panel 90 degrees to the left.                   |
+| `flipH()`       | `this`  | Flips the panel horizontally.                               |
+| `flipV()`       | `this`  | Flips the panel vertically.                                 |
 
 ### Notes on APIs and semantics
 

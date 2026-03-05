@@ -310,10 +310,9 @@ console.log(abbrNumber(1234567890, {decimals: 1})); // 1.2G
 ```js
 import {simplifyExponent} from 'console-toolkit/alphanumeric/number-formatters.js';
 
-console.log((2e99).toExponential(3));                   // 2.000e+99
+console.log((2e99).toExponential(3)); // 2.000e+99
 console.log(simplifyExponent((2e99).toExponential(3))); // 2e99
-console.log(
-  simplifyExponent((2e99).toExponential(3), {keepExpPlus: true})); // 2e+99
+console.log(simplifyExponent((2e99).toExponential(3), {keepExpPlus: true})); // 2e+99
 ```
 
 ## Function `compareDifference()`
