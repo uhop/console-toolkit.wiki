@@ -22,16 +22,18 @@ provides `SpinnerBase` (foundation for updatable texts) and `Spinner` (instantia
 
 Members:
 
-| Name                     | Return type   | Description                                         |
-| ------------------------ | ------------- | --------------------------------------------------- |
-| `constructor(isStarted)` | `SpinnerBase` | Creates a new `SpinnerBase` instance.               |
-| `isStarted`              | boolean       | Returns `true` if the spinner is started.           |
-| `isActive`               | boolean       | Returns `true` if the spinner is active.            |
-| `isFinished`             | boolean       | Returns `true` if the spinner is finished.          |
-| `state`                  | string        | Gets/sets the state of the spinner.                 |
-| `reset()`                | &mdash;       | Resets the spinner.                                 |
-| `nextFrameIndex(length)` | number        | Gets the next frame index from `0` to `length - 1`. |
-| `getFrame()`             | string        | Gets the current frame.                             |
+| Name                     | Return type   | Description                                                                                                   |
+| ------------------------ | ------------- | ------------------------------------------------------------------------------------------------------------- |
+| `constructor(isStarted)` | `SpinnerBase` | Creates a new `SpinnerBase` instance.                                                                         |
+| `isStarted`              | boolean       | Returns `true` if the spinner is started.                                                                     |
+| `isActive`               | boolean       | Returns `true` if the spinner is active.                                                                      |
+| `isFinished`             | boolean       | Returns `true` if the spinner is finished.                                                                    |
+| `state`                  | string        | Gets/sets the state of the spinner.                                                                           |
+| `reset()`                | &mdash;       | Resets the spinner.                                                                                           |
+| `nextFrameIndex(length)` | number        | Gets the next frame index from `0` to `length - 1`.                                                           |
+| `tick()`                 | `this`        | Advances internal state by one step (state-aware). Read-only after — call `getFrame()` to read the new frame. |
+| `getFrame()`             | string        | Returns the frame string at the current index. Read-only — does not mutate.                                   |
+| `nextFrame()`            | string        | Convenience: calls `tick()` then `getFrame()`. Equivalent to the pre-1.3 `getFrame()` advance-and-return.     |
 
 `state` can be one of the following string values:
 
@@ -44,7 +46,11 @@ Members:
 
 `nextFrameIndex(length)` cycles through frame indices.
 
-`getFrame()` returns the current frame. `SpinnerBase` provides a stub returning a static string — override in subclasses.
+`tick()` advances frame state per spinner state (no-op while paused). `getFrame()` reads the current frame without mutating. `nextFrame()` is the convenience combo for the common render-tick use case.
+
+> **Migration from `< 1.3.0`:** `getFrame()` used to advance and return in one call. It now only reads. Replace direct render-loop calls of `getFrame()` with `nextFrame()` to preserve the old advance-on-call animation. `Updater` was updated internally and prefers `nextFrame()` automatically when targets implement it.
+
+`SpinnerBase` provides `getFrame()` as a stub returning a static string — override in subclasses.
 
 `SpinnerBase` implements the same interface as an updater object in [output/updater.js](./Package:-output#class-updater).
 
@@ -56,7 +62,7 @@ Members:
 | ------------------------------------------- | ----------- | --------------------------------- |
 | `constructor(spinnerDefinition, isStarted)` | `Spinner`   | Creates a new `Spinner` instance. |
 
-`Spinner` extends `SpinnerBase` and implements `getFrame()`.
+`Spinner` extends `SpinnerBase` and overrides `tick()` (state-aware advance across `frames` / `notStarted` / `finished` arrays) and `getFrame()` (reads the current frame from the array matching the current state).
 
 `spinnerDefinition` is an object with the following properties:
 
@@ -97,7 +103,7 @@ if (updater.writer.isTTY) {
 The following arguments are supported:
 
 - a function &mdash; it will be called `fn(state)` and should return a string.
-- a `SpinnerBase` object &mdash; the state will be set and the `getFrame()` method is called, which should return a string.
+- a `SpinnerBase` object &mdash; its parent's state is propagated and `tick()` advances per render frame; `getFrame()` is called to read the current string.
 - an array of strings &mdash; its elements will be used sequentially.
 - a string &mdash; it will be used as is.
 
