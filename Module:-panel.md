@@ -119,7 +119,8 @@ character — it cannot include ANSI escape sequences but can be any Unicode cha
 
 `put(x, y, box, emptySymbol = '\x07')` inserts a text box at the given position. SGR sequences
 in the strings are correctly interpreted. `emptySymbol` defines which character maps to an empty cell
-(default: `BELL`, ASCII 7).
+(default: `BELL`, ASCII 7 — also exported as the named constant `EMPTY_CELL_SENTINEL` from
+`console-toolkit/panel`).
 
 `applyFn(x, y, width, height, fn, options)` applies `fn` to every cell in the given rectangle.
 It is the foundation for all other cell-level methods. `fn(x, y, cell)` receives the cell position

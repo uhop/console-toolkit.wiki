@@ -68,12 +68,12 @@ const b = clip(s, 1, {includeLastCommand: true}); // '\x1B[1mX\x1B[m'
 
 - A function &mdash; calls it with no arguments and reapplies `toStrings()` to its result.
   - A function could return a function, but `toStrings()` restricts the recursion to 10 invocations.
-- A number or a boolean &mdash; returns `[String(arg)]`.
+- A number, boolean, bigint, or symbol &mdash; returns `[String(arg)]`.
 - A string is split by newlines and returned as an array of strings.
 - An array is copied (shallow) and returned as is.
 - An object with a function property `toStrings()` is called and its result is returned.
 - Other non-`null` objects are converted via `String(arg)` and reprocessed.
-- Everything else returns an empty array.
+- `null`, `undefined`, and anything else returns an empty array.
 
 `strings` can express almost all text rectangles:
 

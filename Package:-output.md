@@ -147,34 +147,37 @@ provides `Updater` — a class for updating console text in place.
 
 `Updater` is the main mechanism for creating CLI UI with updatable text sections. Works with both TTY and non-TTY streams.
 
-| Name                                                        | Return type        | Description                                                              |
-| ----------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------ |
-| `constructor(updater, options = {}, writer = new Writer())` | `this`             | Creates a new `Updater` object.                                          |
-| `updater`                                                   | object or function | The source of updated frames.                                            |
-| `writer`                                                    | `Writer`           | The `Writer` instance to use.                                            |
-| `prologue`                                                  | string             | The text to output at the beginning.                                     |
-| `epilogue`                                                  | string             | The text to output at the end.                                           |
-| `beforeFrame`                                               | string             | The text to output before each frame.                                    |
-| `afterFrame`                                                | string             | The text to output after each frame.                                     |
-| `beforeLine`                                                | string             | The text to output before each line.                                     |
-| `afterLine`                                                 | string             | The text to output after each line.                                      |
-| `noLastNewLine`                                             | boolean            | If `true`, the last line is not ended with a new line character.         |
-| `isDone`                                                    | boolean            | `true` if the updater is done.                                           |
-| `isRefreshing`                                              | boolean            | `true` if the updater is periodically refreshing by timer.               |
-| `startRefreshing(ms = 100)`                                 | `this`             | Starts refreshing the updater by timer.                                  |
-| `stopRefreshing()`                                          | `this`             | Stops refreshing the updater by timer.                                   |
-| `reset()`                                                   | `this`             | Resets the updater to the initial state.                                 |
-| `getFrame(state, ...args)`                                  | string             | Gets the current frame hinting the updater state.                        |
-| `async writeFrame(state, ...args)`                          | `undefined`        | Writes the current frame hinting the updater state.                      |
-| `async done()`                                              | `undefined`        | Finishes updating: writes the epilogue and stops refreshing the updater. |
-| `async update(state = 'active', ...args)`                   | `this`             | Updates the terminal with the current frame.                             |
-| `async final(...args)`                                      | `this`             | Writes the final update and calls `done()`.                              |
+| Name                                                        | Return type        | Description                                                                                                                                                               |
+| ----------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `constructor(updater, options = {}, writer = new Writer())` | `this`             | Creates a new `Updater` object.                                                                                                                                           |
+| `updater`                                                   | object or function | The source of updated frames.                                                                                                                                             |
+| `writer`                                                    | `Writer`           | The `Writer` instance to use.                                                                                                                                             |
+| `prologue`                                                  | string             | The text to output at the beginning.                                                                                                                                      |
+| `epilogue`                                                  | string             | The text to output at the end.                                                                                                                                            |
+| `beforeFrame`                                               | string             | The text to output before each frame.                                                                                                                                     |
+| `afterFrame`                                                | string             | The text to output after each frame.                                                                                                                                      |
+| `beforeLine`                                                | string             | The text to output before each line.                                                                                                                                      |
+| `afterLine`                                                 | string             | The text to output after each line.                                                                                                                                       |
+| `noLastNewLine`                                             | boolean            | If `true`, the last line is not ended with a new line character.                                                                                                          |
+| `isDone`                                                    | boolean            | `true` if the updater is done.                                                                                                                                            |
+| `isRefreshing`                                              | boolean            | `true` if the updater is periodically refreshing by timer.                                                                                                                |
+| `startRefreshing(ms = 100)`                                 | `this`             | Starts refreshing the updater by timer.                                                                                                                                   |
+| `stopRefreshing()`                                          | `this`             | Stops refreshing the updater by timer.                                                                                                                                    |
+| `reset()`                                                   | `this`             | Resets the updater to the initial state.                                                                                                                                  |
+| `getFrame(state, ...args)`                                  | string             | Gets the next frame hinting the updater state. Calls the target's `nextFrame()` if implemented (preferred for spinners — advances + reads), falling back to `getFrame()`. |
+| `async writeFrame(state, ...args)`                          | `undefined`        | Writes the current frame hinting the updater state.                                                                                                                       |
+| `async done()`                                              | `undefined`        | Finishes updating: writes the epilogue and stops refreshing the updater.                                                                                                  |
+| `async update(state = 'active', ...args)`                   | `this`             | Updates the terminal with the current frame.                                                                                                                              |
+| `async final(...args)`                                      | `this`             | Writes the final update and calls `done()`.                                                                                                                               |
 
 `updater` can be either a function or an object. If it is an object, it must implement
-the following methods:
+the following:
 
 - `state` &mdash; The state setter. The current updater state is assigned to it.
-- `getFrame(...args)` &mdash; The function that returns the current frame.
+- `nextFrame(...args)` &mdash; **Preferred** for spinners and progress bars: advances internal state by one step and returns the new frame. Used by `Updater` when present.
+- `getFrame(...args)` &mdash; Read-only fallback used when `nextFrame()` isn't implemented. Called once per frame; should return the current frame without mutating state.
+
+If both methods are present, `Updater` calls `nextFrame()`. `SpinnerBase` (and its subclasses) implements both — pass a `Spinner` or `spin\`...\`` directly.
 
 If `updater` is a function, it is called as `updater(state, ...args)`.
 
