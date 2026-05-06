@@ -1,3 +1,13 @@
+# Dashboard
+
+[![Node.js CI][node-ci-img]][node-ci-url]
+[![NPM version][npm-img]][npm-url]
+
+[npm-img]: https://img.shields.io/npm/v/console-toolkit.svg
+[npm-url]: https://npmjs.org/package/console-toolkit
+[node-ci-img]: https://github.com/uhop/console-toolkit/actions/workflows/tests.yml/badge.svg
+[node-ci-url]: https://github.com/uhop/console-toolkit/actions/workflows/tests.yml
+
 `console-toolkit` is a toolkit for producing rich console output.
 Build compelling [TUI](https://en.wikipedia.org/wiki/Text-based_user_interface) and
 [CLI](https://en.wikipedia.org/wiki/Command-line_interface) applications with ease.
