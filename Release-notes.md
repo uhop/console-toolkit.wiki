@@ -1,5 +1,17 @@
 # Release notes
 
+## 1.4.0 — 2026-06-19
+
+**Charts: zero-value data points keep their slot.** `charts/columns/block-frac` and its `frac-grouped` variant dropped `0` values instead of drawing a zero-height column, collapsing the chart so its width equalled the count of non-zero values — the remaining columns shifted left and merged. A `0` now occupies its column slot as an empty/zero-height column, matching `columns/plain` and `columns/block` and restoring the documented `0`-vs-`null` distinction (`null` = no data, `0` = a real zero). `bars/*` were unaffected. New visual tests: `tests/manual/test-chart-columns-zero-bins.js` and `tests/manual/test-chart-bars-zero-bins.js`.
+
+**`ChartTheme` no longer requires `value`.** `ChartTheme` was typed `ChartDatum[]`, but `ChartDatum.value` is required — so a value-less theme entry carrying only styling (`colorState`/`symbol`/`state`) was a type error and `checkJs` consumers had to cast `theme` to `any`. A theme never supplies `value` (it always comes from the data), so `ChartTheme` is now `Partial<ChartDatum>[]`.
+
+**Subpath exports trimmed to folder names.** The file-shape subpath exports `./box`, `./panel`, `./strings`, `./style` were removed from `package.json#exports`. Import those modules via the `./*` wildcard with the `.js` extension instead — `import Box from 'console-toolkit/box.js'`. The folder entries (`./ansi`, `./plot`, `./spinner`, `./table`, `./turtle`) are unchanged. This aligns the export map with the runtime-portability convention (no per-file transforming entries). Docs, type tests, and the wiki were updated to the `.js` form.
+
+**`s`/`c` template configurators chain.** `makeBq` was refactored to the `bqSpawn` polymorphic-tag shape with a `verifyStrings` sniff and a recursive configurator, so `s({initState})({setState})` now recurses through configurator calls instead of dead-ending after the first reconfiguration.
+
+**Tooling & conventions.** Every `src/*.js` now carries a `// @ts-self-types="./<file>.d.ts"` directive so IDE hover defers to the `.d.ts` sidecars. `LICENSE` switched to the verbatim SPDX BSD-3-Clause text (GitHub now detects the license correctly). `package.json` gained `llms`/`llmsFull` fields. AGENTS.md adopted the no-narrating-comments rule (synced to the `*rules` mirrors). Dev deps refreshed.
+
 ## 1.3.0 — 2026-05-04
 
 **Spinner API split.** `SpinnerBase.getFrame()` previously advanced the frame index and returned the new frame in one call — making it impossible to peek at the current frame or render the same frame twice. Split into three: `tick()` advances state, `getFrame()` reads the current frame without mutating, and `nextFrame()` is the convenience combo (`tick()` + `getFrame()`) for the common render-tick path. **Migration:** if you were calling `spinner.getFrame()` in a render loop, replace with `spinner.nextFrame()` to preserve the old animation behavior. `Updater` was updated internally and prefers `nextFrame()` automatically when the target implements it; existing function-based updaters are unaffected.
