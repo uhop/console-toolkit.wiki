@@ -10,7 +10,7 @@
 
 **`toStrings()` extended.** Now coerces `bigint` and `symbol` to `[String(arg)]`; previously they returned `[]`. `null` and `undefined` still return `[]` (semantic "nothing"). Borderline behavior change — additive in practice since callers passing these primitives expected stringification, not silent dropping.
 
-**Named `EMPTY_CELL_SENTINEL`.** The `'\x07'` BELL character used by `panel.put()` to mark empty cells is now exported as `EMPTY_CELL_SENTINEL` from `console-toolkit/panel`. The literal still works; the export is for readability.
+**Named `EMPTY_CELL_SENTINEL`.** The `'\x07'` BELL character used by `panel.put()` to mark empty cells is now exported as `EMPTY_CELL_SENTINEL` from `console-toolkit/panel.js`. The literal still works; the export is for readability.
 
 **API documentation cleanup.** `Panel.applyFn`, `Panel.fill`, and `Panel.clear` `.d.ts` overloads now declare the `options?: SplitOptions` parameter that's actually accepted at runtime (forwarded to grapheme width detection). `Box.pad` and `Panel.pad` `.d.ts` cross-reference each other to explain why `Panel.pad` has no `symbol` parameter (Panel pads null cells; Box pads char runs). `Spinner.getFrame` migration documented in `wiki/Package:-spinner.md`.
 
