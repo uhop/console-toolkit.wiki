@@ -10,7 +10,7 @@ Exports:
 - `spin()` function of `spinner/spin.js` module exported by name and as the default export.
 
 ```js
-import spin, {Spinner} from 'console-toolkit/spinner/index.js';
+import {spin, Spinner} from 'console-toolkit/spinner';
 ```
 
 # `spinner/spinner.js`
@@ -83,7 +83,7 @@ provides `spin()` — a tagged template literal that creates an updatable string
 Returns a `SpinnerBase`-based object.
 
 ```js
-import spin, {Spinner} from 'console-toolkit/spinner/index.js';
+import {spin, Spinner} from 'console-toolkit/spinner';
 import {bouncingBall} from 'console-toolkit/spinner/spinners.js';
 import {Updater} from 'console-toolkit/output/updater.js';
 

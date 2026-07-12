@@ -104,7 +104,7 @@ to draw the label. It converts colors to background colors to create its effect.
 ## Example
 
 ```js
-import drawChart, {drawItemLabel} from 'console-toolkit/charts/bars/plain.js';
+import {drawChart, drawItemLabel} from 'console-toolkit/charts/bars/plain.js';
 import style from 'console-toolkit/style.js';
 import Box from 'console-toolkit/box.js';
 

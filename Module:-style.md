@@ -4,7 +4,7 @@ provides a user-friendly way to style output, built on [ansi/sgr-state.js](./Pac
 Define styles with a chainable API and apply them directly or via tagged template literals.
 
 ```js
-import style, {s} from 'console-toolkit/style.js';
+import {style, s} from 'console-toolkit/style.js';
 
 console.log(style.bold.text('Hello, world!'));
 
