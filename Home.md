@@ -51,6 +51,7 @@ Start with [Concepts](./Concepts) &mdash; the mental model behind the toolkit: t
 **Dynamic output**
 
 - [spinner](./Package:-spinner) &mdash; spinner animations.
+- [progress-bar](./Module:-progress-bar) &mdash; one-line progress bars with 1/8th-cell precision.
 - [output](./Package:-output) &mdash; output helpers: streaming, in-place updates.
 
 **Project**

@@ -38,4 +38,5 @@
 **Dynamic output**
 
 - [spinner](Package%3A-spinner)
+- [progress-bar](Module%3A-progress-bar)
 - [output](Package%3A-output)
