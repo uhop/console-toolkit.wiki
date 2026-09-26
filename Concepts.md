@@ -136,7 +136,9 @@ without the emoji selector (VS16), is one cell wide, as terminals draw it.
 Combining marks and invisible formatting characters take no cells: nonspacing and enclosing marks,
 zero-width space (U+200B), word joiner (U+2060), the byte order mark (U+FEFF), direction marks,
 variation selectors, tags, and the rest of Unicode's `Default_Ignorable_Code_Point` and `Format`
-characters. A mark joins the character before it, even at the start of a string. The exceptions follow glibc's `wcwidth()`:
+characters. A mark joins the character before it, even at the start of a string. A spacing mark, such
+as the vowel sign in Devanagari कि (two cells), adds its own width, as glibc's `wcwidth()` and tmux
+draw it. The exceptions follow glibc's `wcwidth()`:
 the soft hyphen (U+00AD), the prepended number marks such as U+0600, and the Hangul choseong filler
 (U+115F) keep their width.
 
@@ -149,7 +151,7 @@ single-wide.
 dependency in `package.json`, so install it explicitly.
 
 **_Note on Bun_**: The package above is used on Bun too, so widths match Node and Deno. Only when it
-isn't installed does `getLength()` fall back to [Bun.stringWidth()](https://bun.sh/docs/api/utils#bun-stringwidth-6-756x-faster-string-width-alternative), which counts some combining marks, such as those in the Musical Symbols block, as extra cells. Version 1.4.0 and earlier always used `Bun.stringWidth()` on Bun, and detected emoji with the
+isn't installed does `getLength()` fall back to [Bun.stringWidth()](https://bun.sh/docs/api/utils#bun-stringwidth-6-756x-faster-string-width-alternative), which counts some spacing marks, such as the vowel sign in Devanagari कि, and Bengali U+0980 as zero cells. Version 1.4.0 and earlier always used `Bun.stringWidth()` on Bun, and detected emoji with the
 `emoji-regex` package, which counted text-presentation symbols such as ☃ as two cells.
 
 # Unification of arguments

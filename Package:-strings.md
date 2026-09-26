@@ -15,11 +15,12 @@ characters, `strings` can optionally use
 [get-east-asian-width](https://www.npmjs.com/package/get-east-asian-width), loaded dynamically if
 installed. Without it, East Asian characters are assumed to be single-wide.
 Combining marks and invisible formatting characters, such as zero-width space (U+200B) or the byte
-order mark (U+FEFF), take no cells; the soft hyphen (U+00AD) keeps its cell, as in glibc's `wcwidth()`.
+order mark (U+FEFF), take no cells; the soft hyphen (U+00AD) keeps its cell, and a spacing mark, such as the vowel sign in
+Devanagari कि, adds its own, as in glibc's `wcwidth()`.
 
 _Warning:_ character width detection is not 100% reliable and depends on the font. Use with caution.
 
-_Note on Bun_: The package above is used on Bun too, so widths match Node and Deno. Only when it isn't installed does `getLength()` fall back to [Bun.stringWidth()](https://bun.sh/docs/api/utils#bun-stringwidth-6-756x-faster-string-width-alternative), which counts some combining marks, such as those in the Musical Symbols block, as extra cells. Version 1.4.0 and earlier always used `Bun.stringWidth()` on Bun.
+_Note on Bun_: The package above is used on Bun too, so widths match Node and Deno. Only when it isn't installed does `getLength()` fall back to [Bun.stringWidth()](https://bun.sh/docs/api/utils#bun-stringwidth-6-756x-faster-string-width-alternative), which counts some spacing marks, such as the vowel sign in Devanagari कि, and Bengali U+0980 as zero cells. Version 1.4.0 and earlier always used `Bun.stringWidth()` on Bun.
 
 # `strings.js`
 
