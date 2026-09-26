@@ -124,7 +124,7 @@ If present, the toolkit uses them automatically. You can install either or both 
 
 **_Warning:_** these packages are not 100% reliable. They are not listed as `dependencies` in `package.json` — install them explicitly.
 
-**_Note on Bun_**: `getLength()` function uses [Bun.stringWidth()](https://bun.sh/docs/api/utils#bun-stringwidth-6-756x-faster-string-width-alternative) automatically.
+**_Note on Bun_**: The packages above are used on Bun too, so widths match Node and Deno. Only when neither is installed does `getLength()` fall back to [Bun.stringWidth()](https://bun.sh/docs/api/utils#bun-stringwidth-6-756x-faster-string-width-alternative), which counts some combining marks, such as those in the Musical Symbols block, as extra cells. Version 1.4.0 and earlier always used `Bun.stringWidth()` on Bun.
 
 # Unification of arguments
 
