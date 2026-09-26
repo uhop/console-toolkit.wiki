@@ -9,16 +9,15 @@ for (const line of strings) console.log(line);
 ```
 
 **_Important note:_** Some Unicode symbols (East Asian characters, certain emoji) are double-wide.
-`strings` can optionally use
-[emoji-regex](https://www.npmjs.com/package/emoji-regex) and
-[get-east-asian-width](https://www.npmjs.com/package/get-east-asian-width) to detect them.
-Without these packages, all symbols are assumed to be single-wide.
-
-Both are loaded dynamically if available. You can install either or both.
+Emoji widths are built in: an emoji in Unicode's RGI set, an unqualified keycap, or a ZWJ sequence
+is two cells, and a text-presentation symbol such as ☃ without VS16 is one. For East Asian
+characters, `strings` can optionally use
+[get-east-asian-width](https://www.npmjs.com/package/get-east-asian-width), loaded dynamically if
+installed. Without it, East Asian characters are assumed to be single-wide.
 
 _Warning:_ character width detection is not 100% reliable and depends on the font. Use with caution.
 
-_Note on Bun_: The packages above are used on Bun too, so widths match Node and Deno. Only when neither is installed does `getLength()` fall back to [Bun.stringWidth()](https://bun.sh/docs/api/utils#bun-stringwidth-6-756x-faster-string-width-alternative), which counts some combining marks, such as those in the Musical Symbols block, as extra cells. Version 1.4.0 and earlier always used `Bun.stringWidth()` on Bun.
+_Note on Bun_: The package above is used on Bun too, so widths match Node and Deno. Only when it isn't installed does `getLength()` fall back to [Bun.stringWidth()](https://bun.sh/docs/api/utils#bun-stringwidth-6-756x-faster-string-width-alternative), which counts some combining marks, such as those in the Musical Symbols block, as extra cells. Version 1.4.0 and earlier always used `Bun.stringWidth()` on Bun.
 
 # `strings.js`
 

@@ -128,18 +128,22 @@ The `getLength()` function handles this correctly.
 Some Unicode characters are double-wide, occupying two columns in a monospaced font.
 The exact rendering depends on the font, so correct display cannot be guaranteed with 100% certainty.
 
-By default, the toolkit assumes all characters are single-wide. It can use third-party packages for double-wide support:
+Emoji widths are built in. A grapheme is two cells wide when it's in Unicode's RGI emoji set
+(`\p{RGI_Emoji}`), such as 👍, 👍🏽, 🇺🇸, or ❤️ with its emoji selector, or when it's an unqualified keycap
+or a ZWJ sequence of two or more pictographs. A symbol with text presentation, such as ☃ or ❤
+without the emoji selector (VS16), is one cell wide, as terminals draw it.
 
-- [emoji-regex](https://www.npmjs.com/package/emoji-regex)
-  to detect double-wide emojis.
-- [get-east-asian-width](https://www.npmjs.com/package/get-east-asian-width)
-  for East Asian characters.
+For East Asian characters, the toolkit can use the
+[get-east-asian-width](https://www.npmjs.com/package/get-east-asian-width) package. If it's
+installed, the toolkit uses it automatically; without it, East Asian characters are assumed to be
+single-wide.
 
-If present, the toolkit uses them automatically. You can install either or both — they are used independently.
+**_Warning:_** width detection is not 100% reliable. `get-east-asian-width` isn't listed as a
+dependency in `package.json`, so install it explicitly.
 
-**_Warning:_** these packages are not 100% reliable. They are not listed as `dependencies` in `package.json` — install them explicitly.
-
-**_Note on Bun_**: The packages above are used on Bun too, so widths match Node and Deno. Only when neither is installed does `getLength()` fall back to [Bun.stringWidth()](https://bun.sh/docs/api/utils#bun-stringwidth-6-756x-faster-string-width-alternative), which counts some combining marks, such as those in the Musical Symbols block, as extra cells. Version 1.4.0 and earlier always used `Bun.stringWidth()` on Bun.
+**_Note on Bun_**: The package above is used on Bun too, so widths match Node and Deno. Only when it
+isn't installed does `getLength()` fall back to [Bun.stringWidth()](https://bun.sh/docs/api/utils#bun-stringwidth-6-756x-faster-string-width-alternative), which counts some combining marks, such as those in the Musical Symbols block, as extra cells. Version 1.4.0 and earlier always used `Bun.stringWidth()` on Bun, and detected emoji with the
+`emoji-regex` package, which counted text-presentation symbols such as ☃ as two cells.
 
 # Unification of arguments
 
