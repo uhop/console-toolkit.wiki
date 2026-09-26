@@ -133,9 +133,10 @@ Emoji widths are built in. A grapheme is two cells wide when it's in Unicode's R
 or a ZWJ sequence of two or more pictographs. A symbol with text presentation, such as ☃ or ❤
 without the emoji selector (VS16), is one cell wide, as terminals draw it.
 
-Invisible formatting characters take no cells: zero-width space (U+200B), word joiner (U+2060),
-the byte order mark (U+FEFF), direction marks, variation selectors, tags, and the rest of Unicode's
-`Default_Ignorable_Code_Point` and `Format` characters. The exceptions follow glibc's `wcwidth()`:
+Combining marks and invisible formatting characters take no cells: nonspacing and enclosing marks,
+zero-width space (U+200B), word joiner (U+2060), the byte order mark (U+FEFF), direction marks,
+variation selectors, tags, and the rest of Unicode's `Default_Ignorable_Code_Point` and `Format`
+characters. A mark joins the character before it, even at the start of a string. The exceptions follow glibc's `wcwidth()`:
 the soft hyphen (U+00AD), the prepended number marks such as U+0600, and the Hangul choseong filler
 (U+115F) keep their width.
 

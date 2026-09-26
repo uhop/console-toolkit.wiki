@@ -14,8 +14,8 @@ is two cells, and a text-presentation symbol such as ☃ without VS16 is one. Fo
 characters, `strings` can optionally use
 [get-east-asian-width](https://www.npmjs.com/package/get-east-asian-width), loaded dynamically if
 installed. Without it, East Asian characters are assumed to be single-wide.
-Invisible formatting characters, such as zero-width space (U+200B) or the byte order mark (U+FEFF),
-take no cells; the soft hyphen (U+00AD) keeps its cell, as in glibc's `wcwidth()`.
+Combining marks and invisible formatting characters, such as zero-width space (U+200B) or the byte
+order mark (U+FEFF), take no cells; the soft hyphen (U+00AD) keeps its cell, as in glibc's `wcwidth()`.
 
 _Warning:_ character width detection is not 100% reliable and depends on the font. Use with caution.
 
