@@ -151,7 +151,7 @@ single-wide.
 dependency in `package.json`, so install it explicitly.
 
 **_Note on Bun_**: The package above is used on Bun too, so widths match Node and Deno. Only when it
-isn't installed does `getLength()` fall back to [Bun.stringWidth()](https://bun.sh/docs/api/utils#bun-stringwidth-6-756x-faster-string-width-alternative), which counts some spacing marks, such as the vowel sign in Devanagari कि, and Bengali U+0980 as zero cells. Version 1.4.0 and earlier always used `Bun.stringWidth()` on Bun, and detected emoji with the
+isn't installed does `getLength()` fall back to [Bun.stringWidth()](https://bun.sh/docs/api/utils#bun-stringwidth-6-756x-faster-string-width-alternative), for the East Asian width of each character; the other rules stay the same. Its tables lag behind the package on some recently added wide characters, which it counts as one cell. Version 1.4.0 and earlier always used `Bun.stringWidth()` on Bun, and detected emoji with the
 `emoji-regex` package, which counted text-presentation symbols such as ☃ as two cells.
 
 # Unification of arguments
