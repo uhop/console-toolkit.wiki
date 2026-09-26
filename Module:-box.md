@@ -48,6 +48,8 @@ If `height` is 0, `width` is 0.
 
 `clip()` clips strings to a given width. Internally it just applies `clip()` of the
 [strings.js](./Package:-strings) module. See there for more information on arguments.
+Unlike `clip()` of strings, it defaults `preserveState` to `true`, so a style cut off in one line does
+not carry over to the next line. Pass `{preserveState: false}` to keep only the clipped prefix.
 
 `addBottom()` and `addRight()` stack boxes vertically and horizontally. If boxes differ in size,
 the narrower/shorter one is padded with `symbol` according to `align`. For example, stacking a 2×2 box

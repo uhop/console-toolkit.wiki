@@ -43,7 +43,12 @@ Exports:
 
 - `includeLastCommand` &mdash; if `true`, the last (invisible) command is included in the clipping.
   Defaults to `false`.
+- `preserveState` &mdash; if `true`, SGR commands are appended so the clipped string ends in the same
+  SGR state as the whole string: a style closed in the cut-off part is closed, and a style the string
+  leaves open stays open. SGR commands are read regardless of `matcher`. Defaults to `false`.
 - `matcher` &mdash; a regular expression used to match the string. Defaults to `matchCsiNoGroups`.
+- `ignoreControlSymbols` &mdash; if `true`, control symbols are ignored when calculating the width.
+- `ambiguousAsWide` &mdash; if `true`, East Asian ambiguous-width characters are treated as wide.
 
 `getLength()` calculates the visible length of a string, excluding invisible SGR commands and
 accounting for multi-code-unit Unicode characters. A return value of 5 means the string occupies
@@ -59,6 +64,10 @@ Example:
 const s = style.bold.text('X') + 'Y'; // '\x1B[1mX\x1B[mY'
 const a = clip(s, 1); // '\x1B[1mX'
 const b = clip(s, 1, {includeLastCommand: true}); // '\x1B[1mX\x1B[m'
+
+const t = style.bg.blue.text(style.red.text('abc') + 'def');
+const c = clip(t, 3); // blue background and red text stay on
+const d = clip(t, 3, {preserveState: true}); // both are closed, as at the end of t
 ```
 
 `clipStrings()` clips strings by applying `clip()` to each of them.
