@@ -165,8 +165,8 @@ provides `Updater` — a class for updating console text in place.
 | `stopRefreshing()`                                          | `this`             | Stops refreshing the updater by timer.                                                                                                                                    |
 | `reset()`                                                   | `this`             | Resets the updater to the initial state.                                                                                                                                  |
 | `getFrame(state, ...args)`                                  | string             | Gets the next frame hinting the updater state. Calls the target's `nextFrame()` if implemented (preferred for spinners — advances + reads), falling back to `getFrame()`. |
-| `async writeFrame(state, ...args)`                          | `undefined`        | Writes the current frame hinting the updater state.                                                                                                                       |
-| `async done()`                                              | `undefined`        | Finishes updating: writes the epilogue and stops refreshing the updater.                                                                                                  |
+| `async writeFrame(state, ...args)`                          | `undefined`        | Writes the current frame hinting the updater state. Frames are written in call order.                                                                                     |
+| `async done()`                                              | `undefined`        | Finishes updating: stops refreshing, waits for the frame being written, and writes the epilogue.                                                                          |
 | `async update(state = 'active', ...args)`                   | `this`             | Updates the terminal with the current frame.                                                                                                                              |
 | `async final(...args)`                                      | `this`             | Writes the final update and calls `done()`.                                                                                                                               |
 
@@ -217,7 +217,12 @@ Internally they are based on the [setInterval](https://developer.mozilla.org/en-
 function. Note: the first frame will be requested in `ms` milliseconds. If you want to update immediately,
 call `update()` before starting refreshing.
 
-If `isDone` is `true`, `update()`, `done()`, `final()` and `stopRefreshing()` are no-ops.
+A frame waits for the one before it to finish writing, so frames never interleave, and a timer tick
+that arrives while a frame is still being written is skipped. When a frame has fewer lines than the one
+before it, the leftover lines below it are cleared.
+
+If `isDone` is `true`, `update()` and `stopRefreshing()` are no-ops, and `done()` and `final()`
+return the promise of the first `done()` call, which resolves when the epilogue is written.
 
 If `writer.isTTY` is `false`, `update()` and `startRefreshing()` are no-ops.
 
