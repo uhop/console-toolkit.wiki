@@ -108,7 +108,7 @@
       "title": "console-toolkit",
       "heading": "Documentation",
       "anchor": "documentation",
-      "text": "Start with Concepts — the mental model behind the toolkit: text containers, styling, and how the modules compose. Text containers strings — string array utilities (the simplest text container). box — the Box text container. panel — the Panel text container. Styling style — colors and text styles (a central module of the toolkit). ANSI — low-level ANSI escape sequences: CSI and SGR (colors, text styles). themes — line and block themes. Drawing draw-block — draw filled blocks and frames. draw-block-frac — draw fractional blocks using 1/8th-step Unicode characters. symbols — curated Unicode symbols for console output. alphanumeric — decorative Unicode number and letter sets. plot — bitmap plotting. turtle — Turtle graphics for vector line drawing. Complex visuals charts — bar and column charts and their themes. table — fancy tables. Dynamic output spinner — spinner animations. progress-bar — one-line progress bars with skins and colors. output — output helpers: streaming, in-place updates. Project Release notes — full release history."
+      "text": "Start with Concepts — the mental model behind the toolkit: text containers, styling, and how the modules compose. Text containers strings — string array utilities (the simplest text container). box — the Box text container. panel — the Panel text container. Styling style — colors and text styles (a central module of the toolkit). ANSI — low-level ANSI escape sequences: CSI and SGR (colors, text styles). themes — line and block themes. Drawing draw-block — draw filled blocks and frames. draw-block-frac — draw fractional blocks using 1/8th-step Unicode characters. symbols — curated Unicode symbols for console output. alphanumeric — decorative Unicode number and letter sets. plot — bitmap plotting. turtle — Turtle graphics for vector line drawing. Complex visuals charts — bar and column charts and their themes. table — fancy tables. Dynamic output spinner — spinner animations. progress-bar — one-line progress bars with skins and colors, including moving bars for work with no known total. output — output helpers: streaming, in-place updates. Project Release notes — full release history."
     },
     {
       "id": 13,
@@ -1220,7 +1220,7 @@
       "title": "Function drawProgressBar()",
       "heading": "Function drawProgressBar()",
       "anchor": "",
-      "text": "The progress-bar package draws one-line progress bars in several skins, with separate colors for the done part and the rest."
+      "text": "The progress-bar package draws one-line progress bars in several skins, with separate colors for the done part and the rest, and makes moving bars for work with no known total."
     },
     {
       "id": 152,
@@ -1248,6 +1248,14 @@
     },
     {
       "id": 155,
+      "page": "Package:-progress-bar",
+      "title": "Function drawProgressBar()",
+      "heading": "Function makeIndeterminateBar()",
+      "anchor": "function-makeindeterminatebar",
+      "text": "For work with no known total, makeIndeterminateBar(width, options) makes a spinner definition: a segment of the skin's fill moving across its track, one cell a frame. Pass it to Spinner from spinner, and drive it with spin or an Updater like any other spinner: import {Spinner} from 'console-toolkit/spinner'; import {makeIndeterminateBar} from 'console-toolkit/progress-bar'; const bar = new Spinner(makeIndeterminateBar(10)); // frames: '██░░░░░░░░', '░██░░░░░░░', '░░██░░░░░░', … and back The definition also has an empty bar for the not-started state and a full bar for the finished state, so a finished spinner shows a complete bar. options takes the same skin, fillStyle, and trackStyle as drawProgressBar(), plus: segment — the length of the moving segment in cells. Default: a quarter of the bar, at least 1. motion — 'bounce' moves the segment back and forth; 'loop' slides it through and starts again from the left. Default: 'bounce'. Any other value throws a RangeError. import {ascii} from 'console-toolkit/progress-bar/skins.js'; makeIndeterminateBar(12, {skin: ascii, segment: 3, motion: 'loop'}); // frames: '[= ]', '[== ]', '[=== ]', '[ === ]', … '[ =]' The segment moves by whole cells and uses the skin's fill, track, and end caps; partials, head, and trackStart apply to drawProgressBar() only."
+    },
+    {
+      "id": 156,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "spinner/index.js",
@@ -1255,7 +1263,7 @@
       "text": "The spinner package provides updatable text components, including spinners."
     },
     {
-      "id": 156,
+      "id": 157,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "spinner/index.js",
@@ -1263,7 +1271,7 @@
       "text": "The main entry point: spinner/index.js. Exports: Spinner class of spinner/spinner.js module exported by name. spin() function of spinner/spin.js module exported by name and as the default export. import {spin, Spinner} from 'console-toolkit/spinner';"
     },
     {
-      "id": 157,
+      "id": 158,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "spinner/spinner.js",
@@ -1271,7 +1279,7 @@
       "text": "spinner/spinner.js provides SpinnerBase (foundation for updatable texts) and Spinner (instantiated with a spinner definition)."
     },
     {
-      "id": 158,
+      "id": 159,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "Class SpinnerBase",
@@ -1279,7 +1287,7 @@
       "text": "Members: Name Return type Description ------------------------ ------------- ------------------------------------------------------------------------------------------------------------- constructor(isStarted) SpinnerBase Creates a new SpinnerBase instance. isStarted boolean Returns true if the spinner is started. isActive boolean Returns true if the spinner is active. isFinished boolean Returns true if the spinner is finished. state string Gets/sets the state of the spinner. reset() — Resets the spinner. nextFrameIndex(length) number Gets the next frame index from 0 to length - 1. tick() this Advances internal state by one step (state-aware). Read-only after — call getFrame() to read the new frame. getFrame() string Returns the frame string at the current index. Read-only — does not mutate. nextFrame() string Convenience: calls tick() then getFrame(). Equivalent to the pre-1.3 getFrame() advance-and-return. state can be one of the following string values: the empty string ('') — the spinner is not started. 'active' — the spinner is active. 'paused' — the spinner is paused. 'finished' — the spinner is finished. reset() resets the spinner to its initial state. nextFrameIndex(length) cycles through frame indices. tick() advances frame state per spinner state (no-op while paused). getFrame() reads the current frame without mutating. nextFrame() is the convenience combo for the common render-tick use case. Migration from < 1.3.0: getFrame() used to advance and return in one call. It now only reads. Replace direct render-loop calls of getFrame() with nextFrame() to preserve the old advance-on-call animation. Updater was updated internally and prefers nextFrame() automatically when targets implement it. SpinnerBase provides getFrame() as a stub returning a static string — override in subclasses. SpinnerBase implements the same interface as an updater object in output/updater.js."
     },
     {
-      "id": 159,
+      "id": 160,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "Class Spinner",
@@ -1287,7 +1295,7 @@
       "text": "Members: Name Return type Description ------------------------------------------- ----------- --------------------------------- constructor(spinnerDefinition, isStarted) Spinner Creates a new Spinner instance. Spinner extends SpinnerBase and overrides tick() (state-aware advance across frames / notStarted / finished arrays) and getFrame() (reads the current frame from the array matching the current state). spinnerDefinition is an object with the following properties: frames — an array of frames. Each frame is a strings value or anything coercible to strings. See Concepts: strings. notStarted — an array of frames used when the spinner is not started. Defaults to [' ']. finished — an array of frames used when the spinner is finished. Defaults to ['✓']. This class is used to create spinners defined in spinner/spinners.js (see below)."
     },
     {
-      "id": 160,
+      "id": 161,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "Exports",
@@ -1295,7 +1303,7 @@
       "text": "SpinnerBase is exported by name. Spinner is exported by name and as the default export."
     },
     {
-      "id": 161,
+      "id": 162,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "spinner/spin.js",
@@ -1303,7 +1311,7 @@
       "text": "spinner/spin.js provides spin() — a tagged template literal that creates an updatable string. Returns a SpinnerBase-based object. import {spin, Spinner} from 'console-toolkit/spinner'; import {bouncingBall} from 'console-toolkit/spinner/spinners.js'; import {Updater} from 'console-toolkit/output/updater.js'; const spinner = spinSpinner: [${new Spinner()}], ${new Spinner(bouncingBall)}, state: ${state => state}; const updater = new Updater(spinner); if (updater.writer.isTTY) { updater.update(); // draw the initial frame now updater.startRefreshing(); } else { updater.final(); // just draw the last frame } // Example - Spinner: [⠸], ( ● ), state: active The following arguments are supported: a function — it will be called fn(state) and should return a string. a SpinnerBase object — its parent's state is propagated and tick() advances per render frame; getFrame() is called to read the current string. an array of strings — its elements will be used sequentially. a string — it will be used as is."
     },
     {
-      "id": 162,
+      "id": 163,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "Exports",
@@ -1311,7 +1319,7 @@
       "text": "spin() is exported as the default export."
     },
     {
-      "id": 163,
+      "id": 164,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "spinner/spinners.js",
@@ -1319,7 +1327,7 @@
       "text": "spinner/spinners.js exports a collection of spinner definitions. See the file for details."
     },
     {
-      "id": 164,
+      "id": 165,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "strings.js",
@@ -1327,7 +1335,7 @@
       "text": "The strings.js package provides helpers for working with strings — the simplest text container: an array of strings. See Concepts for background. const strings = ['one', 'two', 'three']; for (const line of strings) console.log(line); Important note: Some Unicode symbols (East Asian characters, certain emoji) are double-wide. strings can optionally use emoji-regex and get-east-asian-width to detect them. Without these packages, all symbols are assumed to be single-wide. Both are loaded dynamically if available. You can install either or both. Warning: character width detection is not 100% reliable and depends on the font. Use with caution. Note on Bun: getLength() function uses Bun.stringWidth() automatically."
     },
     {
-      "id": 165,
+      "id": 166,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "strings.js",
@@ -1335,7 +1343,7 @@
       "text": "The main module of the strings package. It depends on the sub-modules described below. import {getLength, toStrings} from 'console-toolkit/strings.js'; Exports: Name Return Description --------------------------------------------------- -------- ----------------------------------------------------------- matchCsiNoGroups RegExp Matches CSI sequences with no groups. matchCsiNoSgrNoGroups RegExp Matches CSI sequences excluding SGR commands and no groups. getLength(string, matcher = matchCsiNoGroups) number Returns the length of the string. getMaxLength(strings, matcher = matchCsiNoGroups) number Returns the maximum length of the strings. clip(string, width, options = {}) string Returns the clipped string. clipStrings(strings, width, options = {}) strings Returns the clipped strings. toStrings(arg) strings Creates a string array from various sources. options is an optional object with the following optional properties: includeLastCommand — if true, the last (invisible) command is included in the clipping. Defaults to false. matcher — a regular expression used to match the string. Defaults to matchCsiNoGroups. getLength() calculates the visible length of a string, excluding invisible SGR commands and accounting for multi-code-unit Unicode characters. A return value of 5 means the string occupies exactly 5 screen columns. getMaxLength() returns the maximum length across all strings. clip() clips a string to the given display width, handling SGR commands and multi-code-unit characters. Example: const s = style.bold.text('X') + 'Y'; // '\\x1B[1mX\\x1B[mY' const a = clip(s, 1); // '\\x1B[1mX' const b = clip(s, 1, {includeLastCommand: true}); // '\\x1B[1mX\\x1B[m' clipStrings() clips strings by applying clip() to each of them. toStrings(arg) converts its argument to a string array: A function — calls it with no arguments and reapplies toStrings() to its result. A function could return a function, but toStrings() restricts the recursion to 10 invocations. A number, boolean, bigint, or symbol — returns [String(arg)]. A string is split by newlines and returned as an array of strings. An array is copied (shallow) and returned as is. An object with a function property toStrings() is called and its result is returned. Other non-null objects are converted via String(arg) and reprocessed. null, undefined, and anything else returns an empty array. strings can express almost all text rectangles: ['', ''] — 2 by 0 rectangle ['z'] — 1 by 1 rectangle [] — 0 by 0 rectangle strings cannot express 0 by N rectangles."
     },
     {
-      "id": 166,
+      "id": 167,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "Exports",
@@ -1343,7 +1351,7 @@
       "text": "All objects described above are exported. There is no default export."
     },
     {
-      "id": 167,
+      "id": 168,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "strings/parse.js",
@@ -1351,7 +1359,7 @@
       "text": "Exports a generator function for parsing strings. import parse from 'console-toolkit/strings/parse.js'; Exports: Name Return Description -------------------------------------- --------- ----------------------------------------------------------- matchCsiNoGroups RegExp Matches CSI sequences with no groups. matchCsiNoSgrNoGroups RegExp Matches CSI sequences excluding SGR commands and no groups. parse(s, matcher = matchCsiNoGroups) generator Parses the string. parse() uses matcher and yields triplets: {string, start, match}: string is the string that preceded the match. start is the start index of string from the beginning of s. match is the result of matcher on the s. matchCsiNoGroups and matchCsiNoSgrNoGroups have no groups. match[0] is the whole matched escape sequence. If certain details are needed, define your own matcher. Example: import parse from 'console-toolkit/strings/parse.js'; import {extractState} from 'console-toolkit/ansi/sgr-state.js'; // ... for (const {string, start, match} of parse(input)) { console.log('From:', start, ' string:', string); const state = extractState(match[0]); console.log('State:', state); }"
     },
     {
-      "id": 168,
+      "id": 169,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "Exports",
@@ -1359,7 +1367,7 @@
       "text": "All objects described above are exported. parse() is the default export."
     },
     {
-      "id": 169,
+      "id": 170,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "strings/split.js",
@@ -1367,7 +1375,7 @@
       "text": "Exports functions to split strings into graphemes and calculate display width, optionally detecting double-wide characters (see note above). import {split, size} from 'console-toolkit/strings/split.js'; Exports: Name Return Description ----------------------------- -------------------- --------------------------------- split(string, options = {}) {graphemes, width} Splits the string into graphemes. size(string, options = {}) number Calculates the string width. options is an optional object with the following optional properties: ignoreControlSymbols — if true, control symbols are ignored. Defaults to false. ambiguousAsWide — if true, ambiguous characters are treated as double wide. Defaults to false. This option is used only with the optional get-east-asian-width module. See get-east-asian-width for more details. size() returns the string width. This function is used to implement getLength() of strings.js: const getLength = (s, matcher) => { let counter = 0; for (const {string} of parse(s, matcher)) { counter += size(string); } return counter; }; split() returns an object with the following properties: graphemes — an array of graphemes, each with: symbol — the symbol as a string. width — display width (1 or 2; 2 only when optional packages are installed). width — total display width of the string (same as size()). This function is used to implement clip() of strings/clip.js and create Panel of Module: panel."
     },
     {
-      "id": 170,
+      "id": 171,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "Exports",
@@ -1375,7 +1383,7 @@
       "text": "All objects described above are exported. split() is the default export."
     },
     {
-      "id": 171,
+      "id": 172,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "strings/clip.js",
@@ -1383,7 +1391,7 @@
       "text": "Clips a string to a given display width. import clip from 'console-toolkit/strings/clip.js'; Export: Name Return Description ----------------------------------- ------ --------------------------- clip(string, width, options = {}) string Returns the clipped string. See clip() in strings.js above for details."
     },
     {
-      "id": 172,
+      "id": 173,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "Exports",
@@ -1391,7 +1399,7 @@
       "text": "clip() is exported by name and as the default export."
     },
     {
-      "id": 173,
+      "id": 174,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "table/index.js",
@@ -1399,7 +1407,7 @@
       "text": "The table package draws tables with theme support, cell alignment, merged cells, and more."
     },
     {
-      "id": 174,
+      "id": 175,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "table/index.js",
@@ -1407,7 +1415,7 @@
       "text": "The main user-facing module: table/index.js. Re-exports: draw — draws table borders. Re-exported from table/draw-borders.js. Table — the table class. Re-exported from table/table.js. The default export is the Table.make() function that helps to define a table."
     },
     {
-      "id": 175,
+      "id": 176,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "table/draw-borders.js",
@@ -1415,7 +1423,7 @@
       "text": "table/draw-borders.js generates table borders as a Box. Used internally by the table package."
     },
     {
-      "id": 176,
+      "id": 177,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "Function draw()",
@@ -1423,7 +1431,7 @@
       "text": "draw() draws table borders using a line theme, axis definitions, and skip lists (for merged cells). Returns a Box. draw(theme, hAxis, vAxis, options) has the following arguments: theme — the table theme. See line themes for details. hAxis — the horizontal axis represented as an array of cells and borders. vAxis — the vertical axis represented as an array of cells and borders. options — the table options: skip — an array of rectangles to skip borders. Defaults to an empty array ([]). - Rectangles are defined as {x, y, width, height} in terms of axes' indices. width and height are exclusive. symbol — the character used to fill the interior of cells. Defaults to a space (' '). An axis is an array where even indices (0, 2, ...) are borders (sub-theme values, typically 1 or 2; 0 means no line) and odd indices (1, 3, ...) are cell sizes in characters. Example — drawing frames with different styles (no cells): import drawTable from 'console-toolkit/table/draw-borders.js'; import lineTheme from 'console-toolkit/themes/lines/unicode.js'; const box1 = drawTable(lineTheme, [1, 0, 1], [1, 0, 1]); const box2 = drawTable(lineTheme, [2, 0, 2], [2, 0, 2]); const box3 = drawTable(lineTheme, [1, 0, 2], [1, 0, 2]); const box4 = drawTable(lineTheme, [2, 0, 1], [2, 0, 1]); const box = box1.padRight(2).addRight(box2).padRight(2).addRight(box3).padRight(2).addRight(box4); for (const line of box.box) console.log(line); It produces the following output: ┌┐ ╔╗ ┌╖ ╔╕ └┘ ╚╝ ╘╝ ╙┘ skip can have rectangles to skip borders in terms of axes' indices: import drawTable from 'console-toolkit/table/draw-borders.js'; import lineTheme from 'console-toolkit/themes/lines/unicode.js'; const box = drawTable(lineTheme, [1, 1, 1, 1, 2, 1, 2], [1, 1, 1, 1, 2, 1, 2], { skip: [ {x: 1, y: 1, width: 3, height: 1}, {x: 1, y: 3, width: 1, height: 3}, {x: 3, y: 3, width: 3, height: 1} ] }); for (const line of box.box) console.log(line); The output is: ┌───╥─╖ │ ║ ║ ├─┬─╨─╢ │ │ ║ │ ╞═╦═╣ │ │ ║ ║ ╘═╧═╩═╝"
     },
     {
-      "id": 177,
+      "id": 178,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "Exports",
@@ -1431,7 +1439,7 @@
       "text": "The module exports draw() by name and as the default export."
     },
     {
-      "id": 178,
+      "id": 179,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "table/table.js",
@@ -1439,7 +1447,7 @@
       "text": "table/table.js provides the Table class."
     },
     {
-      "id": 179,
+      "id": 180,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "Class Table",
@@ -1447,7 +1455,7 @@
       "text": "Table holds table data and produces text containers (strings, Box, or Panel). Members: Name Return type Description --------------------------------------- ----------- ---------------------------------- constructor(data, lineTheme, options) Table Creates a new table. hAxis array The horizontal axis. vAxis array The vertical axis. widths array The widths of the cells. heights array The heights of the cells. cells 2D array The cells of the table. draw(options) Panel Draws the table. toPanel(options) Panel An alias for draw() toBox(options) Box Returns a box containing the table toStrings(options) strings Returns an array of strings Tables are typically created via Table.make(). You can then adjust these properties before drawing: hAxis — the horizontal axis represented as an array of vertical borders. For example, if your table has two columns, then hAxis will be an array of three borders. A value can be 0 (no line), or a line sub-theme value, typically 1 (single line) or 2 (double/thick line). vAxis — the vertical axis represented as an array of horizontal borders similar to hAxis. widths — the widths of the cells for each column in characters not counting the borders and the cell padding. heights — the heights of the cells for each row in characters similar to widths. Changes are reflected when draw() is called. data is a 2D array of values or objects representing cells. The values can be: null — an empty cell An object with the following properties: value — the value of the cell. It can be a text container or any value that can be converted to a string or a text container. width — the width of the cell. Defaults to 1. height — the height of the cell. Defaults to 1. align — the alignment of the cell. Any other value — the value of the cell, which will be converted to a text container (a number, a string, etc). align is a string that encodes the horizontal and vertical alignments of the cell. The first character is the horizontal alignment and the second character is the vertical. The first character can be one of: l, c, r (left, center, right) or d (default). The second character can be one of: t, c, b (top, center, bottom). If the second character is omitted, it assumed to be d (use the default). constructor()'s options argument is an object with the following properties: hAxis — the horizontal axis represented as an array of cells and borders. Defaults to 1. If it is a scalar value, it is repeated for all vertical lines. vAxis — the vertical axis represented as an array of cells and borders. Defaults to 1. If it is a scalar value, it is repeated for all horizontal lines. hAlign — the horizontal alignment of the table represented as an array. Defaults to d. If it is a scalar value, it is repeated for all cells. vAlign — the vertical alignment of the table represented as an array. Defaults to d. If it is a scalar value, it is repeated for all cells. hMin — minimum column widths as an array. Defaults to 0. If scalar, applied to all columns. vMin — minimum row heights as an array. Defaults to 0. If scalar, applied to all rows. cellPadding — the padding of the cells represented as an object: {l, r, t, b}. Defaults to {l: 1, r: 1, t: 0, b: 0}. draw(), toPanel(), toBox(), and toStrings() share the same options: lineState — the style state of the table lines. Defaults to style.dim. Table.make() is the most common way to create a table. It preprocesses data according to options and builds the necessary internal objects. Table.make(data, lineTheme, options, overrides) has the following arguments: data — the table data. See the data argument of the Table constructor. lineTheme — the table line theme. See the lineTheme argument of the Table constructor. options — the table options. It can have the following properties: states — an object, which provides style states for cells: - data — the style state of the data cells. - rowOdd — the style state for data cells in the odd rows. - rowEven — the style state for data cells in the even rows. - columnOdd — the style state for data cells in the odd columns. - columnEven — the style state for data cells in the even columns. - rowFirst — the style state for the first row. - rowLast — the style state for the last row. - columnFirst — the style state for the first column. - columnLast — the style state for the last column. hTheme — the table horizontal theme. See the hTheme argument of the Table constructor. vTheme — the table vertical theme. See the vTheme argument of the Table constructor. borderTop — the theme for the table top border. borderRight — the theme for the table right border. borderBottom — the theme for the table bottom border. borderLeft — the theme for the table left border. columnFirst — the theme for the first column. columnLast — the theme for the last column. rowFirst — the theme for the first row. rowLast — the theme for the last row. vDataSep — the theme for the vertical data separator. hDataSep — the theme for the horizontal data separator. hAlignDefault — the default horizontal alignment. Defaults to l. hLeft — the array of column numbers to be left-aligned. Defaults to []. hCenter — the array of column numbers to be centered. Defaults to []. hRight — the array of column numbers to be right-aligned. Defaults to []. vAlignDefault — the default vertical alignment. Defaults to t. vTop — the array of row numbers to be top-aligned. Defaults to []. vCenter — the array of row numbers to be centered. Defaults to []. vBottom — the array of row numbers to be bottom-aligned. Defaults to []. hMinDefault — the default minimum width of the cells. Defaults to 0. hMin — an object that associates a minimum width with a column number. Defaults to {}. vMinDefault — the default minimum height of the cells. Defaults to 0. vMin — an object that associates a minimum height with a row number. Defaults to {}. overrides — an object, which provides overrides for the options argument of the Table constructor."
     },
     {
-      "id": 180,
+      "id": 181,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "Example",
@@ -1455,7 +1463,7 @@
       "text": "import makeTable from 'console-toolkit/table/index.js'; import lineTheme from 'console-toolkit/themes/lines/unicode-rounded.js'; import {s} from 'console-toolkit/style.js'; const data = [ [null, 'Quarter', 'Number'], [{value: 'Year\\n2024', height: 4, align: 'dc'}, 'I', 31], [null, 'II', 41], [null, 'III', 59], [null, 'IV', 26], [{value: 'Total:', width: 2, align: 'r'}, null, s{{bold}}157] ]; const table = makeTable(data, lineTheme, { hCenter: [1], hRight: [2], columnLast: '2', rowFirst: '2', rowLast: '2', hDataSep: 0, states: { rowFirst: s{{bold}}, rowLast: s{{bright.cyan}} } }); for (const line of table.toStrings()) console.log(line); The output is: ╭──────┬─────────╥────────╮ │ │ Quarter ║ Number │ ╞══════╪═════════╬════════╡ │ │ I ║ 31 │ │ Year │ II ║ 41 │ │ 2024 │ III ║ 59 │ │ │ IV ║ 26 │ ╞══════╧═════════╬════════╡ │ Total: ║ 157 │ ╰────────────────╨────────╯ As an image: Table"
     },
     {
-      "id": 181,
+      "id": 182,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "Exports",
@@ -1463,7 +1471,7 @@
       "text": "The module exports Table by name and as the default export."
     },
     {
-      "id": 182,
+      "id": 183,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "Theme definition",
@@ -1471,7 +1479,7 @@
       "text": "The themes package defines symbol collections for drawing lines, blocks, tables, and charts."
     },
     {
-      "id": 183,
+      "id": 184,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "Theme definition",
@@ -1479,7 +1487,7 @@
       "text": "The theme structure is defined as follows: t — the top row of a table consisting of three symbols: the top-left symbol, the top-middle symbol, and the top-right symbol. m — the middle row of a table consisting of three symbols: the middle-left symbol, the middle-middle symbol, and the middle-right symbol. b — the bottom row of a table consisting of three symbols: the bottom-left symbol, the bottom-middle symbol, and the bottom-right symbol. v — the vertical separators consisting of three symbols: the left vertical separator, the internal vertical separator, and the right vertical separator. h — the horizontal separators consisting of three symbols: the top horizontal separator, the internal horizontal separator, and the bottom horizontal separator. w — the width of a symbol. The default value is 1. f — the fill symbol. The default value is a space ( ). It is used to fill the interior of a box by box drawing functions. t, m, b, and v should have the same width (w) for each symbol. h should have three symbols of length 1. A theme object can define multiple sub-themes. Sub-theme 1 typically uses single-line symbols; 2 uses double or bold lines. Sub-themes can be combined (e.g., horizontal 2 with vertical 1). Available sub-themes and valid combinations depend on the theme. Example (from themes/lines/ascii.js): import {populateTheme} from 'console-toolkit/themes/utils.js'; export const theme = {}; const table11 = {t: '+++', m: '+++', b: '+++', v: '|||', h: '---'}, table21 = {t: '+++', m: '+++', b: '+++', v: '|||', h: '==='}; populateTheme(theme, table11, 1, 1); // can draw 1 and 1 together populateTheme(theme, table21, 2, 1); // can draw 2 and 1 together // It will produce the following box: // +-------+ // | | // | | // | | // +-------+ // It will produce the following table: // +---+---+ // | | | // +---+---+ // | | | // +---+---+ // The \"double\" version will use double horizontal lines: // +===+===+ // | | | // +===+===+ // | | | // +===+===+"
     },
     {
-      "id": 184,
+      "id": 185,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "Line themes",
@@ -1487,7 +1495,7 @@
       "text": "All themes export their theme object as the default export. All examples below were generated using scripts/table-theme.js."
     },
     {
-      "id": 185,
+      "id": 186,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "Unicode",
@@ -1495,7 +1503,7 @@
       "text": "Unicode"
     },
     {
-      "id": 186,
+      "id": 187,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/unicode.js",
@@ -1503,7 +1511,7 @@
       "text": "h: 1 - v: 1 h: 2 - v: 1 h: 1 - v: 2 h: 2 - v: 2 ┌────┬────┐ ╓────╥────╖ ╒════╤════╕ ╔════╦════╗ │ lt │ rt │ ║ lt ║ rt ║ │ lt │ rt │ ║ lt ║ rt ║ ├────┼────┤ ╟────╫────╢ ╞════╪════╡ ╠════╬════╣ │ lb │ rb │ ║ lb ║ rb ║ │ lb │ rb │ ║ lb ║ rb ║ └────┴────┘ ╙────╨────╜ ╘════╧════╛ ╚════╩════╝"
     },
     {
-      "id": 187,
+      "id": 188,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/unicode-bold.js",
@@ -1511,7 +1519,7 @@
       "text": "h: 1 - v: 1 h: 2 - v: 1 h: 1 - v: 2 h: 2 - v: 2 ┌────┬────┐ ┎────┰────┒ ┍━━━━┯━━━━┑ ┏━━━━┳━━━━┓ │ lt │ rt │ ┃ lt ┃ rt ┃ │ lt │ rt │ ┃ lt ┃ rt ┃ ├────┼────┤ ┠────╂────┨ ┝━━━━┿━━━━┥ ┣━━━━╋━━━━┫ │ lb │ rb │ ┃ lb ┃ rb ┃ │ lb │ rb │ ┃ lb ┃ rb ┃ └────┴────┘ ┖────┸────┚ ┕━━━━┷━━━━┙ ┗━━━━┻━━━━┛"
     },
     {
-      "id": 188,
+      "id": 189,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/unicode-rounded.js",
@@ -1519,7 +1527,7 @@
       "text": "h: 1 - v: 1 h: 2 - v: 1 h: 1 - v: 2 h: 2 - v: 2 ╭────┬────╮ ╓────╥────╖ ╒════╤════╕ ╔════╦════╗ │ lt │ rt │ ║ lt ║ rt ║ │ lt │ rt │ ║ lt ║ rt ║ ├────┼────┤ ╟────╫────╢ ╞════╪════╡ ╠════╬════╣ │ lb │ rb │ ║ lb ║ rb ║ │ lb │ rb │ ║ lb ║ rb ║ ╰────┴────╯ ╙────╨────╜ ╘════╧════╛ ╚════╩════╝"
     },
     {
-      "id": 189,
+      "id": 190,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "ASCII",
@@ -1527,7 +1535,7 @@
       "text": "ASCII"
     },
     {
-      "id": 190,
+      "id": 191,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/ascii.js",
@@ -1535,7 +1543,7 @@
       "text": "h: 1 - v: 1 h: 1 - v: 2 +----+----+ +====+====+ lt rt lt rt +----+----+ +====+====+ lb rb lb rb +----+----+ +====+====+"
     },
     {
-      "id": 191,
+      "id": 192,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/ascii-compact.js",
@@ -1543,7 +1551,7 @@
       "text": "h: 1 - v: 1 h: 1 - v: 2 ---- ---- ==== ==== lt rt lt rt ---- ---- ==== ==== lb rb lb rb ---- ---- ==== ===="
     },
     {
-      "id": 192,
+      "id": 193,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/ascii-dots.js",
@@ -1551,7 +1559,7 @@
       "text": "h: 1 - v: 1 ........... : lt : rt : .....:..... : lb : rb : :....:....:"
     },
     {
-      "id": 193,
+      "id": 194,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/ascii-girder.js",
@@ -1559,7 +1567,7 @@
       "text": "h: 1 - v: 1 //====[]====\\\\ lt rt ]====[]====[ lb rb \\\\====[]====//"
     },
     {
-      "id": 194,
+      "id": 195,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/ascii-github.js",
@@ -1567,7 +1575,7 @@
       "text": "h: 1 - v: 1 h: 1 - v: 2 ---- ---- ==== ==== lt rt lt rt ---- ---- ==== ==== lb rb lb rb ---- ---- ==== ===="
     },
     {
-      "id": 195,
+      "id": 196,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/ascii-reddit.js",
@@ -1575,7 +1583,7 @@
       "text": "h: 1 - v: 1 h: 1 - v: 2 ----|---- ====|==== lt | rt lt | rt ----|---- ====|==== lb | rb lb | rb ----|---- ====|===="
     },
     {
-      "id": 196,
+      "id": 197,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/ascii-rounded.js",
@@ -1583,7 +1591,7 @@
       "text": "h: 1 - v: 1 h: 1 - v: 2 .----.----. .====.====. lt rt lt rt :----+----: :====+====: lb rb lb rb '----'----' '===='===='"
     },
     {
-      "id": 197,
+      "id": 198,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "Block themes",
@@ -1591,7 +1599,7 @@
       "text": "Block themes are similar to line themes but designed for filled blocks. They typically have a rectangular frame filled with a full block symbol (not shown in examples)."
     },
     {
-      "id": 198,
+      "id": 199,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "Unicode",
@@ -1599,7 +1607,7 @@
       "text": "Unicode"
     },
     {
-      "id": 199,
+      "id": 200,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/blocks/unicode-half.js",
@@ -1607,7 +1615,7 @@
       "text": "h: 1 - v: 1 ▗▄▄▄▄▄▄▄▄▄▖ ▐ lt rt ▌ ▐ ▌ ▐ lb rb ▌ ▝▀▀▀▀▀▀▀▀▀▘"
     },
     {
-      "id": 200,
+      "id": 201,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/blocks/unicode-thin.js",
@@ -1615,7 +1623,7 @@
       "text": "h: 1 - v: 1 ▁▁▁▁▁▁▁▁▁ ▕ lt rt ▏ ▕ ▏ ▕ lb rb ▏ ▔▔▔▔▔▔▔▔▔"
     },
     {
-      "id": 201,
+      "id": 202,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/utils.js",
@@ -1623,7 +1631,7 @@
       "text": "Utilities for building theme objects from definitions."
     },
     {
-      "id": 202,
+      "id": 203,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "Function populateTheme()",
@@ -1631,7 +1639,7 @@
       "text": "populateTheme(lineTheme, tableDefinition, hTheme, vTheme) populates lineTheme with entries for the given hTheme/vTheme combination. hTheme — sub-theme id for the horizontal axis (vertical lines). vTheme — sub-theme id for the vertical axis (horizontal lines). tableDefinition — object with t, m, b, v, h, w, f (see above). See any theme file for examples."
     },
     {
-      "id": 203,
+      "id": 204,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "Exports",
@@ -1639,7 +1647,7 @@
       "text": "populateTheme() is exported by name. The module has no default export."
     },
     {
-      "id": 204,
+      "id": 205,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "turtle/index.js AKA turtle",
@@ -1647,7 +1655,7 @@
       "text": "The turtle package implements Turtle graphics for generating line-based vector images."
     },
     {
-      "id": 205,
+      "id": 206,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "turtle/index.js AKA turtle",
@@ -1655,7 +1663,7 @@
       "text": "The main entry point: turtle/index.js. Re-exports: turtle/turtle.js defines the Turtle class, which is exposed by name and as the default export. turtle/draw-unicode.js defines the draw() function, which is exposed by name. The Turtle class is augmented with toBox() and toStrings() methods based on the draw() function. See below for details."
     },
     {
-      "id": 206,
+      "id": 207,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "turtle/turtle.js",
@@ -1663,7 +1671,7 @@
       "text": "turtle/turtle.js defines the main class."
     },
     {
-      "id": 207,
+      "id": 208,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "Class Turtle",
@@ -1671,7 +1679,7 @@
       "text": "The following static members are used to specify a direction: Name Alias Value ------- ------- ----- RIGHT EAST 0 DOWN SOUTH 1 LEFT WEST 2 UP NORTH 3 These values are used in the Turtle methods. Properties: Name Type Description ----------- ------------------------ --------------------------------------------------------------------------------------- width number The width of the canvas. height number The height of the canvas. direction number The current direction. position {x: number, y: number} The current position. theme number or string The current sub-theme for a line. stack array The stack used by save() and restore(). Stores direction, position and theme. See the definition of a theme with sub-themes in Package: themes. Methods: Name Return Description --------------------------------------- -------- ------------------------------------------------------------------ constructor(width, height, theme = 1) Turtle Creates a new Turtle of given width and height with empty cells. reset() this Resets the position to {x: 0, y: 0}. set(x, y) this Sets the position to {x, y}. setX(x) this Sets the x coordinate of the position. setY(y) this Sets the y coordinate of the position. add(dx, dy) this Adds dx and dy to the position. addX(dx) this Adds dx to the x coordinate of the position. addY(dy) this Adds dy to the y coordinate of the position. setTheme(theme) this Sets the theme. setDirection(direction) this Sets the direction. setUp() this Sets the direction to Turtle.UP. setDown() this Sets the direction to Turtle.DOWN. setLeft() this Sets the direction to Turtle.LEFT. setRight() this Sets the direction to Turtle.RIGHT. left() this Turns left by 90 degrees. right() this Turns right by 90 degrees. save() this Saves the current state in the stack. restore() this Restores the last state from the stack. move(direction, distance) this Moves in the given direction by distance drawing a line. moveUp(distance) this Moves up by distance drawing a line. moveDown(distance) this Moves down by distance drawing a line. moveLeft(distance) this Moves left by distance drawing a line. moveRight(distance) this Moves right by distance drawing a line. forward(distance) this Moves in the current direction by distance drawing a line. backward(distance) this Moves in the opposite direction by distance drawing a line. markHalf(direction) this Draws a half-line in the given direction. markHalfUp() this Draws a half-line up. markHalfDown() this Draws a half-line down. markHalfLeft() this Draws a half-line left. markHalfRight() this Draws a half-line right. markHalfForward() this Draws a half-line in the current direction. markHalfBackward() this Draws a half-line in the opposite direction. Aliases for various programming styles: Name Alias of ----------------- ----------------- home() reset() goto() set() setPos() set() setPosition() set() advance() add() lt() left() rt() right() fd() forward() fwd() forward() bk() backward() bwd() backward() back() backward() setPen() setTheme() setWidth() setTheme() setDir() setDirection() setNorth() setUp() setSouth() setDown() setWest() setLeft() setEast() setRight() moveNorth() moveUp() moveSouth() moveDown() moveWest() moveLeft() moveEast() moveRight() markHalfNorth() markHalfUp() markHalfSouth() markHalfDown() markHalfWest() markHalfLeft() markHalfEast() markHalfRight()"
     },
     {
-      "id": 208,
+      "id": 209,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "Notes on methods",
@@ -1679,7 +1687,7 @@
       "text": "Turtle works on a canvas defined by constructor(). Each cell is either null (empty) or {t, r, b, l} where each property indicates whether a line passes through that wall (top, right, bottom, left). A truthy value is a sub-theme id (usually 1 or 2). constructor() creates an empty canvas and positions the turtle at the origin {x: 0, y: 0}. Instead of penUp()/penDown(), this implementation uses setXXX() (move without drawing) and moveXXX() (move and draw). The distance argument is inclusive and can be positive or negative. markHalfXXX() draws a half-line in the current position in the given direction. For example, the following code: // excerpt from tests/manual/testturtle-1.js: const turtle = new Turtle(5, 1).markHalfDown().forward(2).markHalfUp().forward(2).markHalfDown(), branch = drawLineArt(turtle, lineTheme), panel = new Panel(7, 5) .put(2, 1, branch) .put(4, 0, '2') .put(2, 2, '4') .put(6, 2, '5') .put(0, 3, branch) .put(0, 4, '1') .put(4, 4, '3'); draw(panel); It produces this output: 2 ╭─┴─╮ 4 5 ╭─┴─╮ 1 3"
     },
     {
-      "id": 209,
+      "id": 210,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "Exports",
@@ -1687,7 +1695,7 @@
       "text": "The Turtle class is exposed by name and as the default export."
     },
     {
-      "id": 210,
+      "id": 211,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "turtle/draw-line-art.js",
@@ -1695,7 +1703,7 @@
       "text": "turtle/draw-line-art.js renders a turtle drawing using a line theme."
     },
     {
-      "id": 211,
+      "id": 212,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "Function draw()",
@@ -1703,7 +1711,7 @@
       "text": "draw(turtle, lineTheme, {ignore = ' '}) renders the turtle drawing using a line theme. Empty cells and impossible configurations are drawn as ignore. Returns a Box the same size as the turtle's canvas."
     },
     {
-      "id": 212,
+      "id": 213,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "Exports",
@@ -1711,7 +1719,7 @@
       "text": "The draw() function is exposed by name and as the default export."
     },
     {
-      "id": 213,
+      "id": 214,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "turtle/draw-unicode.js",
@@ -1719,7 +1727,7 @@
       "text": "turtle/draw-unicode.js renders a turtle drawing using Unicode line characters. Unlike turtle/draw-line-art.js, it doesn't support line themes but can render \"impossible\" configurations for table drawings."
     },
     {
-      "id": 214,
+      "id": 215,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "Function draw()",
@@ -1727,7 +1735,7 @@
       "text": "draw(turtle, {ignore = ' ', useArcs = false}) renders using Unicode line characters. Theme 1 uses thin lines; 2 uses thick lines. Empty cells are rendered as ignore. If useArcs is truthy, 90° sharp angles are replaced with arcs (thin lines only). Returns a Box the same size as the turtle's canvas."
     },
     {
-      "id": 215,
+      "id": 216,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "Exports",
@@ -1735,7 +1743,7 @@
       "text": "The draw() function is exposed by name and as the default export."
     },
     {
-      "id": 216,
+      "id": 217,
       "page": "Release-notes",
       "title": "Release notes",
       "heading": "Release notes",
@@ -1743,7 +1751,7 @@
       "text": "Release notes"
     },
     {
-      "id": 217,
+      "id": 218,
       "page": "Release-notes",
       "title": "Release notes",
       "heading": "1.4.0 — 2026-06-19",
@@ -1751,7 +1759,7 @@
       "text": "Charts: zero-value data points keep their slot. charts/columns/block-frac and its frac-grouped variant dropped 0 values instead of drawing a zero-height column, collapsing the chart so its width equalled the count of non-zero values — the remaining columns shifted left and merged. A 0 now occupies its column slot as an empty/zero-height column, matching columns/plain and columns/block and restoring the documented 0-vs-null distinction (null = no data, 0 = a real zero). bars/ were unaffected. New visual tests: tests/manual/test-chart-columns-zero-bins.js and tests/manual/test-chart-bars-zero-bins.js. ChartTheme no longer requires value. ChartTheme was typed ChartDatum[], but ChartDatum.value is required — so a value-less theme entry carrying only styling (colorState/symbol/state) was a type error and checkJs consumers had to cast theme to any. A theme never supplies value (it always comes from the data), so ChartTheme is now Partial []. Subpath exports trimmed to folder names. The file-shape subpath exports ./box, ./panel, ./strings, ./style were removed from package.json#exports. Import those modules via the ./ wildcard with the .js extension instead — import Box from 'console-toolkit/box.js'. The folder entries (./ansi, ./plot, ./spinner, ./table, ./turtle) are unchanged. This aligns the export map with the runtime-portability convention (no per-file transforming entries). Docs, type tests, and the wiki were updated to the .js form. s/c template configurators chain. makeBq was refactored to the bqSpawn polymorphic-tag shape with a verifyStrings sniff and a recursive configurator, so s({initState})({setState}) now recurses through configurator calls instead of dead-ending after the first reconfiguration. Tooling & conventions. Every src/.js now carries a // @ts-self-types=\"./ .d.ts\" directive so IDE hover defers to the .d.ts sidecars. LICENSE switched to the verbatim SPDX BSD-3-Clause text (GitHub now detects the license correctly). package.json gained llms/llmsFull fields. AGENTS.md adopted the no-narrating-comments rule (synced to the rules mirrors). Dev deps refreshed."
     },
     {
-      "id": 218,
+      "id": 219,
       "page": "Release-notes",
       "title": "Release notes",
       "heading": "1.3.0 — 2026-05-04",
@@ -1759,7 +1767,7 @@
       "text": "Spinner API split. SpinnerBase.getFrame() previously advanced the frame index and returned the new frame in one call — making it impossible to peek at the current frame or render the same frame twice. Split into three: tick() advances state, getFrame() reads the current frame without mutating, and nextFrame() is the convenience combo (tick() + getFrame()) for the common render-tick path. Migration: if you were calling spinner.getFrame() in a render loop, replace with spinner.nextFrame() to preserve the old animation behavior. Updater was updated internally and prefers nextFrame() automatically when the target implements it; existing function-based updaters are unaffected. Latent RESETSTATE mutation fix. src/ansi/sgr-state.js aliased state = RESETSTATE on encountering the '0' (RESETALL) command, then subsequent commands wrote to state.bold, state.fg, etc. — mutating the exported RESETSTATE constant in place. After commandsToState(['0', '1']), RESETSTATE.bold === '1'. Latent because no current call path triggered it within a polluting+reading sequence, but downstream consumers composing SGR states across requests would have seen surprises. Fixed by spreading {...RESETSTATE} at the alias site and adding a defensive copy in toState(null). Bug fixes. src/charts/utils.js allocateSizes divided by maxValue=0 when callers passed an all-zero series, propagating NaN through Math.floor. src/charts/{columns,bars}/frac-grouped.js had the same div-by-zero in direct division paths. src/charts/bars/{block-frac,frac-grouped,block}.js crashed on empty inner series via blocks[0].box.length. src/box.js Box.makeBlank and the entire pad family (padLeftRight, padTopBottom, padRight/Left/Top/Bottom) didn't guard n 0 ? a|m : value quadrants[i]).join('') with an inline for ... row += quadrants[k] at two sites. src/turtle/draw-line-art.js added per-call caches for theme-key lookups (v, h, t, w) keyed by raw theme strings — string concat on cache miss only. src/charts/columns/draw-grouped.js replaced newData.push(...new Array(N).fill(null)) with a plain for loop. Earlier in the cycle: hoisted Object.keys(RESETSTATE) to a module-level RESETKEYS in sgr-state.js and removed redundant Array.from(s) in output/writer.js. Refactors. src/panel.js extracted normalizeState and normalizeRegionArgs module helpers, collapsing 5 + 4 duplicated coercion blocks (−45 lines). src/themes/lines/.js (10 files) and src/themes/utils.{js,d.ts} collapsed to a data-driven makeLineTheme(definitions) helper — each theme file becomes pure data + 2 lines of glue (−69 lines across 10 files; public API preserved, both named lineTheme and default exports kept). Maintenance. .github/workflows/tests.yml got explicit permissions: contents: read (closes the open CodeQL alert). .github/dependabot.yml rewritten with versioning-strategy: 'increase-if-necessary' (npm) and grouped -deps patterns for both ecosystems — cuts the per-direct-dep PR firehose while preserving security-advisory PRs. Dev deps refreshed: @types/node 25.5→25.6, prettier 3.8.1→3.8.3, tape-six 1.7.13→1.9.0, tape-six-proc 1.2.8→1.2.9, typescript 6.0.2→6.0.3. Docs synced. wiki/Package:-spinner.md documents the tick/getFrame/nextFrame split with a migration note. wiki/Package:-output.md documents that Updater prefers nextFrame() over getFrame() on its target. wiki/Package:-strings.md lists bigint and symbol in toStrings input handling. wiki/Module:-panel.md mentions the EMPTYCELLSENTINEL named constant alongside the literal. llms.txt and llms-full.txt regenerated — the Spinner section in llms-full.txt was wildly wrong before (listed a spin(message, options) API that never existed). ARCHITECTURE.md line 67 fixed (was claiming \"Every .js file has JSDoc\")."
     },
     {
-      "id": 219,
+      "id": 220,
       "page": "Release-notes",
       "title": "Release notes",
       "heading": "Earlier releases",

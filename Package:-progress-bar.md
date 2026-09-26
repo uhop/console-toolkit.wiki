@@ -1,5 +1,6 @@
 The [progress-bar](https://github.com/uhop/console-toolkit/tree/main/src/progress-bar) package
-draws one-line progress bars in several skins, with separate colors for the done part and the rest.
+draws one-line progress bars in several skins, with separate colors for the done part and the rest,
+and makes moving bars for work with no known total.
 
 # Function `drawProgressBar()`
 
@@ -83,3 +84,38 @@ A skin has the following properties. Every glyph must be one cell wide.
 
 To redraw a bar in place while work progresses, return it from an
 [Updater](./Package:-output) frame.
+
+# Function `makeIndeterminateBar()`
+
+For work with no known total, `makeIndeterminateBar(width, options)` makes a spinner definition: a
+segment of the skin's `fill` moving across its `track`, one cell a frame. Pass it to `Spinner` from
+[spinner](./Package:-spinner), and drive it with `spin` or an [Updater](./Package:-output) like
+any other spinner:
+
+```js
+import {Spinner} from 'console-toolkit/spinner';
+import {makeIndeterminateBar} from 'console-toolkit/progress-bar';
+
+const bar = new Spinner(makeIndeterminateBar(10));
+// frames: '██░░░░░░░░', '░██░░░░░░░', '░░██░░░░░░', … and back
+```
+
+The definition also has an empty bar for the not-started state and a full bar for the finished
+state, so a finished spinner shows a complete bar.
+
+`options` takes the same `skin`, `fillStyle`, and `trackStyle` as `drawProgressBar()`, plus:
+
+- `segment` &mdash; the length of the moving segment in cells. Default: a quarter of the bar, at
+  least 1.
+- `motion` &mdash; `'bounce'` moves the segment back and forth; `'loop'` slides it through and
+  starts again from the left. Default: `'bounce'`. Any other value throws a `RangeError`.
+
+```js
+import {ascii} from 'console-toolkit/progress-bar/skins.js';
+
+makeIndeterminateBar(12, {skin: ascii, segment: 3, motion: 'loop'});
+// frames: '[=         ]', '[==        ]', '[===       ]', '[ ===      ]', … '[         =]'
+```
+
+The segment moves by whole cells and uses the skin's `fill`, `track`, and end caps; `partials`,
+`head`, and `trackStart` apply to `drawProgressBar()` only.
