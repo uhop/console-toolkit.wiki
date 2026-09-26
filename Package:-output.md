@@ -208,7 +208,8 @@ For non-TTY streams, typically only `'finished'` is used — no periodic updates
 - `beforeLine` &mdash; the text to output before each line. Defaults to `''`. Examples:
   reset or set styles.
 - `afterLine` &mdash; the text to output after each line. Defaults to `''`. Examples:
-  clear the line from the cursor after drawing a new line.
+  reset styles, draw a border. You don't need it to clear leftovers: `Updater` clears a line that
+  got narrower on its own (see below).
 - `noLastNewLine` &mdash; if `true`, the last line of a frame is not ended with a new line character.
   Defaults to `false`.
 
@@ -219,7 +220,10 @@ call `update()` before starting refreshing.
 
 A frame waits for the one before it to finish writing, so frames never interleave, and a timer tick
 that arrives while a frame is still being written is skipped. When a frame has fewer lines than the one
-before it, the leftover lines below it are cleared.
+before it, the leftover lines below it are cleared (`CLEAR_EOS`), and when a line is narrower than
+the line it replaces, the rest of that line is cleared (`CLEAR_EOL`). Both are written only when
+needed. Widths count `beforeLine` and `afterLine`, ignore escape codes, and treat wide characters
+as two cells.
 
 If `isDone` is `true`, `update()` and `stopRefreshing()` are no-ops, and `done()` and `final()`
 return the promise of the first `done()` call, which resolves when the epilogue is written.
