@@ -163,7 +163,7 @@ provides `Updater` — a class for updating console text in place.
 | `isRefreshing`                                              | boolean            | `true` if the updater is periodically refreshing by timer.                                                                                                                |
 | `startRefreshing(ms = 100)`                                 | `this`             | Starts refreshing the updater by timer.                                                                                                                                   |
 | `stopRefreshing()`                                          | `this`             | Stops refreshing the updater by timer.                                                                                                                                    |
-| `reset()`                                                   | `this`             | Resets the updater to the initial state.                                                                                                                                  |
+| `reset()`                                                   | `this`             | Resets the updater to the initial state for a new run.                                                                                                                    |
 | `getFrame(state, ...args)`                                  | string             | Gets the next frame hinting the updater state. Calls the target's `nextFrame()` if implemented (preferred for spinners — advances + reads), falling back to `getFrame()`. |
 | `async writeFrame(state, ...args)`                          | `undefined`        | Writes the current frame hinting the updater state. Frames are written in call order.                                                                                     |
 | `async done()`                                              | `undefined`        | Finishes updating: stops refreshing, waits for the frame being written, and writes the epilogue.                                                                          |
@@ -227,6 +227,12 @@ as two cells.
 
 If `isDone` is `true`, `update()` and `stopRefreshing()` are no-ops, and `done()` and `final()`
 return the promise of the first `done()` call, which resolves when the epilogue is written.
+
+`reset()` prepares the updater for a new run, for example the next task in a sequence. It stops
+refreshing, clears `isDone`, and forgets the last frame's size, so the next frame starts on new lines
+below the last one, which stays on screen. The next frame also sends the prologue again, so a run
+that follows `done()` starts with the prologue as the first run did. `reset()` doesn't reset the
+`updater` target; reset a spinner yourself to restart its animation.
 
 If `writer.isTTY` is `false`, `update()` and `startRefreshing()` are no-ops.
 
