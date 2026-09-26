@@ -31,6 +31,21 @@ Converting between the three containers is straightforward.
 All toolkit facilities produce text containers. Objects implement `toStrings()`,
 `toBox()`, and `toPanel()` methods, or a combination of them.
 
+## Frozen presets
+
+The objects the toolkit shares with every caller are frozen, so one caller can't change them for
+the others. That covers spinner definitions, progress-bar skins, line, block, and chart themes, the
+SGR tables in `ansi/sgr.js`, alphanumeric tables, symbol arrays such as `hBlocks8th`, and
+`RESET_STATE`. Style objects are frozen too. To customize a preset, copy it:
+
+```js
+import {blocks} from 'console-toolkit/progress-bar/skins.js';
+
+const mySkin = {...blocks, track: '·'};
+```
+
+Writing to a frozen object throws a `TypeError`.
+
 # Strings
 
 An array of strings. Individual strings cannot contain newlines or tabs but may include Unicode symbols and SGR sequences.

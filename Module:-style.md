@@ -27,7 +27,9 @@ The `Style` class provides a chainable API for defining SGR states. SGR commands
 (e.g., `RESET_ALL` → `resetAll`, `BOLD` → `bold`). Color names, custom color helpers,
 and namespaces are also provided.
 
-All style objects are read-only and can be saved and reused freely.
+All style objects are frozen with `Object.freeze()`, so they can be saved and reused freely, and
+writing to one throws a `TypeError`. A subclass of `Style` isn't frozen, so it can set its own
+fields.
 
 The following namespaces are defined:
 
