@@ -108,7 +108,7 @@
       "title": "console-toolkit",
       "heading": "Documentation",
       "anchor": "documentation",
-      "text": "Start with Concepts — the mental model behind the toolkit: text containers, styling, and how the modules compose. Text containers strings — string array utilities (the simplest text container). box — the Box text container. panel — the Panel text container. Styling style — colors and text styles (a central module of the toolkit). ANSI — low-level ANSI escape sequences: CSI and SGR (colors, text styles). themes — line and block themes. Drawing draw-block — draw filled blocks and frames. draw-block-frac — draw fractional blocks using 1/8th-step Unicode characters. symbols — curated Unicode symbols for console output. alphanumeric — decorative Unicode number and letter sets. plot — bitmap plotting. turtle — Turtle graphics for vector line drawing. Complex visuals charts — bar and column charts and their themes. table — fancy tables. Dynamic output spinner — spinner animations. progress-bar — one-line progress bars with 1/8th-cell precision. output — output helpers: streaming, in-place updates. Project Release notes — full release history."
+      "text": "Start with Concepts — the mental model behind the toolkit: text containers, styling, and how the modules compose. Text containers strings — string array utilities (the simplest text container). box — the Box text container. panel — the Panel text container. Styling style — colors and text styles (a central module of the toolkit). ANSI — low-level ANSI escape sequences: CSI and SGR (colors, text styles). themes — line and block themes. Drawing draw-block — draw filled blocks and frames. draw-block-frac — draw fractional blocks using 1/8th-step Unicode characters. symbols — curated Unicode symbols for console output. alphanumeric — decorative Unicode number and letter sets. plot — bitmap plotting. turtle — Turtle graphics for vector line drawing. Complex visuals charts — bar and column charts and their themes. table — fancy tables. Dynamic output spinner — spinner animations. progress-bar — one-line progress bars with skins and colors. output — output helpers: streaming, in-place updates. Project Release notes — full release history."
     },
     {
       "id": 13,
@@ -264,22 +264,6 @@
     },
     {
       "id": 32,
-      "page": "Module:-progress-bar",
-      "title": "Function drawProgressBar()",
-      "heading": "Function drawProgressBar()",
-      "anchor": "",
-      "text": "The progress-bar.js module draws a one-line progress bar with 1/8th-cell precision."
-    },
-    {
-      "id": 33,
-      "page": "Module:-progress-bar",
-      "title": "Function drawProgressBar()",
-      "heading": "Function drawProgressBar()",
-      "anchor": "function-drawprogressbar",
-      "text": "drawProgressBar(fraction, width, options) returns a string exactly width cells wide. fraction is the completed part, clamped to the range 0–1; a non-finite value draws an empty bar. With the default fill, the cell at the boundary uses a 1/8th-step Unicode block, so the bar moves smoothly: import {drawProgressBar} from 'console-toolkit/progress-bar.js'; drawProgressBar(0, 10); // '░░░░░░░░░░' drawProgressBar(0.55, 10); // '█████▌░░░░' drawProgressBar(1, 10); // '██████████' options is an object with the following optional properties: fill — the character for the filled part. Default: fullBlock (█). With any other character, only whole cells are filled. track — the character for the unfilled part. Default: shadeLight (░). fillStyle — a style for the filled part: any object with a text() method, such as a Style from style. Default: no styling. trackStyle — a style for the unfilled part. Default: no styling. import style from 'console-toolkit/style.js'; import {drawProgressBar} from 'console-toolkit/progress-bar.js'; const bar = drawProgressBar(0.42, 30, {fillStyle: style.bright.cyan, trackStyle: style.dim}); console.log(${bar} 42%); To redraw a bar in place while work progresses, return it from an Updater frame."
-    },
-    {
-      "id": 34,
       "page": "Module:-style",
       "title": "style.js",
       "heading": "style.js",
@@ -287,7 +271,7 @@
       "text": "The style.js module provides a user-friendly way to style output, built on ansi/sgr-state.js. Define styles with a chainable API and apply them directly or via tagged template literals. import {style, s} from 'console-toolkit/style.js'; console.log(style.bold.text('Hello, world!')); const warn = style.bold.bright.yellow.bg.dark.blue, error = warn.bg.red; console.log(warn.text('Warning!'), error.text('Error!')); console.log(sHello, ${warn}world!); console.log(s{{bold}}Hello, {{save.blue}}world{{restore}}!{{reset.all}});"
     },
     {
-      "id": 35,
+      "id": 33,
       "page": "Module:-style",
       "title": "style.js",
       "heading": "style.js",
@@ -295,7 +279,7 @@
       "text": "style.js"
     },
     {
-      "id": 36,
+      "id": 34,
       "page": "Module:-style",
       "title": "style.js",
       "heading": "Class Style",
@@ -303,7 +287,7 @@
       "text": "The Style class provides a chainable API for defining SGR states. SGR commands from ansi/sgr.js are exposed as camelCase getters and methods (e.g., RESETALL → resetAll, BOLD → bold). Color names, custom color helpers, and namespaces are also provided. All style objects are read-only and can be saved and reused freely. The following namespaces are defined: Color-only namespaces: fg - foreground colors. Example: fg.red. bg - background colors. Example: bg.red. bright - bright colors. Example: bright.red. dark - dark colors. Example: dark.red. Extended color namespaces: colorDecoration - colors to decorate underlines. Example: colorDecoration.red or decoration.red (using an alias). Reset commands namespace: reset - reset other SGR commands. Example: reset.all, reset.bold. Namespaces affect only the next command. For example, fg.red changes the foreground to red, but subsequent commands apply directly to the style itself."
     },
     {
-      "id": 37,
+      "id": 35,
       "page": "Module:-style",
       "title": "style.js",
       "heading": "Extended color namespace",
@@ -311,7 +295,7 @@
       "text": "The extended color namespace defines these color helpers: Standard colors: black, red, green, yellow, blue, magenta, cyan, white, default. The actual rendering of the above colors depends on whether the bright or dark namespace is active. Bright colors: brightBlack, brightRed, brightGreen, brightYellow, brightBlue, brightMagenta, brightCyan, brightWhite. These colors are always bright regardless of the current namespace. Dark colors: darkBlack, darkRed, darkGreen, darkYellow, darkBlue, darkMagenta, darkCyan, darkWhite. These colors are always dark regardless of the current namespace. Brightness namespaces: bright - bright colors. Example: bright.red. dark - dark colors. Example: dark.red. default - the default color. Effectively, it resets the color to the terminal's default. Helpers for the 256 color mode: color(c) - sets the color by an index. stdRgb256(r, g, b), brightStdRgb256(r, g, b), darkStdRgb256(r, g, b) - sets the standard color by RGB values. RGB values are essentially boolean values. rgb256(r, g, b) - sets the color by RGB values. Color components are in the range 0-255. hex256(hex) - sets the color by a hex value (0xRRGGBB). Example: hex256(0xFF0000). rgb6(r, g, b) - sets the color by RGB values. Color components are in the range 0-5. grayscale256(gray) - sets the color by the grayscale value. The intensity component is in the range 0-255. grayscale24(gray) - sets the color by the grayscale value. The intensity component is in the range 0-23. Helpers for the true color mode: trueColor(r, g, b) - sets the color by RGB values. Color components are in the range 0-255. trueGrayscale(gray) - sets the color by the grayscale value. The intensity component is in the range 0-255. hexTrueColor(hex) - sets the color by a hex value (0xRRGGBB). Example: hexTrueColor(0xFF0000). Composite color helpers (auto-select true color or 256-color based on color depth): rgb(r, g, b) - sets the color by RGB values. Color components are in the range 0-255. grayscale(gray) - sets the color by the grayscale value. The intensity component is in the range 0-255. hex(hex) - sets the color by a hex value (0xRRGGBB). Example: hex(0xFF0000). Aliases: stdRgb(r, g, b), brightStdRgb(r, g, b), darkStdRgb(r, g, b) - aliases for stdRgb256(), brightStdRgb256(), darkStdRgb256(). This namespace is used by the colorDecoration namespace and, indirectly, by the fg and bg namespaces."
     },
     {
-      "id": 38,
+      "id": 36,
       "page": "Module:-style",
       "title": "style.js",
       "heading": "Color namespace",
@@ -319,7 +303,7 @@
       "text": "The color namespace extends the extended color namespace above, adding/redefining: Standard colors: stdRgb(r, g, b), brightStdRgb(r, g, b), darkStdRgb(r, g, b) - sets the standard color by RGB values. Unlike the extended color namespace, it doesn't use 256 colors but the standard color commands. This namespace is used by the fg and bg namespaces."
     },
     {
-      "id": 39,
+      "id": 37,
       "page": "Module:-style",
       "title": "style.js",
       "heading": "Bright namespace",
@@ -327,7 +311,7 @@
       "text": "Makes standard colors brighter. Opens a color or extended color (for colorDecoration) namespace. Example: bright.red."
     },
     {
-      "id": 40,
+      "id": 38,
       "page": "Module:-style",
       "title": "style.js",
       "heading": "Dark namespace",
@@ -335,7 +319,7 @@
       "text": "Makes standard colors darker. Opens a color or extended color (for colorDecoration) namespace. Example: dark.red."
     },
     {
-      "id": 41,
+      "id": 39,
       "page": "Module:-style",
       "title": "style.js",
       "heading": "Reset namespace",
@@ -343,7 +327,7 @@
       "text": "Defines resettable commands: Resettable SGR commands: font, bold, dim, italic, underline, blink, rapidBlink, inverse, hidden, strikeThrough, curlyUnderline, doubleUnderline, color, bgColor, overline, decorationColor. Example: reset.bold. all - resets all the above. Example: reset.all."
     },
     {
-      "id": 42,
+      "id": 40,
       "page": "Module:-style",
       "title": "style.js",
       "heading": "Style namespace",
@@ -351,7 +335,7 @@
       "text": "The interface provided directly by the Style class: constructor(initState, currentState = initState, colorDepth = 24) - creates a new style object. The module provides a singleton exported as style and defined as new Style({}). Given that style objects are read-only, it usually makes sense to use it as a starting point for all styling rather than creating a new object. add(string) - adds SGR commands extracted from the string. addState(state) - adds the state. mark(fn) - marks the current state and calls a function with it. getInitialState(fn) - if an optional function is provided, it is called with the initial state and the current style object is returned to continue chaining. Otherwise, the initial state is returned. getState(fn) - if an optional function is provided, it is called with the current state and the current style object is returned to continue chaining. Otherwise, the current state is returned. colorDepth - returns the current color depth. It can be 1, 4, 8, or 24. setColorDepth(depth) - returns a new style object with the given color depth. It should be 1, 4, 8, or 24. text(string) - returns the given string with the SGR commands applied. toString() - returns the SGR commands as a string. Namespaces mentioned above: fg, bg, bright, dark, reset, colorDecoration. Color commands described in the color and the extended color namespaces. Used as-is, they change the foreground color. The color commands defined above prefixed with bg - used as-is, they change the background color. Examples: bgRed, bgTrueColor(255, 0, 0). Color commands defined in the extended color namespace prefixed with decoration - used as-is, they change the decoration color (the underline color). Examples: decorationRed, decorationHex(0xFF0000). Various aliases (see style.js for more details). The notable ones are: brightBlack is aliased as grey and gray. All grayXXX are aliased as greyXXX. colorDecoration is aliased as decoration. fg and bg are aliased as foreground and background."
     },
     {
-      "id": 43,
+      "id": 41,
       "page": "Module:-style",
       "title": "style.js",
       "heading": "Function s",
@@ -359,7 +343,7 @@
       "text": "s is a tagged template literal for styling text: console.log(sHello, {{bold}}world{{reset.bold}}!); Static strings use a mustache-like syntax ({{...}}) for style commands. Only argument-less accessors are supported; methods require interpolation (see below). Two pseudo-commands are available: save pushes the current state onto a stack, and restore pops it. Use them to temporarily change the state: console.log(s{{green}}Hello, {{save.resetAll.brightYellow.bgRed}}cruel{{restore}} world!); Commands can be chained but must not end on a namespace. For example, {{bright}}Hello{{red}} is invalid. If an interpolated argument is a function, it receives the current style and should return a style: console.log(sHello, ${style => style.hex(0xff0000)}world!); const error = style.reset.all.bright.yellow.bg.red; console.log(sHello, {{save}}${style => style.addState(error.getState())}world{{restore}}!); All other arguments will be converted to strings and inserted. They can contain SGR sequences. Because Style defines toString(), its objects can be used to set state too: const forceful = style.bold.black; console.log(sHello, ${forceful}world!); By default, s starts with an empty state {}. Override it with the configuration form: const text = s({initState: null, setState: style.red})Danger, Will Robinson! Danger!; // or const warning = s({initState: null, setState: style.red}); console.log(warningDanger, Will Robinson! Danger!); Internally it creates a new style object and sets its states: new Style(initState, setState). The style persists after the string ends: console.log(sHello, {{red}}world!, 'this will be red too'); To prevent this, end with an explicit reset: console.log(sHello, {{red}}world!{{reset.all}}, 'not red anymore'); Or use c to auto-reset."
     },
     {
-      "id": 44,
+      "id": 42,
       "page": "Module:-style",
       "title": "style.js",
       "heading": "Function c",
@@ -367,7 +351,7 @@
       "text": "c is identical to s but automatically resets the style at the end: import {c} from 'console-toolkit/style.js'; console.log(cHello, {{red}}world!, 'not red anymore');"
     },
     {
-      "id": 45,
+      "id": 43,
       "page": "Module:-style",
       "title": "style.js",
       "heading": "Exports",
@@ -375,7 +359,7 @@
       "text": "Exports: Name Description ------------- -------------------------------------------------------------------- RESETSTATE Re-export from ansi/sgr-state.js. Style The main class. style The singleton instance of the Style class. s The s function. c The c function. style is defined as: export const style = new Style({}); The default export is style."
     },
     {
-      "id": 46,
+      "id": 44,
       "page": "Module:-symbols",
       "title": "Module: symbols",
       "heading": "Module: symbols",
@@ -383,7 +367,7 @@
       "text": "The symbols.js module contains frequently used Unicode characters for drawing and decoration. These symbols are used to draw lines, tables, charts, etc. See the file to learn what symbols are provided."
     },
     {
-      "id": 47,
+      "id": 45,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "alphanumeric/arrows.js",
@@ -391,7 +375,7 @@
       "text": "The alphanumeric package provides utilities for working with numbers, letters, and decorative symbols. Utilities: Converting to Roman numbers: alphanumeric/roman.js. Number formatters/humanizers: alphanumeric/number-formatters.js. Special Unicode symbols for well-known fractions: alphanumeric/fractions.js. Transcoding utilities: alphanumeric/utils.js. Special symbols: Arrows: alphanumeric/arrows.js. Decorative symbols for Latin letters: alphanumeric/unicode-letters.js. Decorative symbols for numbers: alphanumeric/unicode-numbers.js. Alternative symbols for numbers: alphanumeric/unicode-cultural-numbers.js."
     },
     {
-      "id": 48,
+      "id": 46,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "alphanumeric/arrows.js",
@@ -399,7 +383,7 @@
       "text": "alphanumeric/arrows.js provides arrow constants as four-element arrays of Unicode symbols. Directional indices: Name Value ------- ----- LEFT 0 UP 1 RIGHT 2 DOWN 3 This table was generated by scripts/arrows.js: ╭───────────────────┬─────────╮ │ Name │ Result │ ├───────────────────┼─────────┤ │ dashed │ ⇠ ⇡ ⇢ ⇣ │ │ double │ ⇐ ⇑ ⇒ ⇓ │ │ doubleWithStroke │ ⇍ ⇏ │ │ fromBar │ ↤ ↥ ↦ ↧ │ │ openHeaded │ ⇽ ⇾ │ │ simple │ ← ↑ → ↓ │ │ squiggle │ ⇜ ⇝ │ │ toBar │ ⇤ ⇥ │ │ triple │ ⇚ ⇛ │ │ twoHeaded │ ↞ ↟ ↠ ↡ │ │ wave │ ↜ ↝ │ │ white │ ⇦ ⇧ ⇨ ⇩ │ │ withBarbDown │ ↽ ↿ ⇀ ⇂ │ │ withBarbUp │ ↼ ↾ ⇁ ⇃ │ │ withDoubleVStroke │ ⇺ ⇻ │ │ withLoop │ ↫ ↬ │ │ withStroke │ ↚ ↛ │ │ withTail │ ↢ ↣ │ │ withVStroke │ ⇷ ⇸ │ ╰───────────────────┴─────────╯"
     },
     {
-      "id": 49,
+      "id": 47,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "alphanumeric/fractions.js",
@@ -407,7 +391,7 @@
       "text": "alphanumeric/fractions.js provides Unicode fraction symbols (½, ⅓, ¼, etc.) and functions to select the closest symbol for a given value."
     },
     {
-      "id": 50,
+      "id": 48,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Tables",
@@ -415,7 +399,7 @@
       "text": "Fractions are represented by an array of objects with the following properties: numerator — the numerator of the fraction. denominator — the denominator of the fraction. symbol — the symbol used to represent the fraction. value — the value of the fraction. Example: {numerator: 1, denominator: 2, symbol: '\\u00BD', value: 0.5}. Available tables: fractions — the table of all fraction symbols. thirds — the table of all third symbols. quarters — the table of all quarter symbols. AKA fourths. fifths — the table of all fifth symbols. sixths — the table of all sixth symbols. eighths — the table of all eighth symbols."
     },
     {
-      "id": 51,
+      "id": 49,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Utilities",
@@ -423,7 +407,7 @@
       "text": "All utilities have the following signature: getXXX(fraction, useFractionForZero) and return a string: fraction — a number. Its fractional part will be replaced by the closest fraction symbol. useFractionForZero — if true, a fractional zero symbol will be used if available. Example: a symbol representing 0/3 will be used if useFractionForZero is true. The following utilities are available: getFraction(fraction, useFractionForZero) — uses the fractions table to find the symbol for the given fraction. getThirds(fraction, useFractionForZero) — uses the thirds table. getQuarters(fraction, useFractionForZero) — uses the quarters table. AKA getFourths(). getFifths(fraction, useFractionForZero) — uses the fifths table. getSixths(fraction, useFractionForZero) — uses the sixths table. getEighths(fraction, useFractionForZero) — uses the eighths table."
     },
     {
-      "id": 52,
+      "id": 50,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Example",
@@ -431,7 +415,7 @@
       "text": "This table was generated by scripts/fractions.js: Available fraction symbols fractions: ↉ ⅒ ⅑ ⅛ ⅐ ⅙ ⅕ ¼ ⅓ ⅜ ⅖ ½ ⅗ ⅝ ⅔ ¾ ⅘ ⅚ ⅞ thirds: ↉ ⅓ ⅔ quarters: 0 ¼ ½ ¾ fifths: 0 ⅕ ⅖ ⅗ ⅘ sixths: ↉ ⅙ ⅓ ½ ⅔ ⅚ eighths: 0 ⅛ ¼ ⅜ ½ ⅝ ¾ ⅞ Mapping fractions to symbols ╭───────┬───────────────────────────────────────────────────────────╮ │ │ Chosen symbols │ │ Value ├────────┬──────────┬────────┬────────┬─────────┬───────────┤ │ │ Thirds │ Quarters │ Fifths │ Sixths │ Eighths │ Fractions │ ├───────┼────────┼──────────┼────────┼────────┼─────────┼───────────┤ │ 1.00 │ 1 │ 1 │ 1 │ 1 │ 1 │ 1 │ │ 1.05 │ 1 │ 1 │ 1 │ 1 │ 1 │ 1⅒ │ │ 1.10 │ 1 │ 1 │ 1⅕ │ 1⅙ │ 1⅛ │ 1⅒ │ │ 1.15 │ 1 │ 1¼ │ 1⅕ │ 1⅙ │ 1⅛ │ 1⅐ │ │ 1.20 │ 1⅓ │ 1¼ │ 1⅕ │ 1⅙ │ 1¼ │ 1⅕ │ │ 1.25 │ 1⅓ │ 1¼ │ 1⅕ │ 1⅓ │ 1¼ │ 1¼ │ │ 1.30 │ 1⅓ │ 1¼ │ 1⅖ │ 1⅓ │ 1¼ │ 1⅓ │ │ 1.35 │ 1⅓ │ 1¼ │ 1⅖ │ 1⅓ │ 1⅜ │ 1⅓ │ │ 1.40 │ 1⅓ │ 1½ │ 1⅖ │ 1⅓ │ 1⅜ │ 1⅖ │ │ 1.45 │ 1⅓ │ 1½ │ 1⅖ │ 1½ │ 1½ │ 1⅖ │ │ 1.50 │ 1⅔ │ 1½ │ 1⅖ │ 1½ │ 1½ │ 1½ │ │ 1.55 │ 1⅔ │ 1½ │ 1⅗ │ 1½ │ 1½ │ 1⅗ │ │ 1.60 │ 1⅔ │ 1½ │ 1⅗ │ 1⅔ │ 1⅝ │ 1⅗ │ │ 1.65 │ 1⅔ │ 1¾ │ 1⅗ │ 1⅔ │ 1⅝ │ 1⅔ │ │ 1.70 │ 1⅔ │ 1¾ │ 1⅘ │ 1⅔ │ 1¾ │ 1⅔ │ │ 1.75 │ 1⅔ │ 1¾ │ 1⅘ │ 1⅔ │ 1¾ │ 1¾ │ │ 1.80 │ 1⅔ │ 1¾ │ 1⅘ │ 1⅚ │ 1¾ │ 1⅘ │ │ 1.85 │ 2 │ 1¾ │ 1⅘ │ 1⅚ │ 1⅞ │ 1⅚ │ │ 1.90 │ 2 │ 2 │ 1⅘ │ 1⅚ │ 1⅞ │ 1⅞ │ │ 1.95 │ 2 │ 2 │ 2 │ 2 │ 2 │ 2 │ │ 2.00 │ 2 │ 2 │ 2 │ 2 │ 2 │ 2 │ ╰───────┴────────┴──────────┴────────┴────────┴─────────┴───────────╯"
     },
     {
-      "id": 53,
+      "id": 51,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "alphanumeric/number-formatters.js",
@@ -439,7 +423,7 @@
       "text": "alphanumeric/number-formatters.js provides number formatting utilities: formatTime() — formats time values with automatic unit selection. prepareTimeFormat() — prepares a common time format for formatTime(). formatInteger() — formats integers with thousands separators. formatNumber() — formats floating-point values with separators and decimals. abbrNumber() — abbreviates numbers (k, M, G, T). simplifyExponent() — simplifies exponential notation by removing trailing zeros. compareDifference() — compares two numbers, returning a humanized difference (percentage, ratio, etc.)."
     },
     {
-      "id": 54,
+      "id": 52,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Function prepareTimeFormat()",
@@ -447,7 +431,7 @@
       "text": "prepareTimeFormat(values, scale = 1, useUnicode = false) finds a common time format for an array of values so they are directly comparable. The following parameters are supported: values — an array of time values. scale — the initial scale factor. Defaults to 1 (seconds). Date.now() returns the number of milliseconds. In this case the scale should be set to 1000. useUnicode — if true, special Unicode unit symbols will be used. Otherwise, ASCII unit names will be used. Defaults to false. It returns an object with the following properties: scale — the common scale factor. precision — the number of digits after the decimal point. unit — the time unit as a string."
     },
     {
-      "id": 55,
+      "id": 53,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Example",
@@ -455,7 +439,7 @@
       "text": "import {prepareTimeFormat} from 'console-toolkit/alphanumeric/number-formatters.js'; const fmt1 = prepareTimeFormat([0.000002, 0.000005, 0.00002]); // {scale: 1000000, precision: 1, unit: 'μs'} const fmt2 = prepareTimeFormat([2, 5, 20], 1000, true); // {scale: 1, precision: 1, unit: '㎳'}"
     },
     {
-      "id": 56,
+      "id": 54,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Function formatTime()",
@@ -463,7 +447,7 @@
       "text": "formatTime(value, format) formats a time value returning a string: value — the time value. format — the time format. See prepareTimeFormat() for details. It implements additional properties: - keepFractionAsIs — keeps fractional part as is if true. Otherwise, it removes trailing zeros and, if warranted, the decimal point. Defaults to false. The implementation shows how format is used: const formatTime = (value, format) => { let result = (value format.scale).toFixed(format.precision); if (format.precision > 0 && !format.keepFractionAsIs) result = result.replace(/\\.0+$/, ''); return result + format.unit; };"
     },
     {
-      "id": 57,
+      "id": 55,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Example",
@@ -471,7 +455,7 @@
       "text": "import {formatTime, prepareTimeFormat} from 'console-toolkit/alphanumeric/number-formatters.js'; const fmt = prepareTimeFormat([2, 3, 20], 1000); console.log(formatTime(20, fmt)); // 20ms"
     },
     {
-      "id": 58,
+      "id": 56,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Function formatInteger()",
@@ -479,7 +463,7 @@
       "text": "formatInteger(value, options) formats an integer value returning a string: value — the integer value. options — an object with the following properties: keepSign — forces + sign for positive numbers if true. Defaults to false. comma — a thousand separator. Defaults to ','."
     },
     {
-      "id": 59,
+      "id": 57,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Example",
@@ -487,7 +471,7 @@
       "text": "import {formatInteger} from 'console-toolkit/alphanumeric/number-formatters.js'; console.log(formatInteger(123456789)); // 123,456,789"
     },
     {
-      "id": 60,
+      "id": 58,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Function formatNumber()",
@@ -495,7 +479,7 @@
       "text": "formatNumber(value, options) formats a real number value using a fixed-point notation returning a string: value — the real number value. options — an object with the following properties: decimals — the number of decimals. Defaults to 0. keepSign — forces + sign for positive numbers if true. Defaults to false. keepFractionAsIs — keeps fractional part as is if true. Otherwise, it removes trailing zeros and, if warranted, the decimal point. Defaults to false. dot — the decimal point symbol. Defaults to .. comma — a thousand separator. Defaults to ','. The integer part of a number is formatted using formatInteger() with the same options."
     },
     {
-      "id": 61,
+      "id": 59,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Example",
@@ -503,7 +487,7 @@
       "text": "import {formatNumber} from 'console-toolkit/alphanumeric/number-formatters.js'; console.log(formatNumber(1234.78956, {decimals: 3})); // 1,234.79 console.log( formatNumber(1234.78956, { decimals: 3, keepFractionAsIs: true }) ); // 1,234.790"
     },
     {
-      "id": 62,
+      "id": 60,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Function abbrNumber()",
@@ -511,7 +495,7 @@
       "text": "abbrNumber(value, options) abbreviates a number using standard notation of k, M, G, or T returning a string: value — the number value. options — an object with the following properties: decimals — the number of decimals. Defaults to 0. keepSign — forces + sign for positive numbers if true. Defaults to false. keepFractionAsIs — keeps fractional part as is if true. Otherwise, it removes trailing zeros and, if warranted, the decimal point. Defaults to false. dot — the decimal point symbol. Defaults to .. comma — a thousand separator. Defaults to ','."
     },
     {
-      "id": 63,
+      "id": 61,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Example",
@@ -519,7 +503,7 @@
       "text": "import {abbrNumber} from 'console-toolkit/alphanumeric/number-formatters.js'; console.log(abbrNumber(123)); // 123 console.log(abbrNumber(1234)); // 1,234 console.log(abbrNumber(12345)); // 12k console.log(abbrNumber(123456)); // 123k console.log(abbrNumber(1234567)); // 1M console.log(abbrNumber(12345678)); // 12M console.log(abbrNumber(123456789)); // 123M console.log(abbrNumber(1234567890)); // 1G console.log(abbrNumber(123, {decimals: 1})); // 123 console.log(abbrNumber(1234, {decimals: 1})); // 1,234 console.log(abbrNumber(12345, {decimals: 1})); // 12.3k console.log(abbrNumber(123456, {decimals: 1})); // 123.5k console.log(abbrNumber(1234567, {decimals: 1})); // 1.2M console.log(abbrNumber(12345678, {decimals: 1})); // 12.3M console.log(abbrNumber(123456789, {decimals: 1})); // 123.5M console.log(abbrNumber(1234567890, {decimals: 1})); // 1.2G"
     },
     {
-      "id": 64,
+      "id": 62,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Function simplifyExponent()",
@@ -527,7 +511,7 @@
       "text": "simplifyExponent(value, options) removes trailing zeros and the plus sign from exponential notation: value — a number value or a string representing a number in an exponent notation. options — an object with the following properties: keepExpPlus — forces + sign for positive exponents if true. Defaults to false."
     },
     {
-      "id": 65,
+      "id": 63,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Example",
@@ -535,7 +519,7 @@
       "text": "import {simplifyExponent} from 'console-toolkit/alphanumeric/number-formatters.js'; console.log((2e99).toExponential(3)); // 2.000e+99 console.log(simplifyExponent((2e99).toExponential(3))); // 2e99 console.log(simplifyExponent((2e99).toExponential(3), {keepExpPlus: true})); // 2e+99"
     },
     {
-      "id": 66,
+      "id": 64,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Function compareDifference()",
@@ -543,7 +527,7 @@
       "text": "compareDifference(a, b) compares two numbers in a human-readable way. Returns: less — true if a is smaller than b. Other properties are mutually exclusive: infinity — true if the smaller number is infinitely smaller than the bigger number. equality — true if the numbers are equal within 0.00001%. percentage — the difference in percentage formatted using formatNumber(). ratio — the difference in ratio formatted using formatNumber(). percentage is calculated as 100 Math.abs(b - a) / a. ratio is calculated as b / a, where a is the smaller number."
     },
     {
-      "id": 67,
+      "id": 65,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Example",
@@ -551,7 +535,7 @@
       "text": "import {compareDifference} from 'console-toolkit/alphanumeric/number-formatters.js'; const announce = result => { if (result.equality) return 'equal to'; if (result.infinity) return infinitely ${result.less ? 'smaller' : 'bigger'} than; if (result.percentage) return ${result.percentage}% ${result.less ? 'smaller' : 'bigger'} than; if (result.ratio) return ${result.ratio}x ${result.less ? 'smaller' : 'bigger'} than; return 'cannot be compared'; }; const cmp = (a, b) => { const result = compareDifference(a, b); console.log(a, 'is', announce(result), b); }; cmp(98, 130); // 98 is 32.7% smaller than 130 cmp(198, 15); // 198 is 13.2x bigger than 15"
     },
     {
-      "id": 68,
+      "id": 66,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "alphanumeric/roman.js",
@@ -559,7 +543,7 @@
       "text": "alphanumeric/roman.js converts integers (1–3,999) to Roman numerals."
     },
     {
-      "id": 69,
+      "id": 67,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Function toRoman()",
@@ -567,7 +551,7 @@
       "text": "toRoman(value) converts an integer number to a Roman number string using uppercase letters."
     },
     {
-      "id": 70,
+      "id": 68,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Example",
@@ -575,7 +559,7 @@
       "text": "import {toRoman} from 'console-toolkit/alphanumeric/roman.js'; console.log(toRoman(1)); // I console.log(toRoman(2)); // II console.log(toRoman(3)); // III console.log(toRoman(4)); // IV console.log(toRoman(5)); // V console.log(toRoman(1776)); // MDCCLXXVI console.log(toRoman(2000)); // MM console.log(toRoman(2024)); // MMXXIV"
     },
     {
-      "id": 71,
+      "id": 69,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Function toRomanUnicode()",
@@ -583,7 +567,7 @@
       "text": "toRomanUnicode(value) converts an integer number to a Roman number string using uppercase Unicode characters."
     },
     {
-      "id": 72,
+      "id": 70,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Example",
@@ -591,7 +575,7 @@
       "text": "import {toRomanUnicode} from 'console-toolkit/alphanumeric/roman.js'; console.log(toRomanUnicode(1)); // Ⅰ console.log(toRomanUnicode(2)); // Ⅱ console.log(toRomanUnicode(3)); // Ⅲ console.log(toRomanUnicode(4)); // Ⅳ console.log(toRomanUnicode(5)); // Ⅴ console.log(toRomanUnicode(1776)); // ⅯⅮⅭⅭⅬⅩⅩⅥ console.log(toRomanUnicode(2000)); // ⅯⅯ console.log(toRomanUnicode(2024)); // ⅯⅯⅩⅩⅣ"
     },
     {
-      "id": 73,
+      "id": 71,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Function toRomanLowerUnicode()",
@@ -599,7 +583,7 @@
       "text": "toRomanLowerUnicode(value) converts an integer number to a Roman number string using lowercase Unicode characters."
     },
     {
-      "id": 74,
+      "id": 72,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "alphanumeric/unicode-letters.js",
@@ -607,7 +591,7 @@
       "text": "alphanumeric/unicode-letters.js provides transcoding tables for decorative Unicode Latin characters."
     },
     {
-      "id": 75,
+      "id": 73,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Function transcode()",
@@ -615,7 +599,7 @@
       "text": "transcode(text, table, options) transcodes the text using the specified table returning a new string: text — the text to be transcoded. table — the table to be used for transcoding. It can be a name of a table, which is defined in this module, as a string, or a table object itself. options — an object with the following properties: missing — if specified it will be a character to be used in place of characters in the text that are not found in the table. Otherwise, a character is left as is."
     },
     {
-      "id": 76,
+      "id": 74,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Tables",
@@ -623,7 +607,7 @@
       "text": "The module defines many tables. The following sample table was generated by scripts/letters.js (the output depends on symbols available in the system, run the utility yourself to see the exact result): ╭─────────────────────┬────────────────────────────╮ │ Name │ Result │ ├─────────────────────┼────────────────────────────┤ │ pattern │ ABCDEFGHIJKLMNOPQRSTUVWXYZ │ │ │ abcdefghijklmnopqrstuvwxyz │ ├─────────────────────┼────────────────────────────┤ │ bold │ 𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙 │ │ │ 𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳 │ ├─────────────────────┼────────────────────────────┤ │ italic │ 𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝐿𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍 │ │ │ 𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧 │ ├─────────────────────┼────────────────────────────┤ │ boldItalic │ 𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁 │ │ │ 𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛 │ ├─────────────────────┼────────────────────────────┤ │ sansSerif │ 𝖠𝖡𝖢𝖣𝖤𝖥𝖦𝖧𝖨𝖩𝖪𝖫𝖬𝖭𝖮𝖯𝖰𝖱𝖲𝖳𝖴𝖵𝖶𝖷𝖸𝖹 │ │ │ 𝖺𝖻𝖼𝖽𝖾𝖿𝗀𝗁𝗂𝗃𝗄𝗅𝗆𝗇𝗈𝗉𝗊𝗋𝗌𝗍𝗎𝗏𝗐𝗑𝗒𝗓 │ ├─────────────────────┼────────────────────────────┤ │ sansSerifBold │ 𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭 │ │ │ 𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇 │ ├─────────────────────┼────────────────────────────┤ │ sansSerifItalic │ 𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡 │ │ │ 𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻 │ ├─────────────────────┼────────────────────────────┤ │ sansSerifBoldItalic │ 𝘼𝘽𝘾𝘿𝙀𝙁𝙂𝙃𝙄𝙅𝙆𝙇𝙈𝙉𝙊𝙋𝙌𝙍𝙎𝙏𝙐𝙑𝙒𝙓𝙔𝙕 │ │ │ 𝙖𝙗𝙘𝙙𝙚𝙛𝙜𝙝𝙞𝙟𝙠𝙡𝙢𝙣𝙤𝙥𝙦𝙧𝙨𝙩𝙪𝙫𝙬𝙭𝙮𝙯 │ ├─────────────────────┼────────────────────────────┤ │ script │ 𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵 │ │ │ 𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏 │ ├─────────────────────┼────────────────────────────┤ │ scriptBold │ 𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩 │ │ │ 𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃 │ ├─────────────────────┼────────────────────────────┤ │ fraktur │ 𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ │ │ │ 𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷 │ ├─────────────────────┼────────────────────────────┤ │ frakturBold │ 𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅 │ │ │ 𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟 │ ├─────────────────────┼────────────────────────────┤ │ mono │ 𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉 │ │ │ 𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣 │ ├─────────────────────┼────────────────────────────┤ │ doubleStruck │ 𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ │ │ │ 𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫 │ ├─────────────────────┼────────────────────────────┤ │ parens │ 🄐🄑🄒🄓🄔🄕🄖🄗🄘🄙🄚🄛🄜🄝🄞🄟🄠🄡🄢🄣🄤🄥🄦🄧🄨🄩 │ │ │ ⒜⒝⒞⒟⒠⒡⒢⒣⒤⒥⒦⒧⒨⒩⒪⒫⒬⒭⒮⒯⒰⒱⒲⒳⒴⒵ │ ├─────────────────────┼────────────────────────────┤ │ circled │ ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ │ │ │ ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ │ ├─────────────────────┼────────────────────────────┤ │ squared │ 🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉 │ │ │ abcdefghijklmnopqrstuvwxyz │ ├─────────────────────┼────────────────────────────┤ │ negativeCircled │ 🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩 │ │ │ abcdefghijklmnopqrstuvwxyz │ ├─────────────────────┼────────────────────────────┤ │ negativeSquared │ 🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉 │ │ │ abcdefghijklmnopqrstuvwxyz │ ├─────────────────────┼────────────────────────────┤ │ regionalIndicators │ 🇦🇧🇨🇩🇪🇫🇬🇭🇮🇯🇰🇱🇲🇳🇴🇵🇶🇷🇸🇹🇺🇻🇼🇽🇾🇿 │ │ │ abcdefghijklmnopqrstuvwxyz │ ╰─────────────────────┴────────────────────────────╯ The tables are exposed as the transcodeTables object. Its keys are names of tables and values are table objects."
     },
     {
-      "id": 77,
+      "id": 75,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "alphanumeric/unicode-numbers.js",
@@ -631,7 +615,7 @@
       "text": "alphanumeric/unicode-numbers.js provides decorative Unicode number symbols (e.g., for list numbering or headers). Structured like alphanumeric/unicode-letters.js with transcode() and transcodeTables, plus two additional functions: numberExponent() and numberPunctuation()."
     },
     {
-      "id": 78,
+      "id": 76,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Function numberExponent()",
@@ -639,7 +623,7 @@
       "text": "numberExponent(value, options) converts a number to a string with an exponent notation: value — number with an exponent represented as a string. options — an object with the following properties: useSpecialMinus — if true, use a special math minus symbol instead of the dash."
     },
     {
-      "id": 79,
+      "id": 77,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Example",
@@ -647,7 +631,7 @@
       "text": "import {numberExponent} from 'console-toolkit/src/alphanumeric/unicode-numbers.js'; console.log(1e9); // 1000000000 console.log((1e9).toExponential()); // 1e+9 console.log(numberExponent((-1e9).toExponential())); // -1×10⁺⁹ console.log(numberExponent((-1e9).toExponential(), {useSpecialMinus: true})); // −1×10⁺⁹"
     },
     {
-      "id": 80,
+      "id": 78,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Function numberPunctuation()",
@@ -655,7 +639,7 @@
       "text": "numberPunctuation(value, options) converts a number to a string with a punctuation notation: value — number with a punctuation represented as a string. It can be a result of formatNumber() or formatInteger() described above. options — an object with the following properties: addBefore — string to add before a digit. Defaults to the empty string (''). addAfter — string to add after a digit. Defaults to the space (' ')."
     },
     {
-      "id": 81,
+      "id": 79,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Example",
@@ -663,7 +647,7 @@
       "text": "import {numberPunctuation} from 'console-toolkit/src/alphanumeric/unicode-numbers.js'; console.log('1,234.567'); // 🄂 23⒋ 567"
     },
     {
-      "id": 82,
+      "id": 80,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Tables",
@@ -671,7 +655,7 @@
       "text": "The module defines many transcoding tables. The following table was generated by scripts/numbers.js: ╭──────────────────────────────────┬─────────────────────╮ │ Name │ Result │ ├──────────────────────────────────┼─────────────────────┤ │ pattern │ 0 1 2 3 4 5 6 7 8 9 │ │ circled │ ⓪ ① ② ③ ④ ⑤ ⑥ ⑦ ⑧ ⑨ │ │ parens │ 0 ⑴ ⑵ ⑶ ⑷ ⑸ ⑹ ⑺ ⑻ ⑼ │ │ dots │ 🄀 ⒈ ⒉ ⒊ ⒋ ⒌ ⒍ ⒎ ⒏ ⒐ │ │ doubleCircled │ 0 ⓵ ⓶ ⓷ ⓸ ⓹ ⓺ ⓻ ⓼ ⓽ │ │ bold │ 𝟎 𝟏 𝟐 𝟑 𝟒 𝟓 𝟔 𝟕 𝟖 𝟗 │ │ doubleStruck │ 𝟘 𝟙 𝟚 𝟛 𝟜 𝟝 𝟞 𝟟 𝟠 𝟡 │ │ sansSerif │ 𝟢 𝟣 𝟤 𝟥 𝟦 𝟧 𝟨 𝟩 𝟪 𝟫 │ │ sansSerifBold │ 𝟬 𝟭 𝟮 𝟯 𝟰 𝟱 𝟲 𝟳 𝟴 𝟵 │ │ mono │ 𝟶 𝟷 𝟸 𝟹 𝟺 𝟻 𝟼 𝟽 𝟾 𝟿 │ │ commas │ 🄁 🄂 🄃 🄄 🄅 🄆 🄇 🄈 🄉 🄊 │ │ roman │ 0 Ⅰ Ⅱ Ⅲ Ⅳ Ⅴ Ⅵ Ⅶ Ⅷ Ⅸ │ │ romanLower │ 0 ⅰ ⅱ ⅲ ⅳ ⅴ ⅵ ⅶ ⅷ ⅸ │ │ dingbatsCircledSansSerif │ 0 ➀ ➁ ➂ ➃ ➄ ➅ ➆ ➇ ➈ │ │ dingbatsNegativeCircled │ ⓿ ❶ ❷ ❸ ❹ ❺ ❻ ❼ ❽ ❾ │ │ dingbatsNegativeCircledSansSerif │ 0 ➊ ➋ ➌ ➍ ➎ ➏ ➐ ➑ ➒ │ │ superscript │ ⁰ ¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ │ │ subscript │ ₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉ │ ╰──────────────────────────────────┴─────────────────────╯"
     },
     {
-      "id": 83,
+      "id": 81,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "alphanumeric/unicode-cultural-numbers.js",
@@ -679,7 +663,7 @@
       "text": "alphanumeric/unicode-cultural-numbers.js provides Unicode number symbols from various writing systems. Exports the transcodeTables object."
     },
     {
-      "id": 84,
+      "id": 82,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "alphanumeric/utils.js",
@@ -687,7 +671,7 @@
       "text": "alphanumeric/utils.js provides utility functions for defining transcode tables."
     },
     {
-      "id": 85,
+      "id": 83,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Class SymbolRange",
@@ -695,7 +679,7 @@
       "text": "Represents a contiguous range of Unicode symbols. Name Returns Description ------------------------------------------------------------ ---------------- ------------------------------------------------------------------------------------------------------------------------------------------- SymbolRange(fromSymbol, from = 0, to = 9, inputBase = '0') SymbolRange Creates a new SymbolRange object. from number The starting value of the range. to number The ending value of the range. base number The offset from the starting value to the code point of fromSymbol. inputBase number The starting code point of the range. overlay object or null The other SymbolRange object or a transcoding table. get(i) string Returns the symbol. If index a number, it is assumed to be an index in the range. If it is a character, it is assumed to be a code point. transcode(text, options) string Returns the transcoded text. overlay is consulted first, allowing symbol overrides and disjoint ranges. Overlays can be chained or be simple tables like {a: '1', b: '2'}. get(i) returns a symbol. If i is a number, it's treated as a range index; if a character, as a code point. transcode(text, options) is used to transcode the text: text — the text to be transcoded. options — an object with the following properties: missing — if specified it will be a character to be used in place of characters in the text that are not transcoded. Otherwise, a character is left as is. It consults the transcoding table using get() for every character in the text."
     },
     {
-      "id": 86,
+      "id": 84,
       "page": "Package:-alphanumeric",
       "title": "alphanumeric/arrows.js",
       "heading": "Function transcode()",
@@ -703,7 +687,7 @@
       "text": "transcode(text, options) is similar to the transcode() function in the alphanumeric/unicode-letters.js module: text — the text to be transcoded. tables — an object defining the transcoding tables: If it is a function, it is called for every character and can return a new value or a falsy value to indicate that the character cannot be transcoded. If it is an object with the transcode() method, it is used to transcode the text. If it is an array, it is assumed be an array of transcoding tables. They will be tried in order. options — an object with the following properties: missing — if specified it will be a character to be used in place of characters in the text that are not transcoded. Otherwise, a character is left as is."
     },
     {
-      "id": 87,
+      "id": 85,
       "page": "Package:-ansi",
       "title": "ansi/index.js AKA ansi",
       "heading": "ansi/index.js AKA ansi",
@@ -711,7 +695,7 @@
       "text": "The ansi package provides ANSI codes for terminal output, helpers, and an SGR state machine (colors and text styles). See the Wikipedia article for a full reference. The most important module for users is ansi/sgr-state.js described below."
     },
     {
-      "id": 88,
+      "id": 86,
       "page": "Package:-ansi",
       "title": "ansi/index.js AKA ansi",
       "heading": "ansi/index.js AKA ansi",
@@ -719,7 +703,7 @@
       "text": "The main user-facing module: ansi/index.js. Re-exports ansi/csi.js and ansi/sgr.js, plus a few additional constants: Name Description ---------------- --------------------------------------------------- CURSORSAVE Save the current cursor position. CURSORRESTORE Restore the previously saved cursor position. CURSORGOUP1 Move the cursor up one line. CURSORDELETE Delete the character under the cursor. ESC The escape character. Used to form other sequences."
     },
     {
-      "id": 89,
+      "id": 87,
       "page": "Package:-ansi",
       "title": "ansi/index.js AKA ansi",
       "heading": "ansi/csi.js",
@@ -727,7 +711,7 @@
       "text": "ansi/csi.js provides CSI sequences (including SGR from ansi/sgr.js). See CSI for details. Cursor-related: Name Description -------------------- ------------------------------------------------------ CURSORUP1 Move the cursor up one line. CURSORDOWN1 Move the cursor down one line. CURSORFORWARD1 Move the cursor forward one character. CURSORRIGHT1 Alias of CURSORFORWARD1. CURSORBACK1 Move the cursor backward one character. CURSORLEFT1 Alias of CURSORBACK1. CURSORNEXTLINE1 Move the cursor to the beginning of the next line. CURSORPREVLINE1 Move the cursor to the beginning of the previous line. CURSORCOLUMN1 Move the cursor to the specified column. CURSORHOME Move the cursor to the beginning of the screen. CURSORSAVEPOS Save the current cursor position. CURSORRESTOREPOS Restore the previously saved cursor position. CURSORNORMAL Show the cursor. CURSORINVISIBLE Hide the cursor. Some codes look similar to those in ansi/index.js but use different escape sequences. Clearing: Name Description ------------------ ----------------------------------------------------- CLEARSCREEN Clear the screen. CLEARSCREENALL Clear the screen and scrollback buffer. CLEAREOS Clear from the cursor to the end of the screen. CLEARBOS Clear from the beginning of the screen to the cursor. CLEARLINE Clear from the current line. CLEAREOL Clear from the cursor to the end of the line. CLEARBOL Clear from the beginning of the line to the cursor. Screen: Name Description ---------------- -------------------------------------- SCREENSAVE Save the current screen. SCREENRESTORE Restore the previously saved screen. SCREENALTON Enable the alternative screen buffer. SCREENALTOFF Disable the alternative screen buffer. Again, some codes overlap with ansi/index.js but use different sequences."
     },
     {
-      "id": 90,
+      "id": 88,
       "page": "Package:-ansi",
       "title": "ansi/index.js AKA ansi",
       "heading": "ansi/sgr.js",
@@ -735,7 +719,7 @@
       "text": "ansi/sgr.js provides SGR sequences with all supporting constants and functions. See SGR for details. Key constants: // Standard colors const Colors = { BLACK: 0, RED: 1, GREEN: 2, YELLOW: 3, BLUE: 4, MAGENTA: 5, CYAN: 6, WHITE: 7, DEFAULT: 9 }; // Supported SGR commands const Commands = { RESETALL: '0', BOLD: '1', DIM: '2', ITALIC: '3', UNDERLINE: '4', BLINK: '5', RAPIDBLINK: '6', INVERSE: '7', HIDDEN: '8', STRIKETHROUGH: '9', DEFAULTFONT: '10', RESETFONT: '10', FONTGOTHIC: '20', RESETBOLD: '22', RESETDIM: '22', RESETITALIC: '23', RESETUNDERLINE: '24', RESETBLINK: '25', RESETRAPIDBLINK: '25', RESETINVERSE: '27', RESETHIDDEN: '28', RESETSTRIKETHROUGH: '29', CURLYUNDERLINE: '4:3', RESETCURLYUNDERLINE: '24', DOUBLEUNDERLINE: '21', RESETDOUBLEUNDERLINE: '24', EXTENDEDCOLOR: '38', BGEXTENDEDCOLOR: '48', DEFAULTCOLOR: '39', BGDEFAULTCOLOR: '49', RESETCOLOR: '39', RESETBGCOLOR: '49', OVERLINE: '53', RESETOVERLINE: '55', DECORATIONCOLOR: '58', DECORATIONDEFAULTCOLOR: '59', RESETDECORATIONCOLOR: '59' }; Key helper functions: Function Return Description ----------------------- --------------------- -------------------------------------------------------------------- reset(command) string or undefined Returns the reset command for the given command. setCommands(commands) string Returns a well-formed SGR sequence from the given array of commands. colorNumber(color) number Returns the number of the given color. reset() takes a code (string or number) or a command name from Commands and returns the corresponding reset command, or undefined if not found. setCommands() takes an array of commands or a string and returns a well-formed SGR sequence. An empty string or array produces RESETALL. colorNumber() takes a color name or number and returns a sanitized color number suitable for forming color commands."
     },
     {
-      "id": 91,
+      "id": 89,
       "page": "Package:-ansi",
       "title": "ansi/index.js AKA ansi",
       "heading": "ansi/sgr-state.js",
@@ -743,7 +727,7 @@
       "text": "ansi/sgr-state.js is the most important user-facing module — it defines the SGR state machine."
     },
     {
-      "id": 92,
+      "id": 90,
       "page": "Package:-ansi",
       "title": "ansi/index.js AKA ansi",
       "heading": "State",
@@ -751,7 +735,7 @@
       "text": "The state is defined as the following structure: const RESETSTATE = { bold: null, dim: null, italic: null, underline: null, blink: null, inverse: null, hidden: null, strikethrough: null, overline: null, foreground: null, background: null, decoration: null, font: null }; Property names correspond to command names in Commands above. Each property can be: null — reset (corresponds to a RESETXXX command, e.g., RESETBOLD). undefined — unknown / not set. a string — set to the given command value (e.g., Commands.BOLD). Some properties accept multiple commands: underline can be UNDERLINE, DOUBLEUNDERLINE, or CURLYUNDERLINE. Color properties (foreground, background, decoration) can be a command string for standard colors, or an array of commands for extended colors (3 elements for 256-color, 5 for true color). Note: bold and dim share the same reset command but are treated as independent states by most terminals. The toolkit keeps them separate; however, resetting one resets both. RESETSTATE has all properties set to null (fully reset). An empty {} means \"unknown state\". {bold: '1'} means bold is on, other properties unchanged. Functions: Function Return Description ---------------------------------------------- ------ ------------------------------------------------------------------------------------------------------------------------------------ toState(state) state Sanitizes a state. extractState(string, initState) state Extracts a state from the given string and adds it to the initial state. combineStates(...states) state Combines multiple states into one in the given order. commandsToState(commands) state Takes an array of commands and returns a state. addCommandsToState(state, commands) state Takes an array of commands and adds them to the state. stateToCommands(state) array Takes a state and returns an array of commands. stateTransition(prevState, nextState) array Takes two states and returns an array of commands corresponding to the transition from the previous state to the next state. stateReverseTransition(prevState, nextState) array Takes two states and returns an array of commands corresponding to the reverse transition from the next state to the previous state. stringifyCommands(commands) string Takes an array of commands and returns a string representation of them as an SGR sequence. optimize(string, initState = {}) string Takes an SGR sequence and an initial state and returns an optimized version of it. toState() sanitizes its input: null → RESETSTATE; objects with getState() are called; strings are passed through extractState(); everything else returns {}. extractState() parses SGR sequences from a string and merges them into the initial state. Non-SGR text is ignored. stateTransition() produces the minimal commands to go from one state to another. stateReverseTransition() produces the reverse — used for cleanup sequences. It is not an exact inverse because it must handle undefined properties. optimize() replaces all SGR sequences in a string with minimal equivalents, preserving other text."
     },
     {
-      "id": 93,
+      "id": 91,
       "page": "Package:-ansi",
       "title": "ansi/index.js AKA ansi",
       "heading": "ansi/sgr-constants.js",
@@ -759,7 +743,7 @@
       "text": "ansi/sgr-constants.js exports commonly used SGR commands as pre-built escape sequence strings. Provided commands: Common SGR commands: BOLD, DIM, ITALIC, UNDERLINE, BLINK, RAPIDBLINK, INVERSE, HIDDEN, STRIKETHROUGH, OVERLINE. Reset commands: Reset all: RESETALL, RESET (an alias of RESETALL). Individual resets (prefixed with RESET): RESETBOLD, RESETDIM, RESETITALIC, RESETUNDERLINE, RESETBLINK, RESETRAPIDBLINK, RESETINVERSE, RESETHIDDEN, RESETSTRIKETHROUGH, RESETOVERLINE. Reset colors and fonts: RESETCOLOR, RESETBGCOLOR, RESETFONT. Color commands: Foreground color names: BLACK, RED, GREEN, YELLOW, BLUE, MAGENTA, CYAN, WHITE. Bright foreground color names prefixed with BRIGHT: BRIGHTBLACK, BRIGHTRED, BRIGHTGREEN, BRIGHTYELLOW, BRIGHTBLUE, BRIGHTMAGENTA, BRIGHTCYAN, BRIGHTWHITE. Background color names prefixed with BG: BGBLACK, BGRED, BGGREEN, BGYELLOW, BGBLUE, BGMAGENTA, BGCYAN, BGWHITE. Bright background color names prefixed with BGBRIGHT: BGBRIGHTBLACK, BGBRIGHTRED, BGBRIGHTGREEN, BGBRIGHTYELLOW, BGBRIGHTBLUE, BGBRIGHTMAGENTA, BGBRIGHTCYAN, BGBRIGHTWHITE. Explicit foreground color names prefixed with FG: FGBLACK, FGRED, FGGREEN, FGYELLOW, FGBLUE, FGMAGENTA, FGCYAN, FGWHITE. Explicit bright foreground color names prefixed with FGBRIGHT: FGBRIGHTBLACK, FGBRIGHTRED, FGBRIGHTGREEN, FGBRIGHTYELLOW, FGBRIGHTBLUE, FGBRIGHTMAGENTA, FGBRIGHTCYAN, FGBRIGHTWHITE. Gray aliases: GRAY and GREY as aliases of BRIGHTBLACK, BGGRAY and BGGREY as aliases of BGBRIGHTBLACK, FGGRAY and FGGREY as aliases of FGBRIGHTBLACK."
     },
     {
-      "id": 94,
+      "id": 92,
       "page": "Package:-ansi",
       "title": "ansi/index.js AKA ansi",
       "heading": "Exports",
@@ -767,7 +751,7 @@
       "text": "There is no default export."
     },
     {
-      "id": 95,
+      "id": 93,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "charts/bars/plain.js",
@@ -775,7 +759,7 @@
       "text": "The charts package provides bar and column charts. Charts are classified by: Orientation: Bar charts: horizontal rectangles. Column charts: vertical rectangles. Comparative drawing: Stacked: all values are stacked on top of each other. Grouped: all values are grouped together in a cluster. Drawing elements: Plain: each series is drawn with characters. Frac: each series is drawn as a rectangle with fractional width or height. - Uses drawRealWidthBlock() or drawRealHeightBlock() function of Module: draw-block-frac. Block: each series is drawn as a rectangle. - Uses drawBlock() function of Module: draw-block. Block-frac: each series is drawn as a rectangle with fractional width or height to provide visual gaps between series. Charts are drawn using numeric data and a theme. Data is a 2D array of non-negative numbers. Each series is an array of non-negative numbers, null (no data), or objects with: value — a non-negative number. All other values will be replaced with 0. The rest of properties are optional: label — a string that labels the value. colorState — a state object. See Package: ansi for details. state — a state object. symbol — a character that will be used to draw the rectangle. Single-element series can be used directly: [1, 2] instead of [[1], [2]]. Data objects with only value can be replaced by the value itself. Not all charts use all properties. For example, column charts ignore label; block-based charts ignore symbol. colorState and state are combined together to form the final state object in this order. All bar charts can be found in bars/. All column charts can be found in columns/. All charts export a drawing function: drawChart(values, width, options). values and width are required. width is the chart width (or height for column charts) in characters. The options argument is an object with the following properties: theme — a chart theme object. It is described below. maxValue — maximum value. If omitted, calculated from data. If -1, series are scaled to fit width. gap — an optional gap between series in characters. If not specified, the gap is 0. groupGap — an optional gap between groups in characters. If not specified, the gap is 1. This property is used only for grouped charts. initState — an optional initial state object. reverse — an optional flag that reverses the order of the series. This flag is used to draw charts in an alternative order: from right to left or top to bottom. Bar charts always produce strings. Strings produced with {reverse: true} are meant to be aligned to the right. This can be done with Box.make(strings, {align: 'right'}). rectSize — an optional height of a bar (width of a column) in characters. Defaults to 1. blockTheme — an optional block theme object. See block themes for details. This property is used only for block-based charts. Additionally: t, l, r and b flags are used to draw (if set) the top, left, right and bottom borders. drawEmptyBorder — an optional flag that draws an empty border. This property is used only for block-frac-based charts. See Module: draw-block-frac for details. drawItem() — an optional function that draws an item. This property is used only by bars/plain.js charts. It overlays the label property over an item. truncate — an optional flag that truncates the label if it is too long. useEllipsis — an optional flag that uses ellipsis if the label is too long. Example: import drawChart from 'console-toolkit/charts/bars/plain.js'; console.log('Stacked bars:'); const chart = drawChart( [ [2, 1, 2], [5, 1, 4], [1, 1], [3, 1, 3] ], 50 ); for (const line of chart) console.log(line); All chart modules export drawChart() function by name and as the default export."
     },
     {
-      "id": 96,
+      "id": 94,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "charts/bars/plain.js",
@@ -783,7 +767,7 @@
       "text": "The charts/bars/plain.js module draws a chart with stacked bars. The module exports two functions used to draw individual items: defaultDrawItem() and drawItemLabel(). The former is used as the default for the drawItem option. The latter is used when we want to overlay a label over an item. See how to use it in the example below. defaultDrawItem() uses the 7/8th block symbol if no symbol is inherited from a data item or its themes. It creates a nice separation line between series. drawItemLabel() uses the label property to draw the label. It converts colors to background colors to create its effect."
     },
     {
-      "id": 97,
+      "id": 95,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "Example",
@@ -791,7 +775,7 @@
       "text": "import {drawChart, drawItemLabel} from 'console-toolkit/charts/bars/plain.js'; import style from 'console-toolkit/style.js'; import Box from 'console-toolkit/box.js'; const data = [ [2, 1, 2], [5, 1, 4], [1, 1], [3, 1, 3] ]; console.log('Stacked bars: {}'); const chart1 = drawChart(data, 50); for (const line of chart1) console.log(line); console.log('\\nStacked bars: {maxValue: -1}'); const chart2 = drawChart(data, 50, {maxValue: -1}); for (const line of chart2) console.log(line); const labels = ['zero', 'one', 'two', 'three', 'four', 'five']; const dataWithLabels = data.map(series => series.map(datum => ({value: datum, label: labels[datum]}))); console.log('\\nStacked bars with labels:'); const chart3 = drawChart(dataWithLabels, 50, {drawItem: drawItemLabel, initState: style.black}); for (const line of chart3) console.log(line); console.log('\\nStacked bars with labels and reversed:'); const chart4 = drawChart(dataWithLabels, 50, {drawItem: drawItemLabel, initState: style.black, reverse: true}); const box = Box.make(chart4, {align: 'right'}); for (const line of box.box) console.log(line); It produces the following output: Stacked bars"
     },
     {
-      "id": 98,
+      "id": 96,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "charts/bars/plain-grouped.js",
@@ -799,7 +783,7 @@
       "text": "The charts/bars/plain-grouped.js module draws a chart with grouped bars. See charts/bars/plain.js for details."
     },
     {
-      "id": 99,
+      "id": 97,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "Example",
@@ -807,7 +791,7 @@
       "text": "import drawChart from 'console-toolkit/charts/bars/plain-grouped.js'; import Box from 'console-toolkit/box.js'; const data = [ [2.1, 1.9, 2.2], [1.1, 1.2] ]; console.log('Grouped bars: {}'); const chart1 = drawChart(data, 50); for (const line of chart1) console.log(line); console.log('\\nGrouped bars: {reverse: true}'); const chart2 = drawChart(data, 50, {reverse: true}); const box = Box.make(chart2, {align: 'right'}); for (const line of box.box) console.log(line); It produces the following output: Grouped bars"
     },
     {
-      "id": 100,
+      "id": 98,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "charts/bars/frac-grouped.js",
@@ -815,7 +799,7 @@
       "text": "The charts/bars/frac-grouped.js module draws a chart with grouped fractional bars. The width of each bar is accurate up to 1/8th of a character. This chart ignores the symbol and label properties because it uses special symbols to represent bars. Currently it doesn't support reverse option."
     },
     {
-      "id": 101,
+      "id": 99,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "Example",
@@ -823,7 +807,7 @@
       "text": "import drawChart from 'console-toolkit/charts/bars/frac-grouped.js'; const data = [ [2.1, 1.9, 2.2], [1.1, 1.2] ]; console.log('Grouped bars: {maxValue: 10}'); const chart1 = drawChart(data, 50, {maxValue: 10}); for (const line of chart1) console.log(line); It produces the following output: Grouped bars"
     },
     {
-      "id": 102,
+      "id": 100,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "charts/bars/block.js",
@@ -831,7 +815,7 @@
       "text": "The charts/bars/block.js module draws a chart with block-based bars. Each bar has a frame and a body (solid full blocks). The frame uses fractional blocks. To avoid visual gaps between bars, certain frame sides are omitted by default. Use the t, l, r, b flags to control which sides are drawn. This chart ignores the symbol and label properties because it uses special symbols to represent bars. These symbols can be specified in the blockTheme option. See Module: draw-block."
     },
     {
-      "id": 103,
+      "id": 101,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "Example",
@@ -839,7 +823,7 @@
       "text": "import drawChart from 'console-toolkit/charts/bars/block.js'; import Box from 'console-toolkit/box.js'; const data = [ [2, 1, 2], [5, 1, 4], [1, 1], [3, 1, 3] ]; console.log('Stacked bars (no bottom border):'); const chart1 = drawChart(data, 50, {b: false}); for (const line of chart1) console.log(line); console.log('\\nStacked bars (no top border): {maxValue: -1, t: false}'); const chart2 = drawChart(data, 50, {maxValue: -1, t: false}); for (const line of chart2) console.log(line); console.log('\\nStacked bars (no bottom border): {reverse: true, b: false}'); const chart3 = drawChart(data, 50, {b: false, reverse: true}); const box = Box.make(chart3, {align: 'right'}); for (const line of box.box) console.log(line); It produces the following output: Stacked bars"
     },
     {
-      "id": 104,
+      "id": 102,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "charts/bars/block-grouped.js",
@@ -847,7 +831,7 @@
       "text": "The charts/bars/block-grouped.js module draws a chart with grouped block-based bars. See charts/bars/block.js for details."
     },
     {
-      "id": 105,
+      "id": 103,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "Example",
@@ -855,7 +839,7 @@
       "text": "import drawChart from 'console-toolkit/charts/bars/block-grouped.js'; import Box from 'console-toolkit/box.js'; const data = [ [2.1, 1.9, 2.2], [1.1, 1.2] ]; console.log('Grouped bars: {t: false}'); const chart1 = drawChart(data, 50, {t: false}); for (const line of chart1) console.log(line); console.log('Grouped bars: {t: false, reverse: true}'); const chart2 = drawChart(data, 50, {t: false, reverse: true}); const box = Box.make(chart2, {align: 'right'}); for (const line of box.box) console.log(line); It produces the following output: Grouped bars"
     },
     {
-      "id": 106,
+      "id": 104,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "charts/bars/block-frac.js",
@@ -863,7 +847,7 @@
       "text": "The charts/bars/block-frac.js module draws a chart with block-based fractional bars. This chart can use a fractional height for bars specified by the rectSize option. See charts/bars/block.js for details."
     },
     {
-      "id": 107,
+      "id": 105,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "Example",
@@ -871,7 +855,7 @@
       "text": "import drawChart from 'console-toolkit/charts/bars/block-frac.js'; import Box from 'console-toolkit/box.js'; const data = [ [2, 1, 2], [5, 1, 4], [1, 1], [3, 1, 3] ]; console.log('Stacked bars: {rectSize: 0.75}'); const chart1 = drawChart(data, 50, {rectSize: 0.75}); for (const line of chart1) console.log(line); console.log('\\nStacked bars: {rectSize: 0.5, maxValue: -1}'); const chart2 = drawChart(data, 50, {maxValue: -1, rectSize: 0.5}); for (const line of chart2) console.log(line); console.log('\\nStacked bars: {rectSize: 0.875,reverse: true}'); const chart3 = drawChart(data, 50, {rectSize: 0.875, reverse: true}); const box = Box.make(chart3, {align: 'right'}); for (const line of box.box) console.log(line); It produces the following output: Stacked bars"
     },
     {
-      "id": 108,
+      "id": 106,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "charts/bars/block-frac-grouped.js",
@@ -879,7 +863,7 @@
       "text": "The charts/bars/block-frac-grouped.js module draws a chart with grouped block-based fractional bars. See charts/bars/block-frac.js for details."
     },
     {
-      "id": 109,
+      "id": 107,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "Example",
@@ -887,7 +871,7 @@
       "text": "import drawChart from 'console-toolkit/charts/bars/block-frac-grouped.js'; import Box from 'console-toolkit/box.js'; const data = [ [2.1, 1.9, 2.2], [1.1, 1.2] ]; console.log('Grouped bars: {rectSize: 0.9}'); const chart1 = drawChart(data, 50, {rectSize: 0.9}); for (const line of chart1) console.log(line); console.log('Grouped bars: {rectSize: 0.1, reverse: true}'); const chart2 = drawChart(data, 50, {rectSize: 0.1, reverse: true}); const box = Box.make(chart2, {align: 'right'}); for (const line of box.box) console.log(line); It produces the following output: Grouped bars"
     },
     {
-      "id": 110,
+      "id": 108,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "charts/columns/plain.js",
@@ -895,7 +879,7 @@
       "text": "The charts/columns/plain.js module draws a chart with stacked columns."
     },
     {
-      "id": 111,
+      "id": 109,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "Example",
@@ -903,7 +887,7 @@
       "text": "import drawChart from 'console-toolkit/charts/columns/plain.js'; const data = [ [2, 1, 2], [5, 1, 4], [1, 1], [3, 1, 3] ]; console.log('Stacked columns: {}'); const chart1 = drawChart(data, 8); for (const line of chart1) console.log(line); console.log('\\nStacked columns: {maxValue: -1}'); const chart2 = drawChart(data, 8, {maxValue: -1}); for (const line of chart2) console.log(line); console.log('\\nStacked columns: {reverse: true}'); const chart3 = drawChart(data, 8, {reverse: true}); for (const line of chart3) console.log(line); It produces the following output: Stacked columns"
     },
     {
-      "id": 112,
+      "id": 110,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "charts/columns/plain-grouped.js",
@@ -911,7 +895,7 @@
       "text": "The charts/columns/plain-grouped.js module draws a chart with grouped columns. See charts/columns/plain.js for details."
     },
     {
-      "id": 113,
+      "id": 111,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "Example",
@@ -919,7 +903,7 @@
       "text": "import drawChart from 'console-toolkit/charts/columns/plain-grouped.js'; const data = [ [2.1, 1.9, 2.2], [1.1, 1.2] ]; console.log('Grouped columns: {}'); const chart1 = drawChart(data, 8); for (const line of chart1) console.log(line); console.log('\\nGrouped columns: {reverse: true}'); const chart2 = drawChart(data, 8, {reverse: true}); for (const line of chart2) console.log(line); It produces the following output: Grouped columns"
     },
     {
-      "id": 114,
+      "id": 112,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "charts/columns/frac-grouped.js",
@@ -927,7 +911,7 @@
       "text": "The charts/columns/frac-grouped.js module draws a chart with grouped fractional columns. The width of each column is accurate up to 1/8th of a character. See its sister module charts/bars/frac-grouped.js for details."
     },
     {
-      "id": 115,
+      "id": 113,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "Example",
@@ -935,7 +919,7 @@
       "text": "import drawChart from 'console-toolkit/charts/columns/frac-grouped.js'; const data = [ [2.1, 1.9, 2.2], [1.1, 1.2] ]; console.log('Grouped columns: {maxValue: 5}'); const chart1 = drawChart(data, 8, {maxValue: 5}); for (const line of chart1) console.log(line); It produces the following output: Grouped bars"
     },
     {
-      "id": 116,
+      "id": 114,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "charts/columns/block.js",
@@ -943,7 +927,7 @@
       "text": "The charts/columns/block.js module draws a chart with block-based columns. See its sister module charts/bars/block.js for details."
     },
     {
-      "id": 117,
+      "id": 115,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "Example",
@@ -951,7 +935,7 @@
       "text": "import drawChart from 'console-toolkit/charts/columns/block.js'; const data = [ [2, 1, 2], [5, 1, 4], [1, 1], [3, 1, 3] ]; console.log('Stacked columns (no right border):'); const chart1 = drawChart(data, 8, {r: false}); for (const line of chart1) console.log(line); console.log('\\nStacked columns (no left border): {maxValue: -1, l: false}'); const chart2 = drawChart(data, 8, {maxValue: -1, l: false}); for (const line of chart2) console.log(line); console.log('\\nStacked columns (no right border): {reverse: true, r: false}'); const chart3 = drawChart(data, 8, {r: false, reverse: true}); for (const line of chart3) console.log(line); It produces the following output: Stacked columns"
     },
     {
-      "id": 118,
+      "id": 116,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "charts/columns/block-grouped.js",
@@ -959,7 +943,7 @@
       "text": "The charts/columns/block-grouped.js module draws a chart with grouped block-based columns. See charts/columns/block.js for details."
     },
     {
-      "id": 119,
+      "id": 117,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "Example",
@@ -967,7 +951,7 @@
       "text": "import drawChart from 'console-toolkit/charts/columns/block-grouped.js'; const data = [ [2.1, 1.9, 2.2], [1.1, 1.2] ]; console.log('Grouped columns: {r: false}'); const chart1 = drawChart(data, 8, {r: false}); for (const line of chart1) console.log(line); console.log('\\nGrouped columns: {l: false, reverse: true}'); const chart2 = drawChart(data, 8, {l: false, reverse: true}); for (const line of chart2) console.log(line); It produces the following output: Grouped bars"
     },
     {
-      "id": 120,
+      "id": 118,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "charts/columns/block-frac.js",
@@ -975,7 +959,7 @@
       "text": "The charts/columns/block-frac.js module draws a chart with block-based fractional columns. See its sister module charts/bars/block-frac.js for details."
     },
     {
-      "id": 121,
+      "id": 119,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "Example",
@@ -983,7 +967,7 @@
       "text": "import drawChart from 'console-toolkit/charts/columns/block-frac.js'; import Box from 'console-toolkit/box.js'; const data = [ [2, 1, 2], [5, 1, 4], [1, 1], [3, 1, 3] ]; console.log('Stacked columns: {rectSize: 0.75}'); const chart1 = drawChart(data, 8, {rectSize: 0.75}); for (const line of chart1) console.log(line); console.log('\\nStacked columns: {rectSize: 0.5, maxValue: -1}'); const chart2 = drawChart(data, 8, {maxValue: -1, rectSize: 0.5}); for (const line of chart2) console.log(line); console.log('\\nStacked columns: {rectSize: 0.875,reverse: true}'); const chart3 = drawChart(data, 8, {rectSize: 0.875, reverse: true}); const box = Box.make(chart3, {align: 'right'}); for (const line of box.box) console.log(line); It produces the following output: Stacked columns"
     },
     {
-      "id": 122,
+      "id": 120,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "charts/columns/block-frac-grouped.js",
@@ -991,7 +975,7 @@
       "text": "The charts/columns/block-frac-grouped.js module draws a chart with grouped block-based fractional columns. See charts/columns/block-frac.js for details."
     },
     {
-      "id": 123,
+      "id": 121,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "Example",
@@ -999,7 +983,7 @@
       "text": "import drawChart from 'console-toolkit/charts/columns/block-frac-grouped.js'; import Box from 'console-toolkit/box.js'; const data = [ [2.1, 1.9, 2.2], [1.1, 1.2] ]; console.log('Grouped columns: {rectSize: 0.9}'); const chart1 = drawChart(data, 8, {rectSize: 0.9}); for (const line of chart1) console.log(line); console.log('\\nGrouped columns: {rectSize: 0.1, reverse: true}'); const chart2 = drawChart(data, 8, {rectSize: 0.1, reverse: true}); const box = Box.make(chart2, {align: 'right'}); for (const line of box.box) console.log(line); It produces the following output: Grouped columns"
     },
     {
-      "id": 124,
+      "id": 122,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "charts/themes/default.js",
@@ -1007,7 +991,7 @@
       "text": "The charts/themes/default.js module contains the default chart theme. It will be used if no other theme is specified. A theme is an array of objects mixed into data objects. Each typically defines colorState, state, and/or symbol. Objects are selected in order. The empty property of the theme array defines how empty chart areas are filled. Bar charts produce strings and don't use empty parts; column charts use Box instances and do. The default theme uses the following colors in this order: Bright versions of colors as colorState: cyan, magenta, blue, yellow, green, red. Dark versions of the same colors in the same order. The default empty property defined as follows: symbol — a space character (' '). state — a \"reset all\" state object. The default theme is the foundation: its elements are applied first, then a custom theme, then custom data."
     },
     {
-      "id": 125,
+      "id": 123,
       "page": "Package:-charts",
       "title": "charts/bars/plain.js",
       "heading": "Example",
@@ -1015,7 +999,7 @@
       "text": "import drawChart from 'console-toolkit/charts/bars/plain.js'; import style from 'console-toolkit/style.js'; import {shades} from 'console-toolkit/symbols.js'; const data = [ [2, 1, 2], [5, 1, 4], [1, 1], [3, 1, 3] ]; console.log('Custom theme: ASCII'); const customTheme1 = [...'#=o'].map(symbol => ({state: style.reset.all, symbol})); const chart1 = drawChart(data, 50, {theme: customTheme1}); for (const line of chart1) console.log(line); console.log('\\nCustom theme: shades'); const customTheme2 = shades.toReversed().map(symbol => ({state: style.reset.all.bright.yellow, symbol})); const chart2 = drawChart(data, 50, {theme: customTheme2}); for (const line of chart2) console.log(line); console.log('\\nCustom theme: rainbow'); const customTheme3 = [ {colorState: style.hex(0xee82ee)}, // violet {colorState: style.hex(0x4b0082)}, // indigo {colorState: style.hex(0x0000ff)}, // blue {colorState: style.hex(0x008000)}, // green {colorState: style.hex(0xffff00)}, // yellow {colorState: style.hex(0xffa500)}, // orange {colorState: style.hex(0xff0000)} // red ]; const chart3 = drawChart(data, 50, {theme: customTheme3}); for (const line of chart3) console.log(line); It produces the following output: Custom theme"
     },
     {
-      "id": 126,
+      "id": 124,
       "page": "Package:-output",
       "title": "output/show.js",
       "heading": "output/show.js",
@@ -1023,7 +1007,7 @@
       "text": "The output package provides helpers for outputting text to the console."
     },
     {
-      "id": 127,
+      "id": 125,
       "page": "Package:-output",
       "title": "output/show.js",
       "heading": "output/show.js",
@@ -1031,7 +1015,7 @@
       "text": "output/show.js provides simple helpers for console output."
     },
     {
-      "id": 128,
+      "id": 126,
       "page": "Package:-output",
       "title": "output/show.js",
       "heading": "Function log()",
@@ -1039,7 +1023,7 @@
       "text": "log() is a wrapper around console.log(). log(text, options) outputs text to the console: text — any value convertible to a Box. options — an object with the following properties: endOfLineCommand — a string, which is appended at the end of the line but before the new line. Defaults to \\x1B[m (RESETALL). colorDepth — the number of colors to use. Defaults to 24. If colorDepth is less than 4 (16 colors), all CSI sequences will be removed from the output."
     },
     {
-      "id": 129,
+      "id": 127,
       "page": "Package:-output",
       "title": "output/show.js",
       "heading": "Function out()",
@@ -1047,7 +1031,7 @@
       "text": "out(text, options) is similar to log() but can write to any Writable stream via an additional option: stream — the Writable stream to output to. Defaults to process.stdout."
     },
     {
-      "id": 130,
+      "id": 128,
       "page": "Package:-output",
       "title": "output/show.js",
       "heading": "Class Out",
@@ -1055,7 +1039,7 @@
       "text": "Out wraps out() into a reusable class bound to a stream. Members: Name Return type Description --------------------- ----------- ------------------------------------------------------- constructor(stream) Out Creates a new Out object with the specified stream. stream Writable The Writable stream to output to. colorDepth number The number of colors to use. out(text, options) this Outputs text to the stream. For TTY streams colorDepth is initialized using stream.getColorDepth(). For other streams it is assumed to be 1. out() works like the stand-alone function but uses this.stream and falls back to this.colorDepth."
     },
     {
-      "id": 131,
+      "id": 129,
       "page": "Package:-output",
       "title": "output/show.js",
       "heading": "Function debug()",
@@ -1063,7 +1047,7 @@
       "text": "debug(string) prints non-printable characters in hexadecimal format via console.log(). Useful for debugging escape sequences."
     },
     {
-      "id": 132,
+      "id": 130,
       "page": "Package:-output",
       "title": "output/show.js",
       "heading": "Exports",
@@ -1071,7 +1055,7 @@
       "text": "All functions and classes are exported by name. There is no default export."
     },
     {
-      "id": 133,
+      "id": 131,
       "page": "Package:-output",
       "title": "output/show.js",
       "heading": "output/writer.js",
@@ -1079,7 +1063,7 @@
       "text": "output/writer.js provides Writer — a full-featured class for writing text to any Writable stream, wrapping both TTY and plain streams. For non-TTY streams (e.g., files), CSI escape sequences are removed automatically. Use forceColorDepth to preserve colors and styles."
     },
     {
-      "id": 134,
+      "id": 132,
       "page": "Package:-output",
       "title": "output/show.js",
       "heading": "Class Writer",
@@ -1087,7 +1071,7 @@
       "text": "Members: Name Return type Description ------------------------------------------------------- --------------------- ---------------------------------------------------------------------- constructor(stream = process.stdout, forceColorDepth) Writer Creates a new Writer object with the specified stream. stream Writable The Writable stream to output to. forceColorDepth number or undefined The number of colors to use. isTTY boolean Whether the stream is a TTY stream. rows number or undefined The number of rows in the terminal. columns number or undefined The number of columns in the terminal. size object The size of the terminal as {columns, rows}. getColorDepth(...args) number The number of colors to use. hasColors(count, ...args) boolean Whether the stream has a required number of colors. async clearLine(dir) this Clears the current line according to dir. async clearScreenDown() this Clears the screen down from the current cursor position. async cursorTo(x, y) this Moves the cursor to the specified position using absolute coordinates. async moveCursor(dx, dy) this Moves the cursor to the specified position using relative coordinates. async writeString(s) this Writes s to the stream respecting TTY and colors. async write(text, options) this Writes text to the stream. forceColorDepth is used to override the number of colors. If forceColorDepth is defined, SGR sequences (responsible for colors and styles) are used even for non-TTY streams. For non-TTY streams rows, columns, the result of getColorDepth() and properties of size are undefined. forceColorDepth overrides the result of getColorDepth(). For TTY streams, practically all accessors and methods delegate to the corresponding TTY stream methods: Name TTY method ------------------- --------------------------------------------------------------------------------------- isTTY isTTY rows rows columns columns size getWindowSize() getColorDepth() getColorDepth() hasColors() hasColors() clearLine() clearLine() clearScreenDown() clearScreenDown() cursorTo() cursorTo() moveCursor() moveCursor() See the Node.js TTY documentation for argument details and return values, including the resize event. clearLine(dir) interprets dir as a direction: 0 — clear the entire line. 1 — clear from the cursor to the end of the line. -1 — clear from the beginning of the line to the cursor. writeString() allows all CSI commands for TTY streams. If forceColorDepth is set, SGR sequences are preserved but other CSI sequences are removed. Otherwise, all CSI sequences are removed. write(text, options) outputs a text container (strings, Box, or Panel — see Concepts). It can stream lines normally or draw them in place, advancing rows. text — any value convertible to strings. options — an object with the following properties: sameColumn — This argument is used only for TTY streams. If true, the text is written in the same column as the previous line. If false, the text is streamed as is. If 'save', it is treated as true but the internal mechanism is different. See below for more details. noLastNewLine — if true, the last line is not ended with a new line character. beforeLine — the text to output before each line. Defaults to ''. afterLine — the text to output after each line. Defaults to ''. When using sameColumn on TTY streams, precede write() with cursorTo() or moveCursor(). With true, each line is written then the cursor moves to column start + one row down. With 'save', CURSORSAVEPOS/CURSORRESTOREPOS + CURSORDOWN1 are used instead. The 'save' option handles accidental line wrapping but conflicts with code that already uses cursor save/restore (terminals don't support a stack). Use true in that case."
     },
     {
-      "id": 135,
+      "id": 133,
       "page": "Package:-output",
       "title": "output/show.js",
       "heading": "Exports",
@@ -1095,7 +1079,7 @@
       "text": "The Writer class is exported by name and as the default export."
     },
     {
-      "id": 136,
+      "id": 134,
       "page": "Package:-output",
       "title": "output/show.js",
       "heading": "output/updater.js",
@@ -1103,7 +1087,7 @@
       "text": "output/updater.js provides Updater — a class for updating console text in place."
     },
     {
-      "id": 137,
+      "id": 135,
       "page": "Package:-output",
       "title": "output/show.js",
       "heading": "Class Updater",
@@ -1111,7 +1095,7 @@
       "text": "Updater is the main mechanism for creating CLI UI with updatable text sections. Works with both TTY and non-TTY streams. Name Return type Description ----------------------------------------------------------- ------------------ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- constructor(updater, options = {}, writer = new Writer()) this Creates a new Updater object. updater object or function The source of updated frames. writer Writer The Writer instance to use. prologue string The text to output at the beginning. epilogue string The text to output at the end. beforeFrame string The text to output before each frame. afterFrame string The text to output after each frame. beforeLine string The text to output before each line. afterLine string The text to output after each line. noLastNewLine boolean If true, the last line is not ended with a new line character. isDone boolean true if the updater is done. isRefreshing boolean true if the updater is periodically refreshing by timer. startRefreshing(ms = 100) this Starts refreshing the updater by timer. stopRefreshing() this Stops refreshing the updater by timer. reset() this Resets the updater to the initial state. getFrame(state, ...args) string Gets the next frame hinting the updater state. Calls the target's nextFrame() if implemented (preferred for spinners — advances + reads), falling back to getFrame(). async writeFrame(state, ...args) undefined Writes the current frame hinting the updater state. Frames are written in call order. async done() undefined Finishes updating: stops refreshing, waits for the frame being written, and writes the epilogue. async update(state = 'active', ...args) this Updates the terminal with the current frame. async final(...args) this Writes the final update and calls done(). updater can be either a function or an object. If it is an object, it must implement the following: state — The state setter. The current updater state is assigned to it. nextFrame(...args) — Preferred for spinners and progress bars: advances internal state by one step and returns the new frame. Used by Updater when present. getFrame(...args) — Read-only fallback used when nextFrame() isn't implemented. Called once per frame; should return the current frame without mutating state. If both methods are present, Updater calls nextFrame(). SpinnerBase (and its subclasses) implements both — pass a Spinner or spin\\...\\ directly. If updater is a function, it is called as updater(state, ...args). Both forms should return strings or a value convertible to strings. state can be one of the following string values: the empty string ('') — no updates are started. 'active' — updates are started. 'paused' — updates are paused. 'finished' — updates are finished. The updater can use this state to customize its frames. For non-TTY streams, typically only 'finished' is used — no periodic updates occur. constructor()'s options can have the following properties: prologue — the text to output before the first frame. Typically it is sequence of CSI commands to prepare the terminal for updates. Defaults to RESETALL. Examples: hide the cursor, clear the screen. epilogue — the text to output after the last frame. Typically it is sequence of CSI commands. Defaults to RESETALL. Examples: show the cursor, clear the screen. beforeFrame — the text to output before each frame. Defaults to ''. Examples: clear the screen from the cursor before drawing a new frame. afterFrame — the text to output after each frame. Defaults to ''. Examples: clear the screen from the cursor after drawing a new frame. beforeLine — the text to output before each line. Defaults to ''. Examples: reset or set styles. afterLine — the text to output after each line. Defaults to ''. Examples: clear the line from the cursor after drawing a new line. noLastNewLine — if true, the last line of a frame is not ended with a new line character. Defaults to false. isRefreshing, startRefreshing() and stopRefreshing() are rarely used in non-TTY streams. Internally they are based on the setInterval function. Note: the first frame will be requested in ms milliseconds. If you want to update immediately, call update() before starting refreshing. A frame waits for the one before it to finish writing, so frames never interleave, and a timer tick that arrives while a frame is still being written is skipped. When a frame has fewer lines than the one before it, the leftover lines below it are cleared. If isDone is true, update() and stopRefreshing() are no-ops, and done() and final() return the promise of the first done() call, which resolves when the epilogue is written. If writer.isTTY is false, update() and startRefreshing() are no-ops. Typical usage of the class: import {Updater} from 'console-toolkit/output/updater.js'; const frameSource = state => 'state: ' + state; const updater = new Updater(frameSource); if (updater.writer.isTTY) { updater.update(); // draw the initial frame now updater.startRefreshing(); } else { updater.final(); // just draw the last frame } To track async operations (e.g., file downloads), call update() on progress events (TTY) and final() on completion. Both pass variadic ...args to the frame source. For a more elaborate example, see scripts/memory.js. Sample output to a file: Memory usage by this process (Press Ctrl+C to exit) Legend: RSS - resident set size, green - goes down, red - goes up ┌───────────────┰────────────┬───────┐ │ Memory usage ┃ Bytes │ Abbr │ ┝━━━━━━━━━━━━━━━╋━━━━━━━━━━━━┿━━━━━━━┥ │ RSS ┃ 48,758,784 │ 48.8M │ │ Heap total ┃ 7,524,352 │ 7.5M │ │ Heap used ┃ 5,105,440 │ 5.1M │ │ External ┃ 1,627,818 │ 1.6M │ │ Array buffers ┃ 10,515 │ 10.5k │ └───────────────┸────────────┴───────┘ Heap - 5.1M of 7.5M: ▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇"
     },
     {
-      "id": 138,
+      "id": 136,
       "page": "Package:-output",
       "title": "output/show.js",
       "heading": "Exports",
@@ -1119,7 +1103,7 @@
       "text": "The Updater class is exported by name and as the default export."
     },
     {
-      "id": 139,
+      "id": 137,
       "page": "Package:-plot",
       "title": "plot/index.js AKA plot",
       "heading": "plot/index.js AKA plot",
@@ -1127,7 +1111,7 @@
       "text": "The plot package implements a bitmap canvas: a 2D array of on/off bits. It contrasts with the vector-based turtle package."
     },
     {
-      "id": 140,
+      "id": 138,
       "page": "Package:-plot",
       "title": "plot/index.js AKA plot",
       "heading": "plot/index.js AKA plot",
@@ -1135,7 +1119,7 @@
       "text": "The main entry point: plot/index.js. Re-exports and augments: Exports the Bitmap class from plot/bitmap.js by name and as the default export. Augments Bitmap with line() method from plot/draw-line.js. Augments Bitmap with rect() method from plot/draw-rect.js. Augments Bitmap with toQuads() method from plot/to-quads.js. Augments Bitmap with toStrings() method. Exports drawLine(), drawRect(), and toQuads() functions. If you don't need the whole package, you can import individual files. import Bitmap from 'console-toolkit/plot/bitmap.js'; // extract from https://github.com/uhop/console-toolkit/blob/main/tests/test-plot.js const bmp = new Bitmap(27, 14) .rect(2, 1, 24, 12) .rect(4, 2, 22, 11, 0) .rect(6, 3, 20, 10) .rect(8, 4, 18, 9, 0) .rect(10, 5, 16, 8) .rect(12, 6, 14, 7, 0); for (const line of bmp.toQuads().box) console.log(line); It produces: ▄▄▄▄▄▄▄▄▄▄▄▖ █ ▄▄▄▄▄▄▄▖▐▌ █ █ ▄▄▄▖▐▌▐▌ █ █ █ ▐▌▐▌▐▌ █ █ ▀▀▀▘▐▌▐▌ █ ▀▀▀▀▀▀▀▘▐▌ ▀▀▀▀▀▀▀▀▀▀▀▘"
     },
     {
-      "id": 141,
+      "id": 139,
       "page": "Package:-plot",
       "title": "plot/index.js AKA plot",
       "heading": "plot/bitmap.js",
@@ -1143,7 +1127,7 @@
       "text": "plot/bitmap.js is the core of the plot package. It stores the bitmap as an array of integers, each representing a block (by default 25 bits for a 5×5 block)."
     },
     {
-      "id": 142,
+      "id": 140,
       "page": "Package:-plot",
       "title": "plot/index.js AKA plot",
       "heading": "Class Bitmap",
@@ -1151,7 +1135,7 @@
       "text": "Members: Name Return type Description ------------------------------------------------------------- ----------- ------------------------------------------------------------------ constructor(width, height, blockWidth = 5, blockHeight = 5) Bitmap Creates a new Bitmap instance (all bits are off). width number The width of the bitmap. height number The height of the bitmap. blockWidth number The width of each block in the bitmap. blockHeight number The height of each block in the bitmap. getBit(x, y) number Gets the bit at the specified position as a truthy/falsy value. setBit(x, y, value = 1) this Sets the bit at the specified position. See value details below. set(x, y, value) this An alias for setBit(x, y, value). clear(value) this Sets all bits to the specified value. toBox(one = fullBlock, zero = ' ') Box Returns a bitmap as a box. blockWidth blockHeight must be less than 32 (JavaScript bitwise operator limit). Both default to 5. setBit() supports the following values: 0 — sets the bit to off. > 0 — sets the bit to on. < 0 — inverts the bit. clear(value) supports zero and non-zero values to set all bits to off and on respectively. toBox() returns a Box with one (default: █) for on bits and zero (default: space) for off bits. Note: a character is roughly 2:1 (height:width), not square. Consider using plot/to-quads.js for 4 pixels per character."
     },
     {
-      "id": 143,
+      "id": 141,
       "page": "Package:-plot",
       "title": "plot/index.js AKA plot",
       "heading": "Exports",
@@ -1159,7 +1143,7 @@
       "text": "The Bitmap class is exported by name and as the default export."
     },
     {
-      "id": 144,
+      "id": 142,
       "page": "Package:-plot",
       "title": "plot/index.js AKA plot",
       "heading": "plot/draw-line.js",
@@ -1167,7 +1151,7 @@
       "text": "plot/draw-line.js draws lines on a bitmap."
     },
     {
-      "id": 145,
+      "id": 143,
       "page": "Package:-plot",
       "title": "plot/index.js AKA plot",
       "heading": "Function drawLine()",
@@ -1175,7 +1159,7 @@
       "text": "drawLine(bmp, x0, y0, x1, y1, value = 1) draws a line from (x0, y0) to (x1, y1) using Bresenham's algorithm. See setBit() above for value semantics."
     },
     {
-      "id": 146,
+      "id": 144,
       "page": "Package:-plot",
       "title": "plot/index.js AKA plot",
       "heading": "Exports",
@@ -1183,7 +1167,7 @@
       "text": "The drawLine() function is exported by name and as the default export."
     },
     {
-      "id": 147,
+      "id": 145,
       "page": "Package:-plot",
       "title": "plot/index.js AKA plot",
       "heading": "plot/draw-rect.js",
@@ -1191,7 +1175,7 @@
       "text": "plot/draw-rect.js draws rectangles on a bitmap."
     },
     {
-      "id": 148,
+      "id": 146,
       "page": "Package:-plot",
       "title": "plot/index.js AKA plot",
       "heading": "Function drawRect()",
@@ -1199,7 +1183,7 @@
       "text": "drawRect(bmp, x0, y0, x1, y1, value = 1) draws a rectangle from (x0, y0) to (x1, y1). See setBit() above for value semantics."
     },
     {
-      "id": 149,
+      "id": 147,
       "page": "Package:-plot",
       "title": "plot/index.js AKA plot",
       "heading": "Exports",
@@ -1207,7 +1191,7 @@
       "text": "The drawRect() function is exported by name and as the default export."
     },
     {
-      "id": 150,
+      "id": 148,
       "page": "Package:-plot",
       "title": "plot/index.js AKA plot",
       "heading": "plot/to-quads.js",
@@ -1215,7 +1199,7 @@
       "text": "plot/to-quads.js converts a bitmap to a Box using Unicode quadrant symbols."
     },
     {
-      "id": 151,
+      "id": 149,
       "page": "Package:-plot",
       "title": "plot/index.js AKA plot",
       "heading": "Function toQuads()",
@@ -1223,7 +1207,7 @@
       "text": "toQuads(bmp) packs four pixels per character using quadrant symbols, halving both dimensions. See the example above."
     },
     {
-      "id": 152,
+      "id": 150,
       "page": "Package:-plot",
       "title": "plot/index.js AKA plot",
       "heading": "Exports",
@@ -1231,7 +1215,39 @@
       "text": "The toQuads() function is exported by name and as the default export."
     },
     {
+      "id": 151,
+      "page": "Package:-progress-bar",
+      "title": "Function drawProgressBar()",
+      "heading": "Function drawProgressBar()",
+      "anchor": "",
+      "text": "The progress-bar package draws one-line progress bars in several skins, with separate colors for the done part and the rest."
+    },
+    {
+      "id": 152,
+      "page": "Package:-progress-bar",
+      "title": "Function drawProgressBar()",
+      "heading": "Function drawProgressBar()",
+      "anchor": "function-drawprogressbar",
+      "text": "drawProgressBar(fraction, width, options) returns a string exactly width cells wide. fraction is the completed part, clamped to the range 0–1; a non-finite value draws an empty bar. A step shows only once it is reached, so the bar is full only at 1. With the default skin, the cell at the boundary uses a 1/8th-step Unicode block, so the bar moves smoothly: import {drawProgressBar} from 'console-toolkit/progress-bar'; drawProgressBar(0, 10); // '░░░░░░░░░░' drawProgressBar(0.55, 10); // '█████▌░░░░' drawProgressBar(1, 10); // '██████████' options is an object with the following optional properties: skin — the glyphs to draw with. Default: blocks. See Skins. fillStyle — a style for the done part: any object with a text() method, such as a Style from style. Default: no styling. trackStyle — a style for the rest of the bar. If it sets a background color, the background also shows behind the partial cell at the boundary. Default: no styling."
+    },
+    {
       "id": 153,
+      "page": "Package:-progress-bar",
+      "title": "Function drawProgressBar()",
+      "heading": "Colors",
+      "anchor": "colors",
+      "text": "Give the done part and the rest different colors with fillStyle and trackStyle: import style from 'console-toolkit/style.js'; import {drawProgressBar} from 'console-toolkit/progress-bar'; import {colorLine} from 'console-toolkit/progress-bar/skins.js'; drawProgressBar(0.42, 30, {fillStyle: style.green, trackStyle: style.white}); drawProgressBar(0.42, 30, {skin: colorLine, fillStyle: style.brightWhite, trackStyle: style.gray}); To show a finished bar differently, pick the style from your own state, for example fillStyle: done ? style.green : style.cyan."
+    },
+    {
+      "id": 154,
+      "page": "Package:-progress-bar",
+      "title": "Function drawProgressBar()",
+      "heading": "Skins",
+      "anchor": "skins",
+      "text": "The console-toolkit/progress-bar/skins.js module exports ready-made skins. The samples show 55% at a width of 10 or 12; · stands for a space. Skin Sample Notes ----------- -------------- -------------------------------------------------------------------------- blocks █████▌░░░░ The default. 1/8th-cell steps over a light shade. solid █████▌···· A blank track; give trackStyle a background color. capped ▕█████▌····▏ Thin end caps. shades █████▒···· Shade steps (░▒▓) over a blank track. halves █████▌░░░░ Half-cell steps. line ━━━━━╸──── A heavy line over a thin one, with half-cell steps. colorLine ━━━━━╸━━━━ One heavy line; the two parts differ only by fillStyle and trackStyle. dots ⣿⣿⣿⣿⣿⡇⣀⣀⣀⣀ Braille dots with 1/8th-cell steps. ascii [====>·····] ASCII with a head. hash [#####-----] ASCII hashes over dashes. A skin is a plain object, so you can make your own or change a preset: import {drawProgressBar} from 'console-toolkit/progress-bar'; import {blocks} from 'console-toolkit/progress-bar/skins.js'; drawProgressBar(0.5, 10, {skin: {...blocks, track: '·'}}); // '█████·····' drawProgressBar(0.5, 10, {skin: {fill: '', track: ' ', left: '(', right: ')'}}); // '( )' A skin has the following properties. Every glyph must be one cell wide. fill — the glyph for a filled cell. partials — glyphs for a partly filled cell, from least to most filled. Each one adds a step per cell. Optional. track — the glyph for an unfilled cell. trackStart — the glyph for the first unfilled cell after a whole number of filled cells. Optional. head — the glyph for the last filled cell of an unfinished bar without a partial cell. Optional. left, right — end caps, counted in the width. They are dropped when they don't fit. Optional. To redraw a bar in place while work progresses, return it from an Updater frame."
+    },
+    {
+      "id": 155,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "spinner/index.js",
@@ -1239,7 +1255,7 @@
       "text": "The spinner package provides updatable text components, including spinners."
     },
     {
-      "id": 154,
+      "id": 156,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "spinner/index.js",
@@ -1247,7 +1263,7 @@
       "text": "The main entry point: spinner/index.js. Exports: Spinner class of spinner/spinner.js module exported by name. spin() function of spinner/spin.js module exported by name and as the default export. import {spin, Spinner} from 'console-toolkit/spinner';"
     },
     {
-      "id": 155,
+      "id": 157,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "spinner/spinner.js",
@@ -1255,7 +1271,7 @@
       "text": "spinner/spinner.js provides SpinnerBase (foundation for updatable texts) and Spinner (instantiated with a spinner definition)."
     },
     {
-      "id": 156,
+      "id": 158,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "Class SpinnerBase",
@@ -1263,7 +1279,7 @@
       "text": "Members: Name Return type Description ------------------------ ------------- ------------------------------------------------------------------------------------------------------------- constructor(isStarted) SpinnerBase Creates a new SpinnerBase instance. isStarted boolean Returns true if the spinner is started. isActive boolean Returns true if the spinner is active. isFinished boolean Returns true if the spinner is finished. state string Gets/sets the state of the spinner. reset() — Resets the spinner. nextFrameIndex(length) number Gets the next frame index from 0 to length - 1. tick() this Advances internal state by one step (state-aware). Read-only after — call getFrame() to read the new frame. getFrame() string Returns the frame string at the current index. Read-only — does not mutate. nextFrame() string Convenience: calls tick() then getFrame(). Equivalent to the pre-1.3 getFrame() advance-and-return. state can be one of the following string values: the empty string ('') — the spinner is not started. 'active' — the spinner is active. 'paused' — the spinner is paused. 'finished' — the spinner is finished. reset() resets the spinner to its initial state. nextFrameIndex(length) cycles through frame indices. tick() advances frame state per spinner state (no-op while paused). getFrame() reads the current frame without mutating. nextFrame() is the convenience combo for the common render-tick use case. Migration from < 1.3.0: getFrame() used to advance and return in one call. It now only reads. Replace direct render-loop calls of getFrame() with nextFrame() to preserve the old advance-on-call animation. Updater was updated internally and prefers nextFrame() automatically when targets implement it. SpinnerBase provides getFrame() as a stub returning a static string — override in subclasses. SpinnerBase implements the same interface as an updater object in output/updater.js."
     },
     {
-      "id": 157,
+      "id": 159,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "Class Spinner",
@@ -1271,7 +1287,7 @@
       "text": "Members: Name Return type Description ------------------------------------------- ----------- --------------------------------- constructor(spinnerDefinition, isStarted) Spinner Creates a new Spinner instance. Spinner extends SpinnerBase and overrides tick() (state-aware advance across frames / notStarted / finished arrays) and getFrame() (reads the current frame from the array matching the current state). spinnerDefinition is an object with the following properties: frames — an array of frames. Each frame is a strings value or anything coercible to strings. See Concepts: strings. notStarted — an array of frames used when the spinner is not started. Defaults to [' ']. finished — an array of frames used when the spinner is finished. Defaults to ['✓']. This class is used to create spinners defined in spinner/spinners.js (see below)."
     },
     {
-      "id": 158,
+      "id": 160,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "Exports",
@@ -1279,7 +1295,7 @@
       "text": "SpinnerBase is exported by name. Spinner is exported by name and as the default export."
     },
     {
-      "id": 159,
+      "id": 161,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "spinner/spin.js",
@@ -1287,7 +1303,7 @@
       "text": "spinner/spin.js provides spin() — a tagged template literal that creates an updatable string. Returns a SpinnerBase-based object. import {spin, Spinner} from 'console-toolkit/spinner'; import {bouncingBall} from 'console-toolkit/spinner/spinners.js'; import {Updater} from 'console-toolkit/output/updater.js'; const spinner = spinSpinner: [${new Spinner()}], ${new Spinner(bouncingBall)}, state: ${state => state}; const updater = new Updater(spinner); if (updater.writer.isTTY) { updater.update(); // draw the initial frame now updater.startRefreshing(); } else { updater.final(); // just draw the last frame } // Example - Spinner: [⠸], ( ● ), state: active The following arguments are supported: a function — it will be called fn(state) and should return a string. a SpinnerBase object — its parent's state is propagated and tick() advances per render frame; getFrame() is called to read the current string. an array of strings — its elements will be used sequentially. a string — it will be used as is."
     },
     {
-      "id": 160,
+      "id": 162,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "Exports",
@@ -1295,7 +1311,7 @@
       "text": "spin() is exported as the default export."
     },
     {
-      "id": 161,
+      "id": 163,
       "page": "Package:-spinner",
       "title": "spinner/index.js",
       "heading": "spinner/spinners.js",
@@ -1303,7 +1319,7 @@
       "text": "spinner/spinners.js exports a collection of spinner definitions. See the file for details."
     },
     {
-      "id": 162,
+      "id": 164,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "strings.js",
@@ -1311,7 +1327,7 @@
       "text": "The strings.js package provides helpers for working with strings — the simplest text container: an array of strings. See Concepts for background. const strings = ['one', 'two', 'three']; for (const line of strings) console.log(line); Important note: Some Unicode symbols (East Asian characters, certain emoji) are double-wide. strings can optionally use emoji-regex and get-east-asian-width to detect them. Without these packages, all symbols are assumed to be single-wide. Both are loaded dynamically if available. You can install either or both. Warning: character width detection is not 100% reliable and depends on the font. Use with caution. Note on Bun: getLength() function uses Bun.stringWidth() automatically."
     },
     {
-      "id": 163,
+      "id": 165,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "strings.js",
@@ -1319,7 +1335,7 @@
       "text": "The main module of the strings package. It depends on the sub-modules described below. import {getLength, toStrings} from 'console-toolkit/strings.js'; Exports: Name Return Description --------------------------------------------------- -------- ----------------------------------------------------------- matchCsiNoGroups RegExp Matches CSI sequences with no groups. matchCsiNoSgrNoGroups RegExp Matches CSI sequences excluding SGR commands and no groups. getLength(string, matcher = matchCsiNoGroups) number Returns the length of the string. getMaxLength(strings, matcher = matchCsiNoGroups) number Returns the maximum length of the strings. clip(string, width, options = {}) string Returns the clipped string. clipStrings(strings, width, options = {}) strings Returns the clipped strings. toStrings(arg) strings Creates a string array from various sources. options is an optional object with the following optional properties: includeLastCommand — if true, the last (invisible) command is included in the clipping. Defaults to false. matcher — a regular expression used to match the string. Defaults to matchCsiNoGroups. getLength() calculates the visible length of a string, excluding invisible SGR commands and accounting for multi-code-unit Unicode characters. A return value of 5 means the string occupies exactly 5 screen columns. getMaxLength() returns the maximum length across all strings. clip() clips a string to the given display width, handling SGR commands and multi-code-unit characters. Example: const s = style.bold.text('X') + 'Y'; // '\\x1B[1mX\\x1B[mY' const a = clip(s, 1); // '\\x1B[1mX' const b = clip(s, 1, {includeLastCommand: true}); // '\\x1B[1mX\\x1B[m' clipStrings() clips strings by applying clip() to each of them. toStrings(arg) converts its argument to a string array: A function — calls it with no arguments and reapplies toStrings() to its result. A function could return a function, but toStrings() restricts the recursion to 10 invocations. A number, boolean, bigint, or symbol — returns [String(arg)]. A string is split by newlines and returned as an array of strings. An array is copied (shallow) and returned as is. An object with a function property toStrings() is called and its result is returned. Other non-null objects are converted via String(arg) and reprocessed. null, undefined, and anything else returns an empty array. strings can express almost all text rectangles: ['', ''] — 2 by 0 rectangle ['z'] — 1 by 1 rectangle [] — 0 by 0 rectangle strings cannot express 0 by N rectangles."
     },
     {
-      "id": 164,
+      "id": 166,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "Exports",
@@ -1327,7 +1343,7 @@
       "text": "All objects described above are exported. There is no default export."
     },
     {
-      "id": 165,
+      "id": 167,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "strings/parse.js",
@@ -1335,7 +1351,7 @@
       "text": "Exports a generator function for parsing strings. import parse from 'console-toolkit/strings/parse.js'; Exports: Name Return Description -------------------------------------- --------- ----------------------------------------------------------- matchCsiNoGroups RegExp Matches CSI sequences with no groups. matchCsiNoSgrNoGroups RegExp Matches CSI sequences excluding SGR commands and no groups. parse(s, matcher = matchCsiNoGroups) generator Parses the string. parse() uses matcher and yields triplets: {string, start, match}: string is the string that preceded the match. start is the start index of string from the beginning of s. match is the result of matcher on the s. matchCsiNoGroups and matchCsiNoSgrNoGroups have no groups. match[0] is the whole matched escape sequence. If certain details are needed, define your own matcher. Example: import parse from 'console-toolkit/strings/parse.js'; import {extractState} from 'console-toolkit/ansi/sgr-state.js'; // ... for (const {string, start, match} of parse(input)) { console.log('From:', start, ' string:', string); const state = extractState(match[0]); console.log('State:', state); }"
     },
     {
-      "id": 166,
+      "id": 168,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "Exports",
@@ -1343,7 +1359,7 @@
       "text": "All objects described above are exported. parse() is the default export."
     },
     {
-      "id": 167,
+      "id": 169,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "strings/split.js",
@@ -1351,7 +1367,7 @@
       "text": "Exports functions to split strings into graphemes and calculate display width, optionally detecting double-wide characters (see note above). import {split, size} from 'console-toolkit/strings/split.js'; Exports: Name Return Description ----------------------------- -------------------- --------------------------------- split(string, options = {}) {graphemes, width} Splits the string into graphemes. size(string, options = {}) number Calculates the string width. options is an optional object with the following optional properties: ignoreControlSymbols — if true, control symbols are ignored. Defaults to false. ambiguousAsWide — if true, ambiguous characters are treated as double wide. Defaults to false. This option is used only with the optional get-east-asian-width module. See get-east-asian-width for more details. size() returns the string width. This function is used to implement getLength() of strings.js: const getLength = (s, matcher) => { let counter = 0; for (const {string} of parse(s, matcher)) { counter += size(string); } return counter; }; split() returns an object with the following properties: graphemes — an array of graphemes, each with: symbol — the symbol as a string. width — display width (1 or 2; 2 only when optional packages are installed). width — total display width of the string (same as size()). This function is used to implement clip() of strings/clip.js and create Panel of Module: panel."
     },
     {
-      "id": 168,
+      "id": 170,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "Exports",
@@ -1359,7 +1375,7 @@
       "text": "All objects described above are exported. split() is the default export."
     },
     {
-      "id": 169,
+      "id": 171,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "strings/clip.js",
@@ -1367,7 +1383,7 @@
       "text": "Clips a string to a given display width. import clip from 'console-toolkit/strings/clip.js'; Export: Name Return Description ----------------------------------- ------ --------------------------- clip(string, width, options = {}) string Returns the clipped string. See clip() in strings.js above for details."
     },
     {
-      "id": 170,
+      "id": 172,
       "page": "Package:-strings",
       "title": "strings.js",
       "heading": "Exports",
@@ -1375,7 +1391,7 @@
       "text": "clip() is exported by name and as the default export."
     },
     {
-      "id": 171,
+      "id": 173,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "table/index.js",
@@ -1383,7 +1399,7 @@
       "text": "The table package draws tables with theme support, cell alignment, merged cells, and more."
     },
     {
-      "id": 172,
+      "id": 174,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "table/index.js",
@@ -1391,7 +1407,7 @@
       "text": "The main user-facing module: table/index.js. Re-exports: draw — draws table borders. Re-exported from table/draw-borders.js. Table — the table class. Re-exported from table/table.js. The default export is the Table.make() function that helps to define a table."
     },
     {
-      "id": 173,
+      "id": 175,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "table/draw-borders.js",
@@ -1399,7 +1415,7 @@
       "text": "table/draw-borders.js generates table borders as a Box. Used internally by the table package."
     },
     {
-      "id": 174,
+      "id": 176,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "Function draw()",
@@ -1407,7 +1423,7 @@
       "text": "draw() draws table borders using a line theme, axis definitions, and skip lists (for merged cells). Returns a Box. draw(theme, hAxis, vAxis, options) has the following arguments: theme — the table theme. See line themes for details. hAxis — the horizontal axis represented as an array of cells and borders. vAxis — the vertical axis represented as an array of cells and borders. options — the table options: skip — an array of rectangles to skip borders. Defaults to an empty array ([]). - Rectangles are defined as {x, y, width, height} in terms of axes' indices. width and height are exclusive. symbol — the character used to fill the interior of cells. Defaults to a space (' '). An axis is an array where even indices (0, 2, ...) are borders (sub-theme values, typically 1 or 2; 0 means no line) and odd indices (1, 3, ...) are cell sizes in characters. Example — drawing frames with different styles (no cells): import drawTable from 'console-toolkit/table/draw-borders.js'; import lineTheme from 'console-toolkit/themes/lines/unicode.js'; const box1 = drawTable(lineTheme, [1, 0, 1], [1, 0, 1]); const box2 = drawTable(lineTheme, [2, 0, 2], [2, 0, 2]); const box3 = drawTable(lineTheme, [1, 0, 2], [1, 0, 2]); const box4 = drawTable(lineTheme, [2, 0, 1], [2, 0, 1]); const box = box1.padRight(2).addRight(box2).padRight(2).addRight(box3).padRight(2).addRight(box4); for (const line of box.box) console.log(line); It produces the following output: ┌┐ ╔╗ ┌╖ ╔╕ └┘ ╚╝ ╘╝ ╙┘ skip can have rectangles to skip borders in terms of axes' indices: import drawTable from 'console-toolkit/table/draw-borders.js'; import lineTheme from 'console-toolkit/themes/lines/unicode.js'; const box = drawTable(lineTheme, [1, 1, 1, 1, 2, 1, 2], [1, 1, 1, 1, 2, 1, 2], { skip: [ {x: 1, y: 1, width: 3, height: 1}, {x: 1, y: 3, width: 1, height: 3}, {x: 3, y: 3, width: 3, height: 1} ] }); for (const line of box.box) console.log(line); The output is: ┌───╥─╖ │ ║ ║ ├─┬─╨─╢ │ │ ║ │ ╞═╦═╣ │ │ ║ ║ ╘═╧═╩═╝"
     },
     {
-      "id": 175,
+      "id": 177,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "Exports",
@@ -1415,7 +1431,7 @@
       "text": "The module exports draw() by name and as the default export."
     },
     {
-      "id": 176,
+      "id": 178,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "table/table.js",
@@ -1423,7 +1439,7 @@
       "text": "table/table.js provides the Table class."
     },
     {
-      "id": 177,
+      "id": 179,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "Class Table",
@@ -1431,7 +1447,7 @@
       "text": "Table holds table data and produces text containers (strings, Box, or Panel). Members: Name Return type Description --------------------------------------- ----------- ---------------------------------- constructor(data, lineTheme, options) Table Creates a new table. hAxis array The horizontal axis. vAxis array The vertical axis. widths array The widths of the cells. heights array The heights of the cells. cells 2D array The cells of the table. draw(options) Panel Draws the table. toPanel(options) Panel An alias for draw() toBox(options) Box Returns a box containing the table toStrings(options) strings Returns an array of strings Tables are typically created via Table.make(). You can then adjust these properties before drawing: hAxis — the horizontal axis represented as an array of vertical borders. For example, if your table has two columns, then hAxis will be an array of three borders. A value can be 0 (no line), or a line sub-theme value, typically 1 (single line) or 2 (double/thick line). vAxis — the vertical axis represented as an array of horizontal borders similar to hAxis. widths — the widths of the cells for each column in characters not counting the borders and the cell padding. heights — the heights of the cells for each row in characters similar to widths. Changes are reflected when draw() is called. data is a 2D array of values or objects representing cells. The values can be: null — an empty cell An object with the following properties: value — the value of the cell. It can be a text container or any value that can be converted to a string or a text container. width — the width of the cell. Defaults to 1. height — the height of the cell. Defaults to 1. align — the alignment of the cell. Any other value — the value of the cell, which will be converted to a text container (a number, a string, etc). align is a string that encodes the horizontal and vertical alignments of the cell. The first character is the horizontal alignment and the second character is the vertical. The first character can be one of: l, c, r (left, center, right) or d (default). The second character can be one of: t, c, b (top, center, bottom). If the second character is omitted, it assumed to be d (use the default). constructor()'s options argument is an object with the following properties: hAxis — the horizontal axis represented as an array of cells and borders. Defaults to 1. If it is a scalar value, it is repeated for all vertical lines. vAxis — the vertical axis represented as an array of cells and borders. Defaults to 1. If it is a scalar value, it is repeated for all horizontal lines. hAlign — the horizontal alignment of the table represented as an array. Defaults to d. If it is a scalar value, it is repeated for all cells. vAlign — the vertical alignment of the table represented as an array. Defaults to d. If it is a scalar value, it is repeated for all cells. hMin — minimum column widths as an array. Defaults to 0. If scalar, applied to all columns. vMin — minimum row heights as an array. Defaults to 0. If scalar, applied to all rows. cellPadding — the padding of the cells represented as an object: {l, r, t, b}. Defaults to {l: 1, r: 1, t: 0, b: 0}. draw(), toPanel(), toBox(), and toStrings() share the same options: lineState — the style state of the table lines. Defaults to style.dim. Table.make() is the most common way to create a table. It preprocesses data according to options and builds the necessary internal objects. Table.make(data, lineTheme, options, overrides) has the following arguments: data — the table data. See the data argument of the Table constructor. lineTheme — the table line theme. See the lineTheme argument of the Table constructor. options — the table options. It can have the following properties: states — an object, which provides style states for cells: - data — the style state of the data cells. - rowOdd — the style state for data cells in the odd rows. - rowEven — the style state for data cells in the even rows. - columnOdd — the style state for data cells in the odd columns. - columnEven — the style state for data cells in the even columns. - rowFirst — the style state for the first row. - rowLast — the style state for the last row. - columnFirst — the style state for the first column. - columnLast — the style state for the last column. hTheme — the table horizontal theme. See the hTheme argument of the Table constructor. vTheme — the table vertical theme. See the vTheme argument of the Table constructor. borderTop — the theme for the table top border. borderRight — the theme for the table right border. borderBottom — the theme for the table bottom border. borderLeft — the theme for the table left border. columnFirst — the theme for the first column. columnLast — the theme for the last column. rowFirst — the theme for the first row. rowLast — the theme for the last row. vDataSep — the theme for the vertical data separator. hDataSep — the theme for the horizontal data separator. hAlignDefault — the default horizontal alignment. Defaults to l. hLeft — the array of column numbers to be left-aligned. Defaults to []. hCenter — the array of column numbers to be centered. Defaults to []. hRight — the array of column numbers to be right-aligned. Defaults to []. vAlignDefault — the default vertical alignment. Defaults to t. vTop — the array of row numbers to be top-aligned. Defaults to []. vCenter — the array of row numbers to be centered. Defaults to []. vBottom — the array of row numbers to be bottom-aligned. Defaults to []. hMinDefault — the default minimum width of the cells. Defaults to 0. hMin — an object that associates a minimum width with a column number. Defaults to {}. vMinDefault — the default minimum height of the cells. Defaults to 0. vMin — an object that associates a minimum height with a row number. Defaults to {}. overrides — an object, which provides overrides for the options argument of the Table constructor."
     },
     {
-      "id": 178,
+      "id": 180,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "Example",
@@ -1439,7 +1455,7 @@
       "text": "import makeTable from 'console-toolkit/table/index.js'; import lineTheme from 'console-toolkit/themes/lines/unicode-rounded.js'; import {s} from 'console-toolkit/style.js'; const data = [ [null, 'Quarter', 'Number'], [{value: 'Year\\n2024', height: 4, align: 'dc'}, 'I', 31], [null, 'II', 41], [null, 'III', 59], [null, 'IV', 26], [{value: 'Total:', width: 2, align: 'r'}, null, s{{bold}}157] ]; const table = makeTable(data, lineTheme, { hCenter: [1], hRight: [2], columnLast: '2', rowFirst: '2', rowLast: '2', hDataSep: 0, states: { rowFirst: s{{bold}}, rowLast: s{{bright.cyan}} } }); for (const line of table.toStrings()) console.log(line); The output is: ╭──────┬─────────╥────────╮ │ │ Quarter ║ Number │ ╞══════╪═════════╬════════╡ │ │ I ║ 31 │ │ Year │ II ║ 41 │ │ 2024 │ III ║ 59 │ │ │ IV ║ 26 │ ╞══════╧═════════╬════════╡ │ Total: ║ 157 │ ╰────────────────╨────────╯ As an image: Table"
     },
     {
-      "id": 179,
+      "id": 181,
       "page": "Package:-table",
       "title": "table/index.js",
       "heading": "Exports",
@@ -1447,7 +1463,7 @@
       "text": "The module exports Table by name and as the default export."
     },
     {
-      "id": 180,
+      "id": 182,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "Theme definition",
@@ -1455,7 +1471,7 @@
       "text": "The themes package defines symbol collections for drawing lines, blocks, tables, and charts."
     },
     {
-      "id": 181,
+      "id": 183,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "Theme definition",
@@ -1463,7 +1479,7 @@
       "text": "The theme structure is defined as follows: t — the top row of a table consisting of three symbols: the top-left symbol, the top-middle symbol, and the top-right symbol. m — the middle row of a table consisting of three symbols: the middle-left symbol, the middle-middle symbol, and the middle-right symbol. b — the bottom row of a table consisting of three symbols: the bottom-left symbol, the bottom-middle symbol, and the bottom-right symbol. v — the vertical separators consisting of three symbols: the left vertical separator, the internal vertical separator, and the right vertical separator. h — the horizontal separators consisting of three symbols: the top horizontal separator, the internal horizontal separator, and the bottom horizontal separator. w — the width of a symbol. The default value is 1. f — the fill symbol. The default value is a space ( ). It is used to fill the interior of a box by box drawing functions. t, m, b, and v should have the same width (w) for each symbol. h should have three symbols of length 1. A theme object can define multiple sub-themes. Sub-theme 1 typically uses single-line symbols; 2 uses double or bold lines. Sub-themes can be combined (e.g., horizontal 2 with vertical 1). Available sub-themes and valid combinations depend on the theme. Example (from themes/lines/ascii.js): import {populateTheme} from 'console-toolkit/themes/utils.js'; export const theme = {}; const table11 = {t: '+++', m: '+++', b: '+++', v: '|||', h: '---'}, table21 = {t: '+++', m: '+++', b: '+++', v: '|||', h: '==='}; populateTheme(theme, table11, 1, 1); // can draw 1 and 1 together populateTheme(theme, table21, 2, 1); // can draw 2 and 1 together // It will produce the following box: // +-------+ // | | // | | // | | // +-------+ // It will produce the following table: // +---+---+ // | | | // +---+---+ // | | | // +---+---+ // The \"double\" version will use double horizontal lines: // +===+===+ // | | | // +===+===+ // | | | // +===+===+"
     },
     {
-      "id": 182,
+      "id": 184,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "Line themes",
@@ -1471,7 +1487,7 @@
       "text": "All themes export their theme object as the default export. All examples below were generated using scripts/table-theme.js."
     },
     {
-      "id": 183,
+      "id": 185,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "Unicode",
@@ -1479,7 +1495,7 @@
       "text": "Unicode"
     },
     {
-      "id": 184,
+      "id": 186,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/unicode.js",
@@ -1487,7 +1503,7 @@
       "text": "h: 1 - v: 1 h: 2 - v: 1 h: 1 - v: 2 h: 2 - v: 2 ┌────┬────┐ ╓────╥────╖ ╒════╤════╕ ╔════╦════╗ │ lt │ rt │ ║ lt ║ rt ║ │ lt │ rt │ ║ lt ║ rt ║ ├────┼────┤ ╟────╫────╢ ╞════╪════╡ ╠════╬════╣ │ lb │ rb │ ║ lb ║ rb ║ │ lb │ rb │ ║ lb ║ rb ║ └────┴────┘ ╙────╨────╜ ╘════╧════╛ ╚════╩════╝"
     },
     {
-      "id": 185,
+      "id": 187,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/unicode-bold.js",
@@ -1495,7 +1511,7 @@
       "text": "h: 1 - v: 1 h: 2 - v: 1 h: 1 - v: 2 h: 2 - v: 2 ┌────┬────┐ ┎────┰────┒ ┍━━━━┯━━━━┑ ┏━━━━┳━━━━┓ │ lt │ rt │ ┃ lt ┃ rt ┃ │ lt │ rt │ ┃ lt ┃ rt ┃ ├────┼────┤ ┠────╂────┨ ┝━━━━┿━━━━┥ ┣━━━━╋━━━━┫ │ lb │ rb │ ┃ lb ┃ rb ┃ │ lb │ rb │ ┃ lb ┃ rb ┃ └────┴────┘ ┖────┸────┚ ┕━━━━┷━━━━┙ ┗━━━━┻━━━━┛"
     },
     {
-      "id": 186,
+      "id": 188,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/unicode-rounded.js",
@@ -1503,7 +1519,7 @@
       "text": "h: 1 - v: 1 h: 2 - v: 1 h: 1 - v: 2 h: 2 - v: 2 ╭────┬────╮ ╓────╥────╖ ╒════╤════╕ ╔════╦════╗ │ lt │ rt │ ║ lt ║ rt ║ │ lt │ rt │ ║ lt ║ rt ║ ├────┼────┤ ╟────╫────╢ ╞════╪════╡ ╠════╬════╣ │ lb │ rb │ ║ lb ║ rb ║ │ lb │ rb │ ║ lb ║ rb ║ ╰────┴────╯ ╙────╨────╜ ╘════╧════╛ ╚════╩════╝"
     },
     {
-      "id": 187,
+      "id": 189,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "ASCII",
@@ -1511,7 +1527,7 @@
       "text": "ASCII"
     },
     {
-      "id": 188,
+      "id": 190,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/ascii.js",
@@ -1519,7 +1535,7 @@
       "text": "h: 1 - v: 1 h: 1 - v: 2 +----+----+ +====+====+ lt rt lt rt +----+----+ +====+====+ lb rb lb rb +----+----+ +====+====+"
     },
     {
-      "id": 189,
+      "id": 191,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/ascii-compact.js",
@@ -1527,7 +1543,7 @@
       "text": "h: 1 - v: 1 h: 1 - v: 2 ---- ---- ==== ==== lt rt lt rt ---- ---- ==== ==== lb rb lb rb ---- ---- ==== ===="
     },
     {
-      "id": 190,
+      "id": 192,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/ascii-dots.js",
@@ -1535,7 +1551,7 @@
       "text": "h: 1 - v: 1 ........... : lt : rt : .....:..... : lb : rb : :....:....:"
     },
     {
-      "id": 191,
+      "id": 193,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/ascii-girder.js",
@@ -1543,7 +1559,7 @@
       "text": "h: 1 - v: 1 //====[]====\\\\ lt rt ]====[]====[ lb rb \\\\====[]====//"
     },
     {
-      "id": 192,
+      "id": 194,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/ascii-github.js",
@@ -1551,7 +1567,7 @@
       "text": "h: 1 - v: 1 h: 1 - v: 2 ---- ---- ==== ==== lt rt lt rt ---- ---- ==== ==== lb rb lb rb ---- ---- ==== ===="
     },
     {
-      "id": 193,
+      "id": 195,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/ascii-reddit.js",
@@ -1559,7 +1575,7 @@
       "text": "h: 1 - v: 1 h: 1 - v: 2 ----|---- ====|==== lt | rt lt | rt ----|---- ====|==== lb | rb lb | rb ----|---- ====|===="
     },
     {
-      "id": 194,
+      "id": 196,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/lines/ascii-rounded.js",
@@ -1567,7 +1583,7 @@
       "text": "h: 1 - v: 1 h: 1 - v: 2 .----.----. .====.====. lt rt lt rt :----+----: :====+====: lb rb lb rb '----'----' '===='===='"
     },
     {
-      "id": 195,
+      "id": 197,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "Block themes",
@@ -1575,7 +1591,7 @@
       "text": "Block themes are similar to line themes but designed for filled blocks. They typically have a rectangular frame filled with a full block symbol (not shown in examples)."
     },
     {
-      "id": 196,
+      "id": 198,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "Unicode",
@@ -1583,7 +1599,7 @@
       "text": "Unicode"
     },
     {
-      "id": 197,
+      "id": 199,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/blocks/unicode-half.js",
@@ -1591,7 +1607,7 @@
       "text": "h: 1 - v: 1 ▗▄▄▄▄▄▄▄▄▄▖ ▐ lt rt ▌ ▐ ▌ ▐ lb rb ▌ ▝▀▀▀▀▀▀▀▀▀▘"
     },
     {
-      "id": 198,
+      "id": 200,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/blocks/unicode-thin.js",
@@ -1599,7 +1615,7 @@
       "text": "h: 1 - v: 1 ▁▁▁▁▁▁▁▁▁ ▕ lt rt ▏ ▕ ▏ ▕ lb rb ▏ ▔▔▔▔▔▔▔▔▔"
     },
     {
-      "id": 199,
+      "id": 201,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "themes/utils.js",
@@ -1607,7 +1623,7 @@
       "text": "Utilities for building theme objects from definitions."
     },
     {
-      "id": 200,
+      "id": 202,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "Function populateTheme()",
@@ -1615,7 +1631,7 @@
       "text": "populateTheme(lineTheme, tableDefinition, hTheme, vTheme) populates lineTheme with entries for the given hTheme/vTheme combination. hTheme — sub-theme id for the horizontal axis (vertical lines). vTheme — sub-theme id for the vertical axis (horizontal lines). tableDefinition — object with t, m, b, v, h, w, f (see above). See any theme file for examples."
     },
     {
-      "id": 201,
+      "id": 203,
       "page": "Package:-themes",
       "title": "Theme definition",
       "heading": "Exports",
@@ -1623,7 +1639,7 @@
       "text": "populateTheme() is exported by name. The module has no default export."
     },
     {
-      "id": 202,
+      "id": 204,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "turtle/index.js AKA turtle",
@@ -1631,7 +1647,7 @@
       "text": "The turtle package implements Turtle graphics for generating line-based vector images."
     },
     {
-      "id": 203,
+      "id": 205,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "turtle/index.js AKA turtle",
@@ -1639,7 +1655,7 @@
       "text": "The main entry point: turtle/index.js. Re-exports: turtle/turtle.js defines the Turtle class, which is exposed by name and as the default export. turtle/draw-unicode.js defines the draw() function, which is exposed by name. The Turtle class is augmented with toBox() and toStrings() methods based on the draw() function. See below for details."
     },
     {
-      "id": 204,
+      "id": 206,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "turtle/turtle.js",
@@ -1647,7 +1663,7 @@
       "text": "turtle/turtle.js defines the main class."
     },
     {
-      "id": 205,
+      "id": 207,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "Class Turtle",
@@ -1655,7 +1671,7 @@
       "text": "The following static members are used to specify a direction: Name Alias Value ------- ------- ----- RIGHT EAST 0 DOWN SOUTH 1 LEFT WEST 2 UP NORTH 3 These values are used in the Turtle methods. Properties: Name Type Description ----------- ------------------------ --------------------------------------------------------------------------------------- width number The width of the canvas. height number The height of the canvas. direction number The current direction. position {x: number, y: number} The current position. theme number or string The current sub-theme for a line. stack array The stack used by save() and restore(). Stores direction, position and theme. See the definition of a theme with sub-themes in Package: themes. Methods: Name Return Description --------------------------------------- -------- ------------------------------------------------------------------ constructor(width, height, theme = 1) Turtle Creates a new Turtle of given width and height with empty cells. reset() this Resets the position to {x: 0, y: 0}. set(x, y) this Sets the position to {x, y}. setX(x) this Sets the x coordinate of the position. setY(y) this Sets the y coordinate of the position. add(dx, dy) this Adds dx and dy to the position. addX(dx) this Adds dx to the x coordinate of the position. addY(dy) this Adds dy to the y coordinate of the position. setTheme(theme) this Sets the theme. setDirection(direction) this Sets the direction. setUp() this Sets the direction to Turtle.UP. setDown() this Sets the direction to Turtle.DOWN. setLeft() this Sets the direction to Turtle.LEFT. setRight() this Sets the direction to Turtle.RIGHT. left() this Turns left by 90 degrees. right() this Turns right by 90 degrees. save() this Saves the current state in the stack. restore() this Restores the last state from the stack. move(direction, distance) this Moves in the given direction by distance drawing a line. moveUp(distance) this Moves up by distance drawing a line. moveDown(distance) this Moves down by distance drawing a line. moveLeft(distance) this Moves left by distance drawing a line. moveRight(distance) this Moves right by distance drawing a line. forward(distance) this Moves in the current direction by distance drawing a line. backward(distance) this Moves in the opposite direction by distance drawing a line. markHalf(direction) this Draws a half-line in the given direction. markHalfUp() this Draws a half-line up. markHalfDown() this Draws a half-line down. markHalfLeft() this Draws a half-line left. markHalfRight() this Draws a half-line right. markHalfForward() this Draws a half-line in the current direction. markHalfBackward() this Draws a half-line in the opposite direction. Aliases for various programming styles: Name Alias of ----------------- ----------------- home() reset() goto() set() setPos() set() setPosition() set() advance() add() lt() left() rt() right() fd() forward() fwd() forward() bk() backward() bwd() backward() back() backward() setPen() setTheme() setWidth() setTheme() setDir() setDirection() setNorth() setUp() setSouth() setDown() setWest() setLeft() setEast() setRight() moveNorth() moveUp() moveSouth() moveDown() moveWest() moveLeft() moveEast() moveRight() markHalfNorth() markHalfUp() markHalfSouth() markHalfDown() markHalfWest() markHalfLeft() markHalfEast() markHalfRight()"
     },
     {
-      "id": 206,
+      "id": 208,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "Notes on methods",
@@ -1663,7 +1679,7 @@
       "text": "Turtle works on a canvas defined by constructor(). Each cell is either null (empty) or {t, r, b, l} where each property indicates whether a line passes through that wall (top, right, bottom, left). A truthy value is a sub-theme id (usually 1 or 2). constructor() creates an empty canvas and positions the turtle at the origin {x: 0, y: 0}. Instead of penUp()/penDown(), this implementation uses setXXX() (move without drawing) and moveXXX() (move and draw). The distance argument is inclusive and can be positive or negative. markHalfXXX() draws a half-line in the current position in the given direction. For example, the following code: // excerpt from tests/manual/testturtle-1.js: const turtle = new Turtle(5, 1).markHalfDown().forward(2).markHalfUp().forward(2).markHalfDown(), branch = drawLineArt(turtle, lineTheme), panel = new Panel(7, 5) .put(2, 1, branch) .put(4, 0, '2') .put(2, 2, '4') .put(6, 2, '5') .put(0, 3, branch) .put(0, 4, '1') .put(4, 4, '3'); draw(panel); It produces this output: 2 ╭─┴─╮ 4 5 ╭─┴─╮ 1 3"
     },
     {
-      "id": 207,
+      "id": 209,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "Exports",
@@ -1671,7 +1687,7 @@
       "text": "The Turtle class is exposed by name and as the default export."
     },
     {
-      "id": 208,
+      "id": 210,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "turtle/draw-line-art.js",
@@ -1679,7 +1695,7 @@
       "text": "turtle/draw-line-art.js renders a turtle drawing using a line theme."
     },
     {
-      "id": 209,
+      "id": 211,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "Function draw()",
@@ -1687,7 +1703,7 @@
       "text": "draw(turtle, lineTheme, {ignore = ' '}) renders the turtle drawing using a line theme. Empty cells and impossible configurations are drawn as ignore. Returns a Box the same size as the turtle's canvas."
     },
     {
-      "id": 210,
+      "id": 212,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "Exports",
@@ -1695,7 +1711,7 @@
       "text": "The draw() function is exposed by name and as the default export."
     },
     {
-      "id": 211,
+      "id": 213,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "turtle/draw-unicode.js",
@@ -1703,7 +1719,7 @@
       "text": "turtle/draw-unicode.js renders a turtle drawing using Unicode line characters. Unlike turtle/draw-line-art.js, it doesn't support line themes but can render \"impossible\" configurations for table drawings."
     },
     {
-      "id": 212,
+      "id": 214,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "Function draw()",
@@ -1711,7 +1727,7 @@
       "text": "draw(turtle, {ignore = ' ', useArcs = false}) renders using Unicode line characters. Theme 1 uses thin lines; 2 uses thick lines. Empty cells are rendered as ignore. If useArcs is truthy, 90° sharp angles are replaced with arcs (thin lines only). Returns a Box the same size as the turtle's canvas."
     },
     {
-      "id": 213,
+      "id": 215,
       "page": "Package:-turtle",
       "title": "turtle/index.js AKA turtle",
       "heading": "Exports",
@@ -1719,7 +1735,7 @@
       "text": "The draw() function is exposed by name and as the default export."
     },
     {
-      "id": 214,
+      "id": 216,
       "page": "Release-notes",
       "title": "Release notes",
       "heading": "Release notes",
@@ -1727,7 +1743,7 @@
       "text": "Release notes"
     },
     {
-      "id": 215,
+      "id": 217,
       "page": "Release-notes",
       "title": "Release notes",
       "heading": "1.4.0 — 2026-06-19",
@@ -1735,7 +1751,7 @@
       "text": "Charts: zero-value data points keep their slot. charts/columns/block-frac and its frac-grouped variant dropped 0 values instead of drawing a zero-height column, collapsing the chart so its width equalled the count of non-zero values — the remaining columns shifted left and merged. A 0 now occupies its column slot as an empty/zero-height column, matching columns/plain and columns/block and restoring the documented 0-vs-null distinction (null = no data, 0 = a real zero). bars/ were unaffected. New visual tests: tests/manual/test-chart-columns-zero-bins.js and tests/manual/test-chart-bars-zero-bins.js. ChartTheme no longer requires value. ChartTheme was typed ChartDatum[], but ChartDatum.value is required — so a value-less theme entry carrying only styling (colorState/symbol/state) was a type error and checkJs consumers had to cast theme to any. A theme never supplies value (it always comes from the data), so ChartTheme is now Partial []. Subpath exports trimmed to folder names. The file-shape subpath exports ./box, ./panel, ./strings, ./style were removed from package.json#exports. Import those modules via the ./ wildcard with the .js extension instead — import Box from 'console-toolkit/box.js'. The folder entries (./ansi, ./plot, ./spinner, ./table, ./turtle) are unchanged. This aligns the export map with the runtime-portability convention (no per-file transforming entries). Docs, type tests, and the wiki were updated to the .js form. s/c template configurators chain. makeBq was refactored to the bqSpawn polymorphic-tag shape with a verifyStrings sniff and a recursive configurator, so s({initState})({setState}) now recurses through configurator calls instead of dead-ending after the first reconfiguration. Tooling & conventions. Every src/.js now carries a // @ts-self-types=\"./ .d.ts\" directive so IDE hover defers to the .d.ts sidecars. LICENSE switched to the verbatim SPDX BSD-3-Clause text (GitHub now detects the license correctly). package.json gained llms/llmsFull fields. AGENTS.md adopted the no-narrating-comments rule (synced to the rules mirrors). Dev deps refreshed."
     },
     {
-      "id": 216,
+      "id": 218,
       "page": "Release-notes",
       "title": "Release notes",
       "heading": "1.3.0 — 2026-05-04",
@@ -1743,7 +1759,7 @@
       "text": "Spinner API split. SpinnerBase.getFrame() previously advanced the frame index and returned the new frame in one call — making it impossible to peek at the current frame or render the same frame twice. Split into three: tick() advances state, getFrame() reads the current frame without mutating, and nextFrame() is the convenience combo (tick() + getFrame()) for the common render-tick path. Migration: if you were calling spinner.getFrame() in a render loop, replace with spinner.nextFrame() to preserve the old animation behavior. Updater was updated internally and prefers nextFrame() automatically when the target implements it; existing function-based updaters are unaffected. Latent RESETSTATE mutation fix. src/ansi/sgr-state.js aliased state = RESETSTATE on encountering the '0' (RESETALL) command, then subsequent commands wrote to state.bold, state.fg, etc. — mutating the exported RESETSTATE constant in place. After commandsToState(['0', '1']), RESETSTATE.bold === '1'. Latent because no current call path triggered it within a polluting+reading sequence, but downstream consumers composing SGR states across requests would have seen surprises. Fixed by spreading {...RESETSTATE} at the alias site and adding a defensive copy in toState(null). Bug fixes. src/charts/utils.js allocateSizes divided by maxValue=0 when callers passed an all-zero series, propagating NaN through Math.floor. src/charts/{columns,bars}/frac-grouped.js had the same div-by-zero in direct division paths. src/charts/bars/{block-frac,frac-grouped,block}.js crashed on empty inner series via blocks[0].box.length. src/box.js Box.makeBlank and the entire pad family (padLeftRight, padTopBottom, padRight/Left/Top/Bottom) didn't guard n 0 ? a|m : value quadrants[i]).join('') with an inline for ... row += quadrants[k] at two sites. src/turtle/draw-line-art.js added per-call caches for theme-key lookups (v, h, t, w) keyed by raw theme strings — string concat on cache miss only. src/charts/columns/draw-grouped.js replaced newData.push(...new Array(N).fill(null)) with a plain for loop. Earlier in the cycle: hoisted Object.keys(RESETSTATE) to a module-level RESETKEYS in sgr-state.js and removed redundant Array.from(s) in output/writer.js. Refactors. src/panel.js extracted normalizeState and normalizeRegionArgs module helpers, collapsing 5 + 4 duplicated coercion blocks (−45 lines). src/themes/lines/.js (10 files) and src/themes/utils.{js,d.ts} collapsed to a data-driven makeLineTheme(definitions) helper — each theme file becomes pure data + 2 lines of glue (−69 lines across 10 files; public API preserved, both named lineTheme and default exports kept). Maintenance. .github/workflows/tests.yml got explicit permissions: contents: read (closes the open CodeQL alert). .github/dependabot.yml rewritten with versioning-strategy: 'increase-if-necessary' (npm) and grouped -deps patterns for both ecosystems — cuts the per-direct-dep PR firehose while preserving security-advisory PRs. Dev deps refreshed: @types/node 25.5→25.6, prettier 3.8.1→3.8.3, tape-six 1.7.13→1.9.0, tape-six-proc 1.2.8→1.2.9, typescript 6.0.2→6.0.3. Docs synced. wiki/Package:-spinner.md documents the tick/getFrame/nextFrame split with a migration note. wiki/Package:-output.md documents that Updater prefers nextFrame() over getFrame() on its target. wiki/Package:-strings.md lists bigint and symbol in toStrings input handling. wiki/Module:-panel.md mentions the EMPTYCELLSENTINEL named constant alongside the literal. llms.txt and llms-full.txt regenerated — the Spinner section in llms-full.txt was wildly wrong before (listed a spin(message, options) API that never existed). ARCHITECTURE.md line 67 fixed (was claiming \"Every .js file has JSDoc\")."
     },
     {
-      "id": 217,
+      "id": 219,
       "page": "Release-notes",
       "title": "Release notes",
       "heading": "Earlier releases",
