@@ -1,5 +1,29 @@
 # Release notes
 
+## 1.5.0 &mdash; 2026-09-26
+
+**Progress bars.** The new `console-toolkit/progress-bar` package draws a one-line bar exactly `width` cells wide: `drawProgressBar(fraction, width, options)`. Ten skins live in `console-toolkit/progress-bar/skins.js` (`blocks`, the default, plus `solid`, `capped`, `shades`, `halves`, `line`, `colorLine`, `dots`, `ascii`, and `hash`), and `fillStyle` and `trackStyle` color the two parts. A bar is full only at 1, so a 95% bar never reads as done. For work with no known total, `makeIndeterminateBar(width, options)` returns a spinner definition, which `Spinner`, `spin`, and `Updater` drive unchanged.
+
+**`Updater` redraws.** Frames no longer overlap: redraws run one at a time, explicit calls are never dropped, and a timer tick that arrives while a frame is drawing is skipped. A frame with fewer lines clears the rest of the screen, and a narrower line clears the rest of its row, so stale text no longer shows through. `reset()` starts a new run: it resends the prologue and forgets the previous frame's size and line widths.
+
+**Unicode-accurate widths.** `getLength()`, `clip()`, and everything built on them measure text the way terminals draw it, following glibc's `wcwidth()` and `string-width` 8.3.0:
+
+- Emoji widths use `\p{RGI_Emoji}`. A symbol with text presentation, such as ☃ without VS16, is now one cell instead of two. The toolkit no longer uses the optional `emoji-regex` package, even when it is installed.
+- Invisible formatting characters take no cells: zero-width space, word joiner, the byte order mark, direction marks, and the rest of `Default_Ignorable_Code_Point` and `Format`. The characters glibc draws with a width keep it, such as the soft hyphen and the prepended number marks.
+- Every nonspacing and enclosing mark takes no cells, not only the five ranges listed before, and a mark at the start of a string stays with the next character in `clip()` output.
+- A spacing mark adds its own width: Devanagari कि and Tamil கொ are two cells.
+- On Bun without `get-east-asian-width`, `Bun.stringWidth()` supplies only the East Asian width of each character, so the other rules match Node and Deno there too.
+
+**`clip()` can close the styles it cuts.** The new `preserveState` option appends the SGR commands that leave the clipped string in the same state as the whole string: a style closed in the cut-off part is closed, and a style the string leaves open stays open. `clip()` and `clipStrings()` keep their default, and `Box.clip()` turns the option on, so a clipped styled line no longer colors the next one. Pass `{preserveState: false}` to keep the old behavior.
+
+**Breaking: frozen presets and styles.** `Style` objects and every shared exported object (spinner definitions, progress-bar skins, line, block, and chart themes, SGR tables, symbol arrays, and `RESET_STATE`) are now deep-frozen. Code that changed a preset in place throws in strict mode; copy it instead, for example `{...theme, …}`. Subclasses of `Style` can still add fields.
+
+**Breaking: some widths changed.** Strings with text-presentation symbols, invisible formatting characters, combining marks, or spacing marks now measure differently, so tables and boxes containing them lay out differently, as the terminal draws them.
+
+**Typings and fixes.** `Style.getInitialState()` and `getState()` have separate overloads for the plain and callback forms, table `hAxis` and `vAxis` accept a scalar, and `spin` is typed as a named export too. Property-based tests now check display widths, `clip()` bounds, progress-bar widths, and `Updater` output order, and they found three bugs, fixed here: a progress bar could read full before 1, `clip()` could keep a trailing command at width 0, and Bun always used `Bun.stringWidth()`, even with `get-east-asian-width` installed, so its widths differed from Node and Deno.
+
+**Maintenance.** Dev dependencies were updated to their latest versions, TypeScript 7 included; `fast-check` and `tape-six-fast-check` were added for the property tests. The retired `.windsurf/` mirror of the agent skills was removed.
+
 ## 1.4.0 — 2026-06-19
 
 **Charts: zero-value data points keep their slot.** `charts/columns/block-frac` and its `frac-grouped` variant dropped `0` values instead of drawing a zero-height column, collapsing the chart so its width equalled the count of non-zero values — the remaining columns shifted left and merged. A `0` now occupies its column slot as an empty/zero-height column, matching `columns/plain` and `columns/block` and restoring the documented `0`-vs-`null` distinction (`null` = no data, `0` = a real zero). `bars/*` were unaffected. New visual tests: `tests/manual/test-chart-columns-zero-bins.js` and `tests/manual/test-chart-bars-zero-bins.js`.
